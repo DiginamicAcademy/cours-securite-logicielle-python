@@ -27,5 +27,5 @@ protections attendues d'une application web.
 
 ## État du module
 
-Le séquençage détaillé des deux journées est en cours d'analyse. Le sommaire
-sera publié sur cette page une fois validé.
+Le programme détaillé des deux journées sera publié sur cette page avant le
+début du parcours, le 6 janvier 2027.
