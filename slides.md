@@ -153,8 +153,8 @@ Exercices 1 et 2.
 
 Énoncés et corrigés : [exercices 1 et 2](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/01-authentification-principes.md#01-exercices).
 
-- 1. Un mécanisme par contexte, la preuve et sa famille, le contexte qui justifie un second facteur, et le risque que celui sans humain conserve quel que soit le choix.
-- 2. Six lignes de journal : les deux mots de passe en clair, le jeton recopié, leur réécriture, et ce que les séries d'échecs révèlent.
+- 1\. Un mécanisme par contexte, la preuve et sa famille, le contexte qui justifie un second facteur, et le risque que celui sans humain conserve quel que soit le choix.
+- 2\. Six lignes de journal : les deux mots de passe en clair, le jeton recopié, leur réécriture, et ce que les séries d'échecs révèlent.
 
 ---
 
@@ -248,9 +248,9 @@ def verify_password(clair: str, empreinte: str) -> bool:
 
 Énoncés et corrigés : [exercices 3 à 5](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/02-mots-de-passe.md#02-exercices).
 
-- 3. Deux fonctions bcrypt au coût 12, trois tests, puis la passe de migration de trois comptes et l'explication des deux empreintes différentes.
-- 4. Trois durées relevées aux coûts 10, 12 et 14, le coût 16 par le calcul, et le coût à retenir pour cinquante connexions par minute.
-- 5. Trois tests d'écriture : une empreinte ancienne reconnue, un refus qui ne réécrit rien, un format inconnu qui lève une erreur nommée.
+- 3\. Deux fonctions bcrypt au coût 12, trois tests, puis la passe de migration de trois comptes et l'explication des deux empreintes différentes.
+- 4\. Trois durées relevées aux coûts 10, 12 et 14, le coût 16 par le calcul, et le coût à retenir pour cinquante connexions par minute.
+- 5\. Trois tests d'écriture : une empreinte ancienne reconnue, un refus qui ne réécrit rien, un format inconnu qui lève une erreur nommée.
 
 ---
 
@@ -312,8 +312,8 @@ set-cookie: session_id=<identifiant>; Path=/; Max-Age=1800; HttpOnly; Secure; Sa
 
 Énoncés et corrigés : [exercices 6 et 7](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/03-sessions-cookies.md#03-exercices).
 
-- 6. La route qui pose un cookie de trente minutes avec les trois attributs, l'en-tête recopié tel qu'il sort, puis le retrait de `Secure` expliqué.
-- 7. Le défaut de la route telle qu'écrite d'abord, l'identifiant qui change à chaque connexion, la déconnexion qui détruit la session, puis les deux tests dont l'un échoue avant le correctif.
+- 6\. La route qui pose un cookie de trente minutes avec les trois attributs, l'en-tête recopié tel qu'il sort, puis le retrait de `Secure` expliqué.
+- 7\. Le défaut de la route telle qu'écrite d'abord, l'identifiant qui change à chaque connexion, la déconnexion qui détruit la session, puis les deux tests dont l'un échoue avant le correctif.
 
 ---
 
@@ -398,9 +398,9 @@ def valider(jeton: str, cle_publique: str) -> dict[str, Any]:
 
 Énoncés et corrigés : [exercices 8 à 10](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/04-jwt.md#04-exercices).
 
-- 8. Une paire de clés générée hors du dépôt et vérifiée comme ignorée, un jeton pour un compte, puis la validation complétée et les mesures d'écart.
-- 9. Trois jetons fabriqués à la main, l'exception et le message de chacun, et la réponse que l'application rend à son client.
-- 10. Le test de l'émetteur écrit avant le correctif, la ligne d'échec relevée, puis le paramètre ajouté et les deux campagnes comparées.
+- 8\. Une paire de clés générée hors du dépôt et vérifiée comme ignorée, un jeton pour un compte, puis la validation complétée et les mesures d'écart.
+- 9\. Trois jetons fabriqués à la main, l'exception et le message de chacun, et la réponse que l'application rend à son client.
+- 10\. Le test de l'émetteur écrit avant le correctif, la ligne d'échec relevée, puis le paramètre ajouté et les deux campagnes comparées.
 
 ---
 
@@ -481,9 +481,9 @@ def require_role(*noms: str) -> Callable[..., Awaitable[Utilisateur]]:
 
 Énoncés et corrigés : [exercices 11 à 13](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/05-autorisation.md#05-exercices).
 
-- 11. La ligne de dépendance de trois routes, le code rendu à un membre sur la création de salle, et la route qu'un rôle seul ne protège pas.
-- 12. La route réécrite pour qu'un membre n'obtienne jamais la réservation d'un autre, le code rendu, et ce que la forme évite.
-- 13. Le test paramétré des douze cases, le compte que le rapport doit sélectionner, et ce qu'une case sans test laisse à la relecture.
+- 11\. La ligne de dépendance de trois routes, le code rendu à un membre sur la création de salle, et la route qu'un rôle seul ne protège pas.
+- 12\. La route réécrite pour qu'un membre n'obtienne jamais la réservation d'un autre, le code rendu, et ce que la forme évite.
+- 13\. Le test paramétré des douze cases, le compte que le rapport doit sélectionner, et ce qu'une case sans test laisse à la relecture.
 
 ---
 
@@ -543,7 +543,7 @@ Ce qui circule entre eux est un code, puis un jeton : jamais le mot de passe.
 
 Énoncé et corrigé : [exercice 14](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/06-oauth2.md#06-exercices).
 
-- 14. Sept paramètres replacés sur la séquence avec l'attaque que chacun empêche, celui qui ne traverse jamais le navigateur, le client sans navigateur, et ce que le jeton obtenu ne prouve pas.
+- 14\. Sept paramètres replacés sur la séquence avec l'attaque que chacun empêche, celui qui ne traverse jamais le navigateur, le client sans navigateur, et ce que le jeton obtenu ne prouve pas.
 
 ---
 
@@ -608,8 +608,8 @@ jwt.decode(
 
 Énoncés et corrigés : [exercices 15 et 16](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/07-oidc.md#07-exercices).
 
-- 15. Trois objets nommés et destinés, celui qui ne se présente jamais à l'API, l'usage du jeton opaque, et ce que le jeton d'accès ne porte pas.
-- 16. L'appel de validation qui impose l'algorithme, l'audience et l'émetteur, l'exception de chacun des deux jetons, et la réponse faite à une personne dont le jeton a expiré.
+- 15\. Trois objets nommés et destinés, celui qui ne se présente jamais à l'API, l'usage du jeton opaque, et ce que le jeton d'accès ne porte pas.
+- 16\. L'appel de validation qui impose l'algorithme, l'audience et l'émetteur, l'exception de chacun des deux jetons, et la réponse faite à une personne dont le jeton a expiré.
 
 ---
 
@@ -690,8 +690,8 @@ def dechiffrer(cle: bytes, enveloppe: bytes) -> str:
 
 Énoncés et corrigés : [exercices 17 et 18](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/08-chiffrement-donnees.md#08-exercices).
 
-- 17. La paire `chiffrer` et `dechiffrer`, la taille de l'enveloppe d'un numéro de 17 caractères décomposée, et le test qui refuse une autre clé.
-- 18. Un octet changé dans les deux chiffrés, ce que chacun rend au déchiffrement, et ce que l'application fait de l'exception.
+- 17\. La paire `chiffrer` et `dechiffrer`, la taille de l'enveloppe d'un numéro de 17 caractères décomposée, et le test qui refuse une autre clé.
+- 18\. Un octet changé dans les deux chiffrés, ce que chacun rend au déchiffrement, et ce que l'application fait de l'exception.
 
 ---
 
@@ -756,8 +756,8 @@ class Reglages(BaseSettings):
 
 Énoncés et corrigés : [exercices 19 et 20](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/09-secrets.md#09-exercices).
 
-- 19. Quatre variables rangées en trois catégories, un `.env.example` qui documente sans démarrer, les deux gestes contre le retour du fichier, et ce que son retrait ne répare pas.
-- 20. Une clé de remplacement produite hors du dépôt, la vérification qui accepte l'ancienne et la neuve, la condition de fin de rotation, et le cas d'une clé qui a fuité.
+- 19\. Quatre variables rangées en trois catégories, un `.env.example` qui documente sans démarrer, les deux gestes contre le retour du fichier, et ce que son retrait ne répare pas.
+- 20\. Une clé de remplacement produite hors du dépôt, la vérification qui accepte l'ancienne et la neuve, la condition de fin de rotation, et le cas d'une clé qui a fuité.
 
 ---
 
@@ -807,8 +807,8 @@ Exercices 21 et 22.
 
 Énoncés et corrigés : [exercices 21 et 22](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/10-protection-donnees.md#10-exercices).
 
-- 21. Le champ `telephone` retiré du modèle et du schéma d'entrée, la purge de la règle de conservation avec son compte de lignes, et ce qu'elle ne supprime pas.
-- 22. Deux lignes de journal nettoyées par un filtre, le test qui empêche le défaut de revenir, et la fiche de la ressource en quatre colonnes.
+- 21\. Le champ `telephone` retiré du modèle et du schéma d'entrée, la purge de la règle de conservation avec son compte de lignes, et ce qu'elle ne supprime pas.
+- 22\. Deux lignes de journal nettoyées par un filtre, le test qui empêche le défaut de revenir, et la fiche de la ressource en quatre colonnes.
 
 ---
 
