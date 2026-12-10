@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <!-- QCM formatif Sécurité logicielle avec Python (M7) - 20 questions à choix unique, 4 options, 1 point par question, réponses mélangées -->
+  <!-- Matière : chapitres 01 à 10 du module 7, dossier cours/cours-securite-logicielle-python du parcours API Python. Deux items par chapitre, aucun item sur le TP-05. -->
+  <!-- Config Moodle attendue (formatif) : une seule tentative, temps non limité, aucune note minimale, pas de note au bulletin, correction commentée affichée. -->
+  <!-- Aucun item ne porte sur un seuil chiffré, sur un ratio ni sur une commande du labo : les nombres du cours se lisent dans le chapitre, et le TP se vérifie par ses preuves. -->
+
+  <question type="category">
+    <category><text>$course$/QCM formatif Sécurité logicielle avec Python (M7)/Identification, mots de passe, sessions</text></category>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q01 (ch. 01)</text></name>
+    <questiontext format="markdown">
+      <text>Une route enchaîne trois décisions. Laquelle relève de l'autorisation et non de l'authentification ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Trois verbes, trois décisions : identifier rend une donnée d'entrée non vérifiée, authentifier compare une preuve, autoriser tranche sur la ressource visée, à chaque appel. Les trois leurres décrivent les deux premiers verbes, et le troisième confond la décision avec son entrée. Chapitre à revoir : 01, section I.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Refuser l'appel quand le mot de passe est faux</text></answer>
+    <answer fraction="0" format="markdown"><text>Comparer le mot de passe à une empreinte rangée</text></answer>
+    <answer fraction="100" format="markdown"><text>Vérifier le droit sur la ressource visée</text></answer>
+    <answer fraction="0" format="markdown"><text>Retrouver le compte à partir du courriel</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q02 (ch. 01)</text></name>
+    <questiontext format="markdown">
+      <text>Une application demande un mot de passe puis une question secrète. Pourquoi cela ne fait-il pas deux facteurs ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Un facteur se compte par famille : connaissance, possession, être. Un mot de passe et une question secrète sont deux connaissances, qui se devinent ou se hameçonnent de la même façon. Les leurres décrivent l'ordre des contrôles ou le transport, qui ne changent rien au nombre de familles. Chapitre à revoir : 01, section II.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="markdown"><text>Les deux preuves relèvent de la connaissance</text></answer>
+    <answer fraction="0" format="markdown"><text>La question secrète se devine trop facilement</text></answer>
+    <answer fraction="0" format="markdown"><text>Le mot de passe est vérifié avant la question</text></answer>
+    <answer fraction="0" format="markdown"><text>Les deux arrivent dans la même requête</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q03 (ch. 02)</text></name>
+    <questiontext format="markdown">
+      <text>Une empreinte de mot de passe porte son sel dans la chaîne rangée en base. Le sel doit-il rester secret ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Le sel n'est pas un secret : il voyage dans la chaîne rangée en base, et le format le transporte avec le condensat. Ce qui compte est qu'il soit tiré à chaque écriture, pour qu'une table précalculée ne casse pas deux comptes à la fois. Chapitre à revoir : 02, section II.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Il doit être chiffré séparément pour rester utile</text></answer>
+    <answer fraction="100" format="markdown"><text>Il n'est pas secret, mais unique par compte</text></answer>
+    <answer fraction="0" format="markdown"><text>Il remplace la clé de hachage du serveur</text></answer>
+    <answer fraction="0" format="markdown"><text>Il empêche un tiers de lire l'empreinte</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q04 (ch. 02)</text></name>
+    <questiontext format="markdown">
+      <text>Une tentative sur une adresse inconnue revient bien plus vite que sur un compte réel. Quel geste ferme cet écart ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Une route qui s'arrête avant tout calcul répond instantanément sur un compte absent, et cet écart de durée est un oracle d'énumération. Le remède est une empreinte factice calculée au chargement, contre laquelle on vérifie quand le compte manque, pour que le coût soit payé dans tous les cas. Chapitre à revoir : 02, section III.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Répondre 404 pour une adresse inconnue</text></answer>
+    <answer fraction="0" format="markdown"><text>Ajouter une attente fixe avant la réponse</text></answer>
+    <answer fraction="0" format="markdown"><text>Journaliser l'adresse présentée à chaque échec</text></answer>
+    <answer fraction="100" format="markdown"><text>Vérifier une empreinte factice à la place</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q05 (ch. 03)</text></name>
+    <questiontext format="markdown">
+      <text>Un script injecté dans la page ne peut plus lire le cookie de session. Que ferme exactement cet attribut ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>HttpOnly retire le cookie de `document.cookie` : un script ne peut plus lire l'identifiant ni le transmettre. Il peut encore agir dans la page avec la session de la victime, et les deux autres attributs ferment d'autres portes que la lecture par script. Chapitre à revoir : 03, section III.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="markdown"><text>Le vol du cookie, pas son usage dans la page</text></answer>
+    <answer fraction="0" format="markdown"><text>L'envoi du cookie sur une connexion non chiffrée</text></answer>
+    <answer fraction="0" format="markdown"><text>La jointure du cookie depuis un autre site</text></answer>
+    <answer fraction="0" format="markdown"><text>La lecture du cookie par le serveur applicatif</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q06 (ch. 03)</text></name>
+    <questiontext format="markdown">
+      <text>Un attaquant obtient un identifiant de session valide avant la connexion de la victime. Quelle correction défait ce coup ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>La fixation ne vole pas le cookie : elle fait accepter à la victime un identifiant que l'attaquant connaît déjà, et la connexion le conserve. Régénérer l'identifiant à la connexion, et à chaque changement de privilège, rend la valeur d'avance inutilisable. Chapitre à revoir : 03, section IV.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Signer le cookie et vérifier sa signature</text></answer>
+    <answer fraction="0" format="markdown"><text>Poser les trois attributs sur le cookie</text></answer>
+    <answer fraction="100" format="markdown"><text>Régénérer l'identifiant à la connexion</text></answer>
+    <answer fraction="0" format="markdown"><text>Réduire la durée d'inactivité de la session</text></answer>
+  </question>
+
+  <question type="category">
+    <category><text>$course$/QCM formatif Sécurité logicielle avec Python (M7)/Jetons et délégation d'identité</text></category>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q07 (ch. 04)</text></name>
+    <questiontext format="markdown">
+      <text>Un jeton signé embarque le rôle du compte pour éviter une lecture en base. Quel défaut cela introduit-il ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Un claim est figé pour toute la durée de vie du jeton : une rétrogradation décidée entre-temps n'aura pas eu lieu tant qu'il vaut. Ce qui reste dehors tient en trois lignes, rien de secret, rien de personnel au-delà d'un identifiant, rien qui doive rester à jour. Chapitre à revoir : 04, section II.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>La signature devient plus longue à vérifier</text></answer>
+    <answer fraction="0" format="markdown"><text>Le jeton ne peut plus être révoqué par identifiant</text></answer>
+    <answer fraction="0" format="markdown"><text>La clé publique suffit à le fabriquer</text></answer>
+    <answer fraction="100" format="markdown"><text>Le rôle reste figé pendant la vie du jeton</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q08 (ch. 04)</text></name>
+    <questiontext format="markdown">
+      <text>Une validation ajoute à sa liste l'algorithme lu dans l'en-tête du jeton reçu. Que permet ce raccourci ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>L'en-tête est écrit par qui fabrique le jeton, donc par une donnée non fiable. Déduire l'algorithme du message revient à laisser le porteur choisir la règle qui le vérifie, et la bibliothèque exige au contraire une liste fermée, écrite une fois dans le code. Chapitre à revoir : 04, section III.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Un jeton expiré d'être accepté</text></answer>
+    <answer fraction="100" format="markdown"><text>Au fabricant de choisir sa règle</text></answer>
+    <answer fraction="0" format="markdown"><text>Une audience étrangère d'être ignorée</text></answer>
+    <answer fraction="0" format="markdown"><text>Une signature absente d'être tolérée</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q09 (ch. 05)</text></name>
+    <questiontext format="markdown">
+      <text>Un membre demande la réservation d'un autre compte. Pourquoi la réponse attendue est-elle un 404 ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Rendre 403 sur la réservation d'un autre confirme que cette ligne existe, avec son identifiant, à qui énumère les nombres. Le 404 sur les deux cas ne confirme rien, et c'est le choix documenté plutôt qu'un mensonge au client. Chapitre à revoir : 05, section II.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Il confirme l'existence de la ligne à qui énumère</text></answer>
+    <answer fraction="0" format="markdown"><text>Il évite de révéler le rôle du demandeur</text></answer>
+    <answer fraction="100" format="markdown"><text>Il ne confirme pas l'existence de la ligne</text></answer>
+    <answer fraction="0" format="markdown"><text>Il dispense de vérifier l'identité de l'appelant</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q10 (ch. 05)</text></name>
+    <questiontext format="markdown">
+      <text>Une route est protégée par une dépendance de rôle appelée sans aucun argument. Que fait cette dépendance ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>La fabrique compare avec `not in`, si bien qu'une liste de rôles vide n'autorise personne. Une route protégée sans argument reste donc fermée, ce qui distingue une route qu'on a oublié d'ouvrir d'une route qu'on a oublié de fermer. Chapitre à revoir : 05, section II.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="markdown"><text>Elle refuse tout le monde, par défaut</text></answer>
+    <answer fraction="0" format="markdown"><text>Elle laisse passer tout compte authentifié</text></answer>
+    <answer fraction="0" format="markdown"><text>Elle lève une erreur au démarrage</text></answer>
+    <answer fraction="0" format="markdown"><text>Elle reprend les rôles de la route voisine</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q11 (ch. 06)</text></name>
+    <questiontext format="markdown">
+      <text>Un code d'autorisation est intercepté sur l'appareil du client. Qu'est-ce qui empêche l'attaquant de l'échanger ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>PKCE fait tirer au client un secret à usage unique, dont seul le défi part dans l'adresse ; le serveur attache ce défi au code délivré. Un code intercepté ne sert à rien sans le vérificateur, qui n'a jamais quitté la mémoire du client. Chapitre à revoir : 06, section II.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>La durée de vie très courte du code</text></answer>
+    <answer fraction="100" format="markdown"><text>Le vérificateur resté chez le client</text></answer>
+    <answer fraction="0" format="markdown"><text>La signature du jeton d'accès par le serveur</text></answer>
+    <answer fraction="0" format="markdown"><text>L'adresse de retour déclarée à l'enregistrement</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q12 (ch. 06)</text></name>
+    <questiontext format="markdown">
+      <text>Un jeton porte une portée beaucoup plus large que ce dont le client a besoin. Quel est l'effet réel de ce choix ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>La portée ne réduit pas la probabilité d'une fuite, elle en réduit le prix. Un jeton large circule dans le même en-tête qu'un jeton étroit, et le jour où il fuit, il permet beaucoup plus. Chapitre à revoir : 06, section IV.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Il rend la fuite plus probable sur le réseau</text></answer>
+    <answer fraction="0" format="markdown"><text>Il rallonge la validation à chaque appel</text></answer>
+    <answer fraction="0" format="markdown"><text>Il empêche le serveur de réduire la portée</text></answer>
+    <answer fraction="100" format="markdown"><text>Il aggrave le prix d'une fuite</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q13 (ch. 07)</text></name>
+    <questiontext format="markdown">
+      <text>L'application lit l'émetteur dans le jeton reçu, puis cherche les clés à l'adresse indiquée. Quel est le défaut ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>L'émetteur se compare, il ne se découvre pas : la valeur de référence vient de la configuration, pas du message. Une application qui suit l'adresse suggérée par le jeton accepte n'importe quel fournisseur qui se présente. Chapitre à revoir : 07, section II.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Les clés sont relues à chaque requête entrante</text></answer>
+    <answer fraction="100" format="markdown"><text>Le fournisseur est choisi par le message reçu</text></answer>
+    <answer fraction="0" format="markdown"><text>La date d'émission n'est jamais contrôlée</text></answer>
+    <answer fraction="0" format="markdown"><text>L'émetteur est comparé caractère par caractère</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q14 (ch. 07)</text></name>
+    <questiontext format="markdown">
+      <text>Un jeton d'identité passe toutes les vérifications. Quelle question reste ouverte malgré cela ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>La validation établit l'émetteur, le destinataire, la signature et la date. Elle n'établit pas que la personne s'est authentifiée à cet instant, ni que son compte est encore actif chez le fournisseur, ni qu'un jeton déjà émis peut être révoqué. Chapitre à revoir : 07, section IV.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Le jeton vient-il du bon émetteur</text></answer>
+    <answer fraction="0" format="markdown"><text>Le jeton est-il destiné à ce client</text></answer>
+    <answer fraction="0" format="markdown"><text>La signature a-t-elle été vérifiée</text></answer>
+    <answer fraction="100" format="markdown"><text>Le compte existe-t-il encore</text></answer>
+  </question>
+
+  <question type="category">
+    <category><text>$course$/QCM formatif Sécurité logicielle avec Python (M7)/Chiffrement et secrets</text></category>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q15 (ch. 08)</text></name>
+    <questiontext format="markdown">
+      <text>Un octet du chiffré est modifié dans la base. Qu'apporte un mode authentifié face à cette modification ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Un mode authentifié joint au chiffre une étiquette calculée avec la clé : une autre clé ou un octet modifié lèvent une étiquette invalide. Un mode qui ne l'est pas rend un clair faux sans rien signaler, et l'application ne peut pas faire la différence. Chapitre à revoir : 08, section III.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Un chiffré plus court à stocker</text></answer>
+    <answer fraction="0" format="markdown"><text>Un déchiffrement plus rapide</text></answer>
+    <answer fraction="100" format="markdown"><text>Un refus, par étiquette invalide</text></answer>
+    <answer fraction="0" format="markdown"><text>Une clé différente à chaque lecture</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q16 (ch. 08)</text></name>
+    <questiontext format="markdown">
+      <text>Deux messages chiffrés partagent le même nonce sous la même clé. Que fait le déchiffrement de chacun ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>La répétition d'un nonce ne provoque aucune erreur : deux clairs chiffrés sous le même nonce et la même clé se déchiffrent tous les deux, et se lisent l'un par l'autre. C'est pourquoi le nonce se tire au hasard à chaque écriture, jamais par un compteur remis à zéro au redémarrage. Chapitre à revoir : 08, section III.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="markdown"><text>Les deux se déchiffrent, sans erreur</text></answer>
+    <answer fraction="0" format="markdown"><text>Les deux sont refusés par l'étiquette</text></answer>
+    <answer fraction="0" format="markdown"><text>Le second écrase le premier en base</text></answer>
+    <answer fraction="0" format="markdown"><text>Le déchiffrement rend un texte tronqué</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q17 (ch. 09)</text></name>
+    <questiontext format="markdown">
+      <text>Une clé vit dans un fichier d'environnement que le dépôt ignore. Que ce fichier ne donne-t-il jamais ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Le fichier sépare la valeur du code, ce qui évite la fuite par le dépôt. Il ne note ni qui l'a lu ni quand, rien n'y expire, et il est en clair sur le disque : c'est un contenant local, pas un contrôle d'accès. Chapitre à revoir : 09, section II.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>La séparation de la valeur et du code</text></answer>
+    <answer fraction="0" format="markdown"><text>L'absence de la clé dans le dépôt</text></answer>
+    <answer fraction="0" format="markdown"><text>Le remplacement de la clé sur chaque machine</text></answer>
+    <answer fraction="100" format="markdown"><text>La trace de qui a lu la clé, et quand</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q18 (ch. 09)</text></name>
+    <questiontext format="markdown">
+      <text>Un secret a été poussé dans un dépôt public. Par quel geste commence la réaction correcte ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Un secret poussé une fois est un secret à remplacer : tant que la valeur est valide, elle fonctionne, où qu'elle soit rangée. Le nettoyage de l'histoire vient après, et se décide avec les autres, parce qu'il invalide les copies de chacun. Chapitre à revoir : 09, section VI.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="markdown"><text>Révoquer le secret et en produire un neuf</text></answer>
+    <answer fraction="0" format="markdown"><text>Réécrire l'histoire pour retirer le fichier</text></answer>
+    <answer fraction="0" format="markdown"><text>Rendre le dépôt privé le temps du nettoyage</text></answer>
+    <answer fraction="0" format="markdown"><text>Supprimer le commit qui l'a introduit</text></answer>
+  </question>
+
+  <question type="category">
+    <category><text>$course$/QCM formatif Sécurité logicielle avec Python (M7)/Données des personnes et conservation</text></category>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q19 (ch. 10)</text></name>
+    <questiontext format="markdown">
+      <text>Une table remplace les noms par un jeton calculé avec une clé. Pourquoi reste-t-elle une donnée personnelle ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Pseudonymiser protège d'un export lu sans la clé, pas d'un recoupement : sur les six lignes du socle, cinq classes pour six lignes, dont quatre de taille un. Une table pseudonymisée reste donc une donnée personnelle, et la clé de pseudonymisation est un secret. Chapitre à revoir : 10, section II.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Parce que la clé dort dans le dépôt</text></answer>
+    <answer fraction="0" format="markdown"><text>Parce que le jeton se recalcule à l'envers</text></answer>
+    <answer fraction="100" format="markdown"><text>Parce que les autres colonnes recoupent</text></answer>
+    <answer fraction="0" format="markdown"><text>Parce qu'un jeton reste un nom direct</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif Sécurité logicielle - Q20 (ch. 10)</text></name>
+    <questiontext format="markdown">
+      <text>Une purge supprime chaque nuit les lignes trop anciennes de la base. Pourquoi la durée reste-t-elle non tenue ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>La purge ne supprime que la base. Les sauvegardes, les journaux, les exports déjà remis et les répliques portent la même ligne avec un autre délai, et une sauvegarde conservée longtemps fixe la durée réelle. Chapitre à revoir : 10, section III.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Les journaux gardent la donnée plus longtemps</text></answer>
+    <answer fraction="100" format="markdown"><text>Sauvegardes et journaux gardent la donnée</text></answer>
+    <answer fraction="0" format="markdown"><text>La purge ne rend pas le nombre de lignes</text></answer>
+    <answer fraction="0" format="markdown"><text>La durée vit dans une constante du module</text></answer>
+  </question>
+
+</quiz>
