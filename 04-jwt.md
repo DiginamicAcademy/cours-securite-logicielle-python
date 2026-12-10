@@ -170,7 +170,8 @@ laisserait le client choisir la règle qui le vérifie.
 L'application de réservation prend `RS256` : la route de connexion détient la clé privée, le reste
 du code ne détient que la clé publique. Une clé publique volée ne permet pas de fabriquer un jeton,
 ce qui n'est pas vrai d'une clé partagée. La paire se génère en local, une fois, et son dossier
-entre dans `.gitignore` avant la première signature, pas après.
+entre dans `.gitignore` avant le premier `git add`, pas après : une fois le fichier dans l'index,
+l'ignorer ne le retire plus.
 
 ### B. L'algorithme déclaré et la clé confondue
 

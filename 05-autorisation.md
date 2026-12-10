@@ -48,10 +48,11 @@ Trois niveaux décident, et il faut savoir lequel répond à quelle question.
 | Permission | quelle action m'est ouverte ? | une action nommée, `salle:creer`, `reservation:annuler` | une table de liaison compte-action |
 | Propriétaire | à qui appartient cette ligne ? | l'identifiant du compte qui l'a créée | une colonne de la ressource |
 
-L'API de réservation du parcours connaît le premier niveau et oublie le troisième : son compte
-porte un rôle, et le socle ne dit rien de la personne qui a posé la réservation. C'est pourtant
-ce qui décide si un membre peut annuler celle d'un autre. Le propriétaire d'une réservation est
-son demandeur, l'identifiant de connexion du compte qui l'a créée.
+L'API de réservation du parcours connaît le premier niveau et croit connaître le troisième : son
+compte porte un rôle, et le socle a bien une colonne `demandeur` sur la réservation. Mais cette
+colonne est remplie par le corps de la requête, donc par le client. Le propriétaire d'une
+réservation est son demandeur, l'identifiant de connexion du compte qui l'a créée, et c'est le
+serveur qui doit écrire cette valeur, pas la recevoir. C'est l'objet du § III.B.
 
 Les comptes cités dans ce chapitre sont factices, sous le domaine `exemple.test`, et le banc lit
 le jeton en clair pour rester court : aucun service réel ne fonctionne ainsi.
@@ -261,6 +262,58 @@ première refonte : celui qui ajoute une pagination compte avant de filtrer, et 
 La seconde est qu'un identifiant inconnu et un identifiant interdit doivent produire la même
 réponse, sans quoi l'écart entre les deux refait l'annuaire que le 404 évitait.
 
+### B. Le propriétaire vient du jeton, jamais du corps
+
+Le filtre de la section précédente ne vaut rien si la colonne qu'il interroge est écrite par le
+client. Le socle déclare `demandeur: str = Field(min_length=1, max_length=80)` dans
+`ReservationBase`, donc `ReservationCreate` en hérite et `POST /reservations` accepte cette
+valeur dans le corps. Une route qui la recopie telle quelle laisse chacun choisir son
+propriétaire.
+
+Le scénario tient en deux personnes. Alice, membre, crée une réservation en y mettant le
+courriel de Bob ; Bob lit ensuite, puis annule, une ligne qu'il n'a jamais posée. Mesuré sur le
+banc de ce chapitre :
+
+```text
+alice cree avec demandeur=bob@exemple.test : HTTP 201
+  demandeur enregistre : bob@exemple.test
+bob lit /reservations/1 : HTTP 200
+bob annule /reservations/1 : HTTP 204
+```
+
+Le contrôle au niveau objet n'est même pas forcé : la ligne appartient réellement à Bob, parce
+que le serveur l'a écrite ainsi. Aucun filtre ne rattrape une donnée dont l'origine est fausse,
+et c'est pour cela que ce défaut se lit mal : chaque route prise seule est correcte.
+
+La correction tient en une ligne, placée après la validation du corps et avant l'écriture.
+
+```python
+# app/main.py, route POST /reservations
+reservation = Reservation.model_validate(donnees)
+reservation.demandeur = utilisateur.email
+session.add(reservation)
+```
+
+Le même scénario rejoué, sur la même base de départ :
+
+```text
+alice cree avec demandeur=bob@exemple.test : HTTP 201
+  demandeur enregistre : alice@exemple.test
+bob lit /reservations/1 : HTTP 404 {"code": "introuvable", "message": "Réservation introuvable."}
+bob annule /reservations/1 : HTTP 404
+```
+
+Trois remarques. La valeur envoyée n'est pas refusée, elle est ignorée : un client qui envoie
+encore `demandeur` obtient un 201 et lit la sienne, ce qui vaut mieux qu'un 422 qui casserait
+les clients existants pour une valeur dont le serveur n'a pas besoin. Le champ reste en lecture,
+puisque la réponse le rend : c'est sa provenance qui change, pas son existence. Enfin un test qui
+doit poser une ligne au nom d'un autre compte l'écrit en base, jamais par la route, qui ne sait
+plus produire que le propriétaire du jeton.
+
+Le principe se généralise à toute colonne d'appartenance : `auteur`, `proprietaire`, `cree_par`,
+`compte_id`. La règle de relecture qui en découle est courte : une colonne qui décide d'un droit
+et qui figure dans le schéma d'entrée est une faille en attente.
+
 <a id="05-iv-la-matrice-de-droits-comme-spécification"></a>
 
 ## IV. La matrice de droits comme spécification
@@ -292,8 +345,9 @@ toutes les cases valent "autorisé" ne dit rien du refus, et le refus est justem
 
 Une matrice suppose des conditions initiales, et une matrice qui ne les nomme pas ne se lit
 pas. Celle-ci suppose l'annulation demandée plus de 24 heures avant le début, sinon la colonne
-`DELETE` mélange la règle de propriété et la règle de délai. Le cas tardif est une case de
-plus : propriétaire, dans les 24 heures, un 409.
+`DELETE` mélange la règle de propriété et la règle de délai. Le cas tardif n'est donc pas une
+case du tableau : il ne change pas la situation, il change la condition de temps d'une case déjà
+écrite, et il se vérifie par un test à part, hors matrice.
 
 ### B. La tester case par case
 

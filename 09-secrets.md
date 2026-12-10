@@ -125,8 +125,9 @@ clé à toutes les personnes qui clonent, et le jour où elle fuit, plus personn
 quelle instance s'en servait.
 
 L'exemple du dépôt de démonstration de l'exercice 19 laisse les deux clés vides, et la classe de
-réglages de ce dépôt les déclare d'au moins 32 caractères. La variante qui porte cette
-contrainte, sur le banc de ce chapitre, rend mesure faite :
+réglages de ce dépôt les déclare d'au moins 32 caractères. Cette variante porte un autre nom,
+`ReglagesStricts`, et c'est lui que le message ci-dessous affiche ; les autres mesures du
+chapitre restent sur `Reglages`. Mesure faite :
 
 ```text
 1 validation error for ReglagesStricts

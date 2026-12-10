@@ -148,6 +148,12 @@ cout 12 : 292 ms par verification
 cout 14 : 961 ms par verification
 ```
 
+Le 264 millisecondes de la section I.A ne contredit pas ce 292 : ce sont deux mesures de la même
+grandeur, prises par deux scripts différents, et l'écart de dix pour cent est celui qu'on obtient
+en rejouant une mesure de coût sur une machine partagée. C'est le chiffre de ce paragraphe qui
+fait référence dans la suite du chapitre, parce que le script qui le produit est celui qu'on peut
+relire ici même et rejouer chez soi.
+
 Trois remarques rendent ces chiffres utilisables. On garde le minimum de plusieurs séries, car
 une machine partagée gonfle certaines mesures par ses autres processus. La durée qui compte est
 celle de la machine qui sert. Enfin le coût se paie deux fois, à l'écriture comme à la
@@ -193,7 +199,9 @@ laquelle on vérifie quand le compte n'existe pas : le coût est alors payé dan
 import bcrypt
 
 COUT = 12
-EMPREINTE_FACTICE = bcrypt.hashpw(b"valeur-de-remplissage", bcrypt.gensalt(rounds=COUT))
+EMPREINTE_FACTICE = bcrypt.hashpw(
+    b"valeur-de-remplissage", bcrypt.gensalt(rounds=COUT)
+).decode()
 
 
 def hash_password(clair: str) -> str:
@@ -207,6 +215,11 @@ def verify_password(clair: str, empreinte: str | None) -> bool:
         return False
     return bcrypt.checkpw(clair.encode(), empreinte.encode())
 ```
+
+L'empreinte factice se décode à la création pour une raison précise : `checkpw` veut des octets,
+mais `verify_password` annonce une chaîne et l'encode lui-même. Laissée en octets, elle lève
+`AttributeError: 'bytes' object has no attribute 'encode'`, c'est-à-dire que le remède plante
+exactement dans le cas qu'il doit couvrir.
 
 Deux erreurs suffisent ensuite à rendre la vérification inutile, et aucune ne se voit à la
 lecture d'un code qui fonctionne. La première compare le mot de passe reçu à la valeur stockée,
@@ -462,7 +475,11 @@ cout 14 : 961 ms par verification
 ```
 
 Le rapport entre 12 et 10 vaut environ 5,2 ici, pour un facteur théorique de 4 : deux incréments
-de coût multiplient le travail par quatre, et l'écart est du bruit de mesure.
+de coût multiplient le nombre d'itérations par quatre exactement, pas la durée au millième. Entre
+12 et 14, le même rapport vaut 3,3, de l'autre côté du 4. Ces écarts ne sont pas un processus
+parasite, que le minimum de trois séries écarte déjà : ils viennent de la machine elle-même, où
+deux séries du même coût ne durent pas exactement pareil d'un passage à l'autre. Le facteur 4
+sert donc à prévoir un ordre de grandeur, jamais une durée à la milliseconde.
 
 **2. Le coût 16.** Le coût est un exposant de deux, donc passer de 14 à 16 multiplie encore par
 quatre : 961 fois 4, soit près de quatre secondes par vérification.

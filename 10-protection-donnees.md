@@ -107,7 +107,7 @@ La seconde façon supprime pour de bon, par une requête paramétrée sur une da
 
 ```python
 # app/services/conservation.py, avec Session, delete et Reservation importes
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 
 DUREE_JOURS = 730  # deux ans apres la fin d'une reservation
 
@@ -167,7 +167,7 @@ MOTIFS = (
 
 
 class Masque(logging.Filter):
-    """Filtre du gestionnaire racine : rien ne sort sans passer par lui."""
+    """Remplace les identifiants directs par une etiquette neutre."""
 
     def filter(self, record: logging.LogRecord) -> bool:
         texte = record.getMessage()
@@ -404,7 +404,7 @@ MOTIFS = (
 
 
 class Masque(logging.Filter):
-    """Filtre du gestionnaire racine : rien ne sort sans passer par lui."""
+    """Remplace les identifiants directs par une etiquette neutre."""
 
     def filter(self, record: logging.LogRecord) -> bool:
         texte = record.getMessage()

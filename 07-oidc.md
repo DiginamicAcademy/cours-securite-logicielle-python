@@ -73,7 +73,7 @@ Une intégration OIDC a besoin de trois adresses, et aucune ne devrait être rec
 
 ### A. Une adresse connue d'avance
 
-Le document vit sous `/.well-known/openid-configuration`, à la racine de l'émetteur. Un fournisseur réel en publie une vingtaine de clés ; celles qui suivent couvrent ce chapitre, avec quatre autres que l'on retrouve dans toute intégration.
+Le document vit sous `/.well-known/openid-configuration`, à la racine de l'émetteur. Un fournisseur réel en publie une vingtaine de clés, qui couvrent les adresses, les portées, les algorithmes, les types de réponse et les modes de sujet. Sept suffisent ici : celles qui changent quelque chose pour le code qui suit. Une clé absente de cet exemple se lit sur le fournisseur, pas dans un cours.
 
 ```json
 {
@@ -167,10 +167,23 @@ Le lien entre la portée demandée et les claims reçus explique la plupart des 
 
 Un dernier point sur `sub`, qui répond à une question fréquente : la même personne peut avoir deux `sub` différents chez le même fournisseur, un par client, quand celui-ci publie des identifiants par paire. C'est un choix de confidentialité, qui empêche deux applications de recouper leurs utilisateurs. La conséquence est nette : un `sub` ne se transmet pas d'une de vos applications à l'autre comme une clé, et la clé reste le couple (émetteur, sub) tel que votre client l'a reçu.
 
-Régénérer le jeu tient en une poignée de lignes, extraites du script, et c'est ce qui rend l'exercice reproductible sans réseau.
+Régénérer le jeu tient en une poignée de lignes, extraites du script, et c'est ce qui rend
+l'exercice reproductible sans réseau. Un extrait qui ne porte pas ses imports ne se rejoue pas :
+les voici, avec la dérivation du PEM privé que le script fait ailleurs. `ISSUER` vaut
+`https://fournisseur.exemple.test`, `CLIENT_ID` vaut `tableau-de-bord-labo`, et `maintenant` et
+`expire` sont deux horodatages entiers pris au moment du calcul.
 
 ```python
+import jwt
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
+
 cle = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+pem_prive = cle.private_bytes(
+    serialization.Encoding.PEM,
+    serialization.PrivateFormat.PKCS8,
+    serialization.NoEncryption(),
+).decode()
 entete = {"alg": "RS256", "typ": "JWT", "kid": "labo-2027-01"}
 jeton_identite = jwt.encode(
     {"iss": ISSUER, "sub": "u-8f3a21", "aud": CLIENT_ID,
@@ -348,6 +361,12 @@ Le traitement d'une connexion suit alors cinq étapes, dans cet ordre.
 Le modèle local qui en découle, vérifié à l'exécution, tient en une table et une contrainte.
 
 ```python
+from datetime import datetime, timezone
+
+from sqlalchemy import UniqueConstraint
+from sqlmodel import Field, SQLModel
+
+
 class CompteLocal(SQLModel, table=True):
     __tablename__ = "compte_local"
     __table_args__ = (

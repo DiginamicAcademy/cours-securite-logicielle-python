@@ -263,6 +263,11 @@ def dechiffrer(trousseau: dict[int, bytes], enveloppe: bytes) -> str:
     return AESGCM(trousseau[version]).decrypt(nonce, chiffre, None).decode("utf-8")
 ```
 
+Ces deux fonctions remplacent celles de la section III dans le même fichier : dès qu'une
+deuxième clé existe, la signature sans trousseau n'a plus de sens et disparaît. Un fichier qui
+garderait les deux versions verrait la seconde écraser la première sans un mot, et les appels
+écrits pour la première lèveraient un `TypeError`.
+
 La rotation tient alors en trois gestes, dans cet ordre : la nouvelle version rejoint le trousseau et rien n'est réécrit, les lignes se réécrivent avec la nouvelle version au fil des écritures et des lectures, puis l'ancienne version quitte le trousseau quand plus aucune enveloppe ne la porte. Mesure faite sur trois lignes :
 
 ```
@@ -334,7 +339,9 @@ La fiche de réservation porte un champ `telephone` que le contrat de l'applicat
 <details>
 <summary>Corrigé - Exercice 17</summary>
 
-**1. La paire de fonctions.**
+**1. La paire de fonctions.** C'est celle de la section III, sans trousseau : l'exercice mesure la
+taille de cette enveloppe-là. Le fichier du projet, lui, porte ensuite la version de la section V,
+qui la remplace.
 
 ```python
 # app/securite/champs.py

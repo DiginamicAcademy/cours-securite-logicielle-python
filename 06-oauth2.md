@@ -145,6 +145,12 @@ grant_type=authorization_code
 &code_verifier=reservation-salle-atelier-2027-01-14-aB3xK9mQ2pL7
 ```
 
+Ce client est un client public : une application de navigateur ne peut garder aucun secret, donc
+rien n'est à authentifier au point de jeton, et c'est PKCE qui tient ce rôle. Un client
+confidentiel, celui d'un serveur qui peut garder un secret, s'authentifie au même point en
+`Authorization: Basic`, comme le montre la section III. Le choix dépend du client, pas du flux :
+la même route accepte l'un et exige l'autre.
+
 Ce que le serveur rend, et qui ne contient aucun mot de passe :
 
 ```json

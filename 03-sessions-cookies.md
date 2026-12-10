@@ -412,7 +412,9 @@ une valeur `SameSite` que le navigateur aurait choisie de toute façon.
 ### Exercice 7 - Rotation à la connexion, destruction à la déconnexion
 
 Voici la route de connexion telle qu'elle a été écrite d'abord. Elle tient compte d'un cookie
-déjà présent, parce que l'auteur a voulu éviter de créer une session inutile.
+déjà présent, parce que l'auteur a voulu éviter de créer une session inutile. Le dictionnaire
+`SESSIONS` est celui que la section I a déjà écarté : il est laissé tel quel pour ne pas mêler
+deux défauts, et la correction attendue porte sur l'identifiant, pas sur le stockage.
 
 ```python
 @app.post("/session")
@@ -448,7 +450,9 @@ la victime un identifiant qu'il connaît, la victime se connecte, et l'identifia
 même, donc l'attaquant entre dans la session authentifiée.
 
 **2. La rotation.** L'ancienne ligne est supprimée avant que la nouvelle ne soit créée, et le
-second point est celui qu'on oublie.
+second point est celui qu'on oublie. Le dictionnaire `SESSIONS` cède la place à la table de la
+section I, seul stockage du chapitre : cette substitution ne fait pas partie de la correction
+demandée.
 
 ```python
 @app.post("/session")

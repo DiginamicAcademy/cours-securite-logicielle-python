@@ -52,9 +52,7 @@ Quatre confusions reviennent, et chacune laisse passer quelque chose de précis.
 | la décision prise dans le contrôle d'authentification | un contrôle qui ne connaît pas la ressource, et ne peut donc pas la protéger |
 | le droit déduit de l'interface | un client modifié qui demande ce qu'il n'a pas le droit de faire, et l'obtient |
 
-Un identifiant n'est pas un secret. Le courriel d'un compte figure dans un annuaire, dans un carnet de contacts, dans l'historique d'un autre service ; il est public par nature, et le rendre confidentiel est une illusion coûteuse. Ce qui doit rester secret est la preuve, jamais le nom.
-
-Un identifiant se change, se partage, s'écrit dans un formulaire et se recopie dans un carnet. Sa confidentialité n'est pas une propriété du système, c'est une illusion d'interface, et elle coûte cher le jour où l'annuaire des comptes devient public.
+Un identifiant n'est pas un secret. Il se change, se partage, s'écrit dans un formulaire et se recopie dans un carnet ; le courriel d'un compte figure dans un annuaire, dans un carnet de contacts, dans l'historique d'un autre service. Il est public par nature, et le rendre confidentiel est une illusion d'interface, qui coûte cher le jour où l'annuaire des comptes devient public. Ce qui doit rester secret est la preuve, jamais le nom.
 
 La conséquence dans le code est nette : trois responsabilités, trois endroits. L'identifiant arrive dans le corps de la requête et se valide comme une donnée d'entrée. La preuve se compare à un stockage qui ne la garde pas en clair. La décision se prend sur la ressource visée, à chaque appel, parce que le droit peut changer entre deux appels quand la preuve, elle, a déjà été vérifiée.
 
@@ -103,7 +101,7 @@ cle juste, autrui: 404 {"code":"introuvable","message":"Reservation introuvable.
 cle juste, sien  : 200 {"etat":"annulee"}
 ```
 
-Quatre défauts, dont aucun ne se voit à la lecture rapide. La clé est unique et partagée : elle ne dit pas qui parle, seulement que l'appelant connaît une valeur, et cette valeur est dans le code source. Le refus d'une preuve absente rend 403, qui est un code d'autorisation pour un problème d'identification. Le refus de droit rend 404, ce qui masque l'existence de la ressource mais rend le diagnostic impossible pour l'exploitant. Et surtout, le `demandeur` vient du corps de la requête : l'appelant choisit son identité, donc la comparaison qui suit ne vérifie rien du tout, elle compare deux valeurs qu'il a fournies.
+Quatre défauts, dont aucun ne se voit à la lecture rapide. La clé est unique et partagée : elle ne dit pas qui parle, seulement que l'appelant connaît une valeur, et cette valeur est dans le code source. Le refus d'une preuve absente rend 403, qui est un code d'autorisation pour un problème d'identification. Le nom du code, `refus`, n'existe pas dans l'enveloppe du socle, où les refus d'identité portent `acces_refuse` : recopié tel quel, il ajoute au journal un code orphelin que personne ne saura chercher. Le refus de droit rend 404, ce qui masque l'existence de la ressource mais rend le diagnostic impossible pour l'exploitant. Et surtout, le `demandeur` vient du corps de la requête : l'appelant choisit son identité, donc la comparaison qui suit ne vérifie rien du tout, elle compare deux valeurs qu'il a fournies.
 
 Cet inventaire est l'état de départ, écrit en clair. Une faiblesse connue et nommée n'est pas une dette cachée ; une faiblesse crue corrigée parce que le code est propre est ce qui coûte cher au premier audit.
 
