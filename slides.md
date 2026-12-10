@@ -15,6 +15,8 @@ style: |
   h3 { font-size: 26px; }
   strong { color: inherit; font-weight: 700; }
   table { font-size: 0.85em; }
+  section tr, section td { background-color: transparent !important; }
+  section th { background-color: #272133 !important; font-weight: bolder; }
   th { color: #8393f0; }
   pre { background: #17151a; color: #ccc; }
   pre code, pre code.hljs, .hljs { color: inherit !important; }
