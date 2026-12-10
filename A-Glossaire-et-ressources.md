@@ -1,4 +1,4 @@
-[← Chapitre précédent](10-protection-donnees.md) · [Sommaire](Readme.md) · [Chapitre suivant →](11-TP-05-durcissement.md)
+[← Chapitre précédent](11-TP-05-durcissement.md) · [Sommaire](Readme.md)
 
 # A - Glossaire et ressources
 
@@ -93,4 +93,4 @@ entre parenthèses est celui qui les travaille.
 
 ---
 
-[← Chapitre précédent](10-protection-donnees.md) · [Sommaire](Readme.md) · [Chapitre suivant →](11-TP-05-durcissement.md)
+[← Chapitre précédent](11-TP-05-durcissement.md) · [Sommaire](Readme.md)
