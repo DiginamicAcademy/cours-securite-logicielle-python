@@ -60,14 +60,12 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 <!-- _class: statement -->
 <!-- _header: "" -->
 
-<!-- _footer: "**hachage** : transformation a sens unique, utilisee pour stocker un secret sans le garder." -->
 # Une sécurité qui se raconte ne protège pas.
 
 Une dépendance de route, un coût de hachage, une matrice de droits : ce qui tient ne se déclare pas, il se mesure et se teste. Un mécanisme dont on ne sait pas ce qu'il refuse n'a pas été écrit, il a été espéré.
 
 ---
 
-<!-- _footer: "**OIDC** : couche d'identite batie sur OAuth 2, qui authentifie un utilisateur." -->
 ## Ce que couvre ce module
 
 - Situer les trois verbes de l'identité, les familles de facteurs et les campagnes qu'une page de connexion subit.
@@ -80,7 +78,6 @@ Dix chapitres, vingt-deux exercices, un registre de durcissement : le diagnostic
 
 ---
 
-<!-- _footer: "**JWT** : jeton signe qui porte des revendications, verifiable sans consulter de base." -->
 ## Le programme du module
 
 | # | Chapitre | Ce qu'il traite |
@@ -130,7 +127,7 @@ L'ordre ne s'inverse pas : une autorisation décidée sur un nom non prouvé ne 
 
 ---
 
-<!-- _footer: "**API** : interface de programmation : ce qu'un programme expose a un autre, sous contrat." -->
+<!-- _footer: "**API** : interface de programmation : ce qu'un programme expose à un autre, sous contrat." -->
 ## III. Une fois, puis à chaque appel
 
 ![Le nom se vérifie une fois, le jeton le remplace, la décision se reprend à chaque appel](assets/deck/m7c01-trois-questions.svg)
@@ -220,7 +217,6 @@ Une route ajoutée sans la dépendance est ouverte, et rien dans le code ne le s
 
 ---
 
-<!-- _footer: "**API** : interface de programmation : ce qu'un programme expose a un autre, sous contrat." -->
 ## X. Ce qui se relaie, ce qui ne se remplace pas
 
 | Preuve | Ce qu'elle prouve | Ce qu'elle laisse passer |
@@ -274,7 +270,7 @@ Un verrouillage définitif pousse l'attaquant au compte suivant : la fenêtre gl
 
 ---
 
-<!-- _footer: "**injection** : defaut ou une valeur fournie par l'appelant devient du code execute." -->
+<!-- _footer: "**injection** : défaut où une valeur fournie par l'appelant devient du code exécuté." -->
 ## XV. Trois emplacements, un seul visible
 
 ![La requête porte le jeton, la dépendance décide, la route ne s'exécute qu'après un nom rendu](assets/deck/m7c01-point-de-controle.svg)
@@ -338,7 +334,7 @@ sous-app publique         : 200 {"etat":"ok"}
 
 ---
 
-<!-- _footer: "**FastAPI** : cadre d'API web pour Python, bati sur Starlette et Pydantic." -->
+<!-- _footer: "**FastAPI** : cadre d'API web pour Python, bâti sur Starlette et Pydantic." -->
 ## XIX. Le test qui nomme la route ouverte
 
 ```python
@@ -376,7 +372,7 @@ La liste des routes publiques se relit à chaque revue : trois entrées se véri
 
 ---
 
-<!-- _footer: "**sel** : valeur aleatoire ajoutee avant hachage, pour que deux mots de passe identiques different." -->
+<!-- _footer: "**sel** : valeur aléatoire ajoutée avant hachage, pour que deux mots de passe identiques diffèrent." -->
 ## XXI. Journaliser un refus sans écrire le secret
 
 | À écrire | Jamais | Pourquoi |
@@ -388,7 +384,7 @@ La liste des routes publiques se relit à chaque revue : trois entrées se véri
 
 ---
 
-<!-- _footer: "**JSON** : format texte a six types de valeur, celui que l'API echange." -->
+<!-- _footer: "**JSON** : format texte à six types de valeur, celui que l'API échange." -->
 ## XXII. Une ligne, un objet JSON
 
 ![Un même refus sort deux fois : une réponse qui ne distingue rien, une ligne que l'exploitant peut compter](assets/deck/m7c01-journal-refus.svg)
@@ -560,6 +556,7 @@ for cout in (10, 12, 14):
 
 ---
 
+<!-- _footer: "**hachage** : transformation à sens unique, utilisée pour stocker un secret sans le garder." -->
 ## XI. Le choix de la bibliothèque
 
 | Bibliothèque | Ce qu'elle expose | Ce qui décide |
@@ -749,7 +746,6 @@ Un compteur de lignes encore au format ancien dit où en est la migration ; une 
 <!-- header: "03 - Sessions et cookies" -->
 <!-- _header: "" -->
 
-<!-- _footer: "**CSRF** : action declenchee a l'insu de l'utilisateur, portee par ses propres cookies." -->
 # 03 - Sessions et cookies
 
 ## I. Un état côté serveur, un identifiant opaque
@@ -763,7 +759,7 @@ Exercices 6 et 7.
 
 ---
 
-<!-- _footer: "**HTTP** : protocole requete et reponse sans etat, ou une methode dit l'intention." -->
+<!-- _footer: "**HTTP** : protocole requête et réponse sans état, où une méthode dit l'intention." -->
 ## II. Une session est un état, pas un fichier
 
 ![Trois temps d'une session : ouverture après le mot de passe, relecture et report à chaque requête, suppression de la ligne à la déconnexion](assets/deck/m7c03-cycle-session.svg)
@@ -774,7 +770,7 @@ Exercices 6 et 7.
 
 ---
 
-<!-- _footer: "**SQLModel** : bibliotheque qui reunit modele Pydantic et table SQLAlchemy." -->
+<!-- _footer: "**SQLModel** : bibliothèque qui réunit modèle Pydantic et table SQLAlchemy." -->
 ## III. Deux dates, deux questions
 
 ```python
@@ -1005,6 +1001,7 @@ def test_la_deconnexion_detruit_la_session(client):
 
 ---
 
+<!-- _footer: "**CSRF** : action déclenchée à l'insu de l'utilisateur, portée par ses propres cookies." -->
 ## XIX. CSRF : le navigateur joint le cookie tout seul
 
 - Aucune faille de l'application : le cookie part avec toute requête du site.
@@ -1301,7 +1298,6 @@ Exercices 11 à 13.
 
 ---
 
-<!-- _footer: "**HTTP** : protocole requete et reponse sans etat, ou une methode dit l'intention." -->
 ## V. La règle métier n'appartient à aucun des deux
 
 - Un membre annule sa réservation jusqu'à 24 heures avant le début.
@@ -1477,7 +1473,7 @@ HTTP 200
 
 ---
 
-<!-- _footer: "**pytest** : outil de test Python : il decouvre les fichiers test_*.py et execute leurs fonctions." -->
+<!-- _footer: "**pytest** : outil de test Python : il découvre les fichiers test_*.py et exécute leurs fonctions." -->
 ## XIV. Douze cases, douze tests
 
 Dans `tests/test_matrice.py`, `MEMBRE`, `ADMIN`, `entetes` et `CORPS_SALLE` venant de `conftest` :
@@ -1893,6 +1889,7 @@ grant_type=client_credentials
 
 ---
 
+<!-- _footer: "**JWT** : jeton signé qui porte des revendications, vérifiable sans consulter de base." -->
 ## XXXII. Se connecter avec, c'est OIDC
 
 - OIDC reprend les mêmes rôles et le même flux par code avec PKCE.
@@ -1917,6 +1914,7 @@ grant_type=client_credentials
 
 ---
 
+<!-- _footer: "**OIDC** : couche d'identité bâtie sur OAuth 2, qui authentifie un utilisateur." -->
 ## XXXV. Trois mécanismes, trois situations
 
 | Mécanisme | Pour quoi | Ce qui le porte |
