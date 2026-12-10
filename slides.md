@@ -53,7 +53,7 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 
 # Sécurité logicielle avec Python
 
-## I. Authentifier, autoriser, protéger
+## Authentifier, autoriser, protéger
 
 ---
 
@@ -68,7 +68,7 @@ Une dépendance de route, un coût de hachage, une matrice de droits : ce qui ti
 ---
 
 <!-- _footer: "**OIDC** : couche d'identite batie sur OAuth 2, qui authentifie un utilisateur." -->
-## I. Ce que couvre ce module
+## Ce que couvre ce module
 
 - Situer les trois verbes de l'identité, les familles de facteurs et les campagnes qu'une page de connexion subit.
 - Remplacer un stockage en clair, régler le coût du hachage par la mesure, migrer sans invalider un compte.
@@ -81,7 +81,7 @@ Dix chapitres, vingt-deux exercices, un registre de durcissement : le diagnostic
 ---
 
 <!-- _footer: "**JWT** : jeton signe qui porte des revendications, verifiable sans consulter de base." -->
-## II. Le programme du module
+## Le programme du module
 
 | # | Chapitre | Ce qu'il traite |
 | --- | --- | --- |
