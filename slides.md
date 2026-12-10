@@ -17,7 +17,7 @@ style: |
   table { font-size: 0.85em; }
   section img { max-height: 360px; }
   section pre { font-size: 0.9em; }
-  section footer { font-size: 0.68em; color: #c8c4d0; left: 70px; right: 70px; bottom: 32px; border-top: 1px solid #3a3542; padding-top: 6px; }
+  section .glossaire { position: absolute; left: 60px; right: 60px; bottom: 52px; font-size: 0.66em; color: #c8c4d0; border-top: 1px solid #3a3542; padding-top: 6px; }
   section tr, section td { background-color: transparent !important; }
   section th { background-color: #272133 !important; font-weight: bolder; }
   th { color: #8393f0; }
@@ -127,7 +127,6 @@ L'ordre ne s'inverse pas : une autorisation décidée sur un nom non prouvé ne 
 
 ---
 
-<!-- _footer: "**API** : interface de programmation : ce qu'un programme expose à un autre, sous contrat." -->
 ## III. Une fois, puis à chaque appel
 
 ![Le nom se vérifie une fois, le jeton le remplace, la décision se reprend à chaque appel](assets/deck/m7c01-trois-questions.svg)
@@ -136,6 +135,7 @@ L'ordre ne s'inverse pas : une autorisation décidée sur un nom non prouvé ne 
 - La décision se reprend à chaque appel, sur une ressource qui a pu changer.
 - Un `403` sur une preuve absente confond deux refus que le client ne traite pas pareil.
 - Une API qui vérifie ses jetons sans en tirer de contrôle reste ouverte.
+<div class="glossaire"><strong>API</strong> : interface de programmation : ce qu'un programme expose à un autre, sous contrat.</div>
 
 ---
 
@@ -270,7 +270,6 @@ Un verrouillage définitif pousse l'attaquant au compte suivant : la fenêtre gl
 
 ---
 
-<!-- _footer: "**injection** : défaut où une valeur fournie par l'appelant devient du code exécuté." -->
 ## XV. Trois emplacements, un seul visible
 
 ![La requête porte le jeton, la dépendance décide, la route ne s'exécute qu'après un nom rendu](assets/deck/m7c01-point-de-controle.svg)
@@ -278,6 +277,7 @@ Un verrouillage définitif pousse l'attaquant au compte suivant : la fenêtre gl
 - Un intergiciel voit la requête brute, pas la route : il lui faut une liste d'exclusions.
 - Un décorateur maison court-circuite l'injection et quitte la documentation générée.
 - La dépendance reçoit ce que la route reçoit et se teste comme une fonction.
+<div class="glossaire"><strong>injection</strong> : défaut où une valeur fournie par l'appelant devient du code exécuté.</div>
 
 ---
 
@@ -334,7 +334,6 @@ sous-app publique         : 200 {"etat":"ok"}
 
 ---
 
-<!-- _footer: "**FastAPI** : cadre d'API web pour Python, bâti sur Starlette et Pydantic." -->
 ## XIX. Le test qui nomme la route ouverte
 
 ```python
@@ -358,6 +357,7 @@ def routes_sans_controle(application: FastAPI) -> list[str]:
 ```
 
 Il ne voit que les routes déclarées à FastAPI : un point d'entrée écrit à la main lui échappe.
+<div class="glossaire"><strong>FastAPI</strong> : cadre d'API web pour Python, bâti sur Starlette et Pydantic.</div>
 
 ---
 
@@ -372,7 +372,6 @@ La liste des routes publiques se relit à chaque revue : trois entrées se véri
 
 ---
 
-<!-- _footer: "**sel** : valeur aléatoire ajoutée avant hachage, pour que deux mots de passe identiques diffèrent." -->
 ## XXI. Journaliser un refus sans écrire le secret
 
 | À écrire | Jamais | Pourquoi |
@@ -381,10 +380,10 @@ La liste des routes publiques se relit à chaque revue : trois entrées se véri
 | l'identifiant présenté, avec une durée | le jeton et l'en-tête `Authorization` | la valeur vaut un accès |
 | l'adresse d'origine, même durée | l'empreinte et son sel | elles se cassent hors ligne |
 | un code interne court et stable | le corps de la requête entier | il contient les trois précédents |
+<div class="glossaire"><strong>sel</strong> : valeur aléatoire ajoutée avant hachage, pour que deux mots de passe identiques diffèrent.</div>
 
 ---
 
-<!-- _footer: "**JSON** : format texte à six types de valeur, celui que l'API échange." -->
 ## XXII. Une ligne, un objet JSON
 
 ![Un même refus sort deux fois : une réponse qui ne distingue rien, une ligne que l'exploitant peut compter](assets/deck/m7c01-journal-refus.svg)
@@ -396,6 +395,7 @@ La liste des routes publiques se relit à chaque revue : trois entrées se véri
 - Une phrase concaténée ne se compte pas sans une expression régulière fragile.
 - L'instant s'écrit en UTC de bout en bout, ou avec son décalage, jamais les deux.
 - Le contrôle est un test qui sérialise une ligne et vérifie les champs interdits.
+<div class="glossaire"><strong>JSON</strong> : format texte à six types de valeur, celui que l'API échange.</div>
 
 ---
 
@@ -556,7 +556,6 @@ for cout in (10, 12, 14):
 
 ---
 
-<!-- _footer: "**hachage** : transformation à sens unique, utilisée pour stocker un secret sans le garder." -->
 ## XI. Le choix de la bibliothèque
 
 | Bibliothèque | Ce qu'elle expose | Ce qui décide |
@@ -566,6 +565,7 @@ for cout in (10, 12, 14):
 | `hashlib` | du hachage général, sans coût réglable | ne convient pas à un stockage de secret |
 
 Le critère n'est pas la popularité mais la forme de l'API : une fonction qui prend l'empreinte entière et rend un booléen.
+<div class="glossaire"><strong>hachage</strong> : transformation à sens unique, utilisée pour stocker un secret sans le garder.</div>
 
 ---
 
@@ -759,7 +759,6 @@ Exercices 6 et 7.
 
 ---
 
-<!-- _footer: "**HTTP** : protocole requête et réponse sans état, où une méthode dit l'intention." -->
 ## II. Une session est un état, pas un fichier
 
 ![Trois temps d'une session : ouverture après le mot de passe, relecture et report à chaque requête, suppression de la ligne à la déconnexion](assets/deck/m7c03-cycle-session.svg)
@@ -767,10 +766,10 @@ Exercices 6 et 7.
 - HTTP ne garde aucune mémoire : l'état est créé à la connexion, côté serveur.
 - Le cookie ne porte qu'un identifiant ; la ligne porte l'utilisateur et l'expiration.
 - La déconnexion supprime la ligne, pas seulement le cookie du client.
+<div class="glossaire"><strong>HTTP</strong> : protocole requête et réponse sans état, où une méthode dit l'intention.</div>
 
 ---
 
-<!-- _footer: "**SQLModel** : bibliothèque qui réunit modèle Pydantic et table SQLAlchemy." -->
 ## III. Deux dates, deux questions
 
 ```python
@@ -790,6 +789,7 @@ class Session(SQLModel, table=True):
 - `cree_le` : depuis quand la session dure, pour la durée maximale absolue.
 - `expire_le` : jusqu'à quand elle vaut, pour l'inactivité.
 - La plus courte des deux gagne.
+<div class="glossaire"><strong>SQLModel</strong> : bibliothèque qui réunit modèle Pydantic et table SQLAlchemy.</div>
 
 ---
 
@@ -1001,12 +1001,12 @@ def test_la_deconnexion_detruit_la_session(client):
 
 ---
 
-<!-- _footer: "**CSRF** : action déclenchée à l'insu de l'utilisateur, portée par ses propres cookies." -->
 ## XIX. CSRF : le navigateur joint le cookie tout seul
 
 - Aucune faille de l'application : le cookie part avec toute requête du site.
 - La page hostile n'a pas besoin de lire le cookie, seulement qu'il parte.
 - Une balise suffit : la victime n'a rien fait, et l'action est passée.
+<div class="glossaire"><strong>CSRF</strong> : action déclenchée à l'insu de l'utilisateur, portée par ses propres cookies.</div>
 
 ---
 
@@ -1220,7 +1220,6 @@ def valider(jeton: str, cle_publique: str) -> dict[str, Any]:
 
 ---
 
-<!-- _footer: "**XSS** : injection de script dans une page que verra un autre utilisateur." -->
 ## XIV. Où ranger le jeton côté client
 
 | Emplacement | Survit au rechargement | Lisible par un script | Ce qu'une page compromise permet |
@@ -1232,6 +1231,7 @@ def valider(jeton: str, cle_publique: str) -> dict[str, Any]:
 - Le cookie se règle avec ses trois attributs à la fois.
 - Ici, pas de navigateur : le jeton voyage dans l'en-tête `Authorization`.
 - Pour un script : jamais dans un fichier, jamais dans un journal.
+<div class="glossaire"><strong>XSS</strong> : injection de script dans une page que verra un autre utilisateur.</div>
 
 ---
 
@@ -1473,7 +1473,6 @@ HTTP 200
 
 ---
 
-<!-- _footer: "**pytest** : outil de test Python : il découvre les fichiers test_*.py et exécute leurs fonctions." -->
 ## XIV. Douze cases, douze tests
 
 Dans `tests/test_matrice.py`, `MEMBRE`, `ADMIN`, `entetes` et `CORPS_SALLE` venant de `conftest` :
@@ -1499,6 +1498,7 @@ def test_matrice_de_droits(client, qui, attendu):
 - Douze cases de matrice, plus six autres cas dans le même projet.
 - Une case sans test est une autorisation que personne n'a relue.
 - Le nombre de tests doit égaler le nombre de cases : un compte vert seul ne vaut rien.
+<div class="glossaire"><strong>pytest</strong> : outil de test Python : il découvre les fichiers test_*.py et exécute leurs fonctions.</div>
 
 ---
 
@@ -1889,12 +1889,12 @@ grant_type=client_credentials
 
 ---
 
-<!-- _footer: "**JWT** : jeton signé qui porte des revendications, vérifiable sans consulter de base." -->
 ## XXXII. Se connecter avec, c'est OIDC
 
 - OIDC reprend les mêmes rôles et le même flux par code avec PKCE.
 - Il ajoute un `id_token`, JWT signé : `iss`, `sub`, `aud`, `exp`.
 - Il publie un document de découverte et un point d'accès `userinfo`.
+<div class="glossaire"><strong>JWT</strong> : jeton signé qui porte des revendications, vérifiable sans consulter de base.</div>
 
 ---
 
@@ -1914,7 +1914,6 @@ grant_type=client_credentials
 
 ---
 
-<!-- _footer: "**OIDC** : couche d'identité bâtie sur OAuth 2, qui authentifie un utilisateur." -->
 ## XXXV. Trois mécanismes, trois situations
 
 | Mécanisme | Pour quoi | Ce qui le porte |
@@ -1924,6 +1923,7 @@ grant_type=client_credentials
 | délégation OAuth2 et OIDC | un tiers détient déjà l'identité | un `id_token`, un `sub` |
 
 - Choisir la délégation quand la session suffit ajoute une dépendance à chaque connexion.
+<div class="glossaire"><strong>OIDC</strong> : couche d'identité bâtie sur OAuth 2, qui authentifie un utilisateur.</div>
 
 ---
 
