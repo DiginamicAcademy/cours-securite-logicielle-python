@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-matrice-droits">
+  <title id="titre-matrice-droits">Matrice de droits : quatre routes, trois situations, un code par case</title>
+  <desc>Quatre routes croisées avec trois situations : un membre sur sa réservation, un membre sur celle d'un autre, un administrateur. Chaque case porte le code HTTP attendu, et non un oui ou un non : 200 et 201 et 204 pour les réponses servies, 403 et 404 pour les refus. Les cases de refus sont en trait pointillé. Douze cases, donc douze tests.</desc>
+  <defs>
+    <style>
+      .entete { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .servi { fill: none; stroke: #7c5ce6; stroke-width: 1.5; }
+      .refus { fill: none; stroke: #7c5ce6; stroke-width: 2; stroke-dasharray: 7 5; }
+      .titre { fill: #1f2328; font-family: sans-serif; font-size: 15px; font-weight: bold; }
+      .colonne { fill: #1f2328; font-family: sans-serif; font-size: 14px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .code { fill: #1f2328; font-family: monospace; font-size: 16px; font-weight: bold; }
+      .mono { fill: #1f2328; font-family: monospace; font-size: 14px; }
+      .legende { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+    </style>
+  </defs>
+
+  <rect class="entete" x="40" y="60" width="400" height="80" rx="6"/>
+  <text class="titre" x="60" y="106">Route</text>
+
+  <rect class="entete" x="460" y="60" width="200" height="80" rx="6"/>
+  <text class="colonne" x="560" y="90" text-anchor="middle">membre,</text>
+  <text class="colonne" x="560" y="112" text-anchor="middle">sa réservation</text>
+
+  <rect class="entete" x="660" y="60" width="200" height="80" rx="6"/>
+  <text class="colonne" x="760" y="90" text-anchor="middle">membre,</text>
+  <text class="colonne" x="760" y="112" text-anchor="middle">celle d'un autre</text>
+
+  <rect class="entete" x="860" y="60" width="200" height="80" rx="6"/>
+  <text class="colonne" x="960" y="106" text-anchor="middle">administrateur</text>
+
+  <rect class="servi" x="40" y="140" width="400" height="76" rx="6"/>
+  <text class="mono" x="60" y="172">GET /salles</text>
+  <text class="legende" x="60" y="196">la liste, filtrée par visibilité</text>
+  <rect class="servi" x="460" y="140" width="200" height="76" rx="6"/>
+  <text class="code" x="560" y="186" text-anchor="middle">200</text>
+  <rect class="servi" x="660" y="140" width="200" height="76" rx="6"/>
+  <text class="code" x="760" y="186" text-anchor="middle">200</text>
+  <rect class="servi" x="860" y="140" width="200" height="76" rx="6"/>
+  <text class="code" x="960" y="186" text-anchor="middle">200</text>
+
+  <rect class="servi" x="40" y="216" width="400" height="76" rx="6"/>
+  <text class="mono" x="60" y="248">POST /salles</text>
+  <text class="legende" x="60" y="272">création, réservée à l'administration</text>
+  <rect class="refus" x="460" y="216" width="200" height="76" rx="6"/>
+  <text class="code" x="560" y="262" text-anchor="middle">403</text>
+  <rect class="refus" x="660" y="216" width="200" height="76" rx="6"/>
+  <text class="code" x="760" y="262" text-anchor="middle">403</text>
+  <rect class="servi" x="860" y="216" width="200" height="76" rx="6"/>
+  <text class="code" x="960" y="262" text-anchor="middle">201</text>
+
+  <rect class="servi" x="40" y="292" width="400" height="76" rx="6"/>
+  <text class="mono" x="60" y="324">GET /reservations/{id}</text>
+  <text class="legende" x="60" y="348">lecture d'une réservation précise</text>
+  <rect class="servi" x="460" y="292" width="200" height="76" rx="6"/>
+  <text class="code" x="560" y="338" text-anchor="middle">200</text>
+  <rect class="refus" x="660" y="292" width="200" height="76" rx="6"/>
+  <text class="code" x="760" y="338" text-anchor="middle">404</text>
+  <rect class="servi" x="860" y="292" width="200" height="76" rx="6"/>
+  <text class="code" x="960" y="338" text-anchor="middle">200</text>
+
+  <rect class="servi" x="40" y="368" width="400" height="76" rx="6"/>
+  <text class="mono" x="60" y="400">DELETE /reservations/{id}</text>
+  <text class="legende" x="60" y="424">annulation de la réservation</text>
+  <rect class="servi" x="460" y="368" width="200" height="76" rx="6"/>
+  <text class="code" x="560" y="414" text-anchor="middle">204</text>
+  <rect class="refus" x="660" y="368" width="200" height="76" rx="6"/>
+  <text class="code" x="760" y="414" text-anchor="middle">404</text>
+  <rect class="servi" x="860" y="368" width="200" height="76" rx="6"/>
+  <text class="code" x="960" y="414" text-anchor="middle">204</text>
+
+  <text class="legende" x="40" y="482">Trait plein : la réponse servie. Trait pointillé : le refus, qui est ce qu'on écrit.</text>
+  <text class="legende" x="40" y="506">Le 404 sur la réservation d'un autre est un choix documenté : il ne dit pas que la ligne existe.</text>
+  <text class="legende" x="40" y="530">Douze cases, donc douze tests. La colonne DELETE suppose une demande faite plus de 24 heures avant le début.</text>
+</svg>

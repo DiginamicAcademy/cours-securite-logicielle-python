@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-cle-partagee-cle-paire">
+  <title id="titre-cle-partagee-cle-paire">Deux colonnes : une clé unique et une paire de clés, et ce que chacune permet</title>
+  <desc>A gauche, la clé unique sert à chiffrer et à déchiffrer, suffit quand celui qui écrit et celui qui lit sont le même système, et devient coûteuse dès que le partage s'ouvre : quatre partenaires réclament six clés. A droite, la paire sépare une clé publique que tout le monde lit et une clé privée que son porteur garde ; chiffrer avec la publique sert la confidentialité, signer avec la privée sert l'authenticité, et aucun secret ne circule.</desc>
+  <defs>
+    <marker id="pointe-cles" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6aa0"/>
+    </marker>
+    <style>
+      .noeud { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .colonne { fill: #1f2328; font-family: sans-serif; font-size: 17px; font-weight: bold; }
+      .sous-titre { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .legende { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .trait { stroke: #5f6aa0; stroke-width: 2; fill: none; }
+      .frontiere { stroke: #5f6aa0; stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+      .puce { fill: #7c5ce6; }
+    </style>
+  </defs>
+
+  <path class="frontiere" d="M 560 40 L 560 590"/>
+
+  <text class="colonne" x="60" y="60">Clé unique, symétrique</text>
+  <text class="sous-titre" x="60" y="84">une seule clé, la même pour chiffrer et pour déchiffrer</text>
+
+  <text class="colonne" x="600" y="60">Paire de clés, asymétrique</text>
+  <text class="sous-titre" x="600" y="84">une publique que tout le monde lit, une privée que son porteur garde</text>
+
+  <rect class="noeud" x="60" y="120" width="190" height="46" rx="8"/>
+  <text class="detail" x="76" y="148">chiffrer</text>
+  <rect class="noeud" x="290" y="120" width="190" height="46" rx="8"/>
+  <text class="detail" x="306" y="148">déchiffrer</text>
+  <path class="trait" d="M 250 143 L 286 143" marker-end="url(#pointe-cles)"/>
+  <text class="legende" x="60" y="192">la même clé des deux côtés</text>
+
+  <rect class="noeud" x="600" y="110" width="190" height="46" rx="8"/>
+  <text class="legende" x="612" y="138">chiffrer, clé publique</text>
+  <rect class="noeud" x="810" y="110" width="190" height="46" rx="8"/>
+  <text class="legende" x="822" y="138">ouvrir, clé privée</text>
+  <path class="trait" d="M 790 133 L 806 133" marker-end="url(#pointe-cles)"/>
+
+  <rect class="noeud" x="600" y="168" width="190" height="46" rx="8"/>
+  <text class="legende" x="612" y="196">signer, clé privée</text>
+  <rect class="noeud" x="810" y="168" width="190" height="46" rx="8"/>
+  <text class="legende" x="822" y="196">vérifier, clé publique</text>
+  <path class="trait" d="M 790 191 L 806 191" marker-end="url(#pointe-cles)"/>
+  <text class="legende" x="600" y="238">deux usages, deux sens de circulation</text>
+
+  <circle class="puce" cx="48" cy="288" r="3"/>
+  <text class="detail" x="62" y="293">Une seule clé, la même pour chiffrer et</text>
+  <text class="detail" x="62" y="315">déchiffrer.</text>
+
+  <circle class="puce" cx="48" cy="347" r="3"/>
+  <text class="detail" x="62" y="352">Suffit quand celui qui écrit et celui qui lit</text>
+  <text class="detail" x="62" y="374">sont le même système : colonne, sauvegarde,</text>
+  <text class="detail" x="62" y="396">export.</text>
+
+  <circle class="puce" cx="48" cy="428" r="3"/>
+  <text class="detail" x="62" y="433">Rapide, et sans aucune infrastructure à poser.</text>
+
+  <circle class="puce" cx="48" cy="487" r="3"/>
+  <text class="detail" x="62" y="492">Quatre partenaires réclament six clés,</text>
+  <text class="detail" x="62" y="514">et six façons d'en perdre une.</text>
+
+  <circle class="puce" cx="48" cy="548" r="3"/>
+  <text class="detail" x="62" y="553">La rotation ne protège que ce qui est</text>
+  <text class="detail" x="62" y="575">chiffré après elle.</text>
+
+  <circle class="puce" cx="588" cy="288" r="3"/>
+  <text class="detail" x="602" y="293">Confidentialité : on chiffre avec la publique</text>
+  <text class="detail" x="602" y="315">du destinataire, lui seul ouvre avec la sienne.</text>
+
+  <circle class="puce" cx="588" cy="347" r="3"/>
+  <text class="detail" x="602" y="352">Signature : on signe avec sa privée, chacun</text>
+  <text class="detail" x="602" y="374">vérifie avec la publique correspondante.</text>
+
+  <circle class="puce" cx="588" cy="406" r="3"/>
+  <text class="detail" x="602" y="411">Aucun secret partagé ne circule, et rien ne</text>
+  <text class="detail" x="602" y="433">se révoque chez un partenaire.</text>
+
+  <circle class="puce" cx="588" cy="465" r="3"/>
+  <text class="detail" x="602" y="470">Une clé publique ne dit pas à qui elle</text>
+  <text class="detail" x="602" y="492">appartient : un certificat le dit.</text>
+
+  <circle class="puce" cx="588" cy="524" r="3"/>
+  <text class="detail" x="602" y="529">Plusieurs ordres de grandeur plus lent,</text>
+  <text class="detail" x="602" y="551">d'où l'usage hybride : l'asymétrie convient</text>
+  <text class="detail" x="602" y="573">d'une clé symétrique, qui chiffre le volume.</text>
+</svg>

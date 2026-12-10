@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="730" viewBox="0 0 1120 730" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-sequence-code-pkce">
+  <title id="titre-sequence-code-pkce">Séquence du flux par code avec PKCE : deux allers-retours et un vérificateur qui ne quitte jamais le client</title>
+  <desc>Quatre colonnes : le propriétaire, le client, le serveur d'autorisation et le serveur de ressource. Le premier aller-retour passe par le navigateur, du client vers le serveur d'autorisation avec le défi, puis revient par une redirection qui porte un code. Le second se joue directement entre le client et le serveur d'autorisation, qui reçoit le vérificateur et rend le jeton. Le jeton ne passe jamais par l'adresse.</desc>
+  <defs>
+    <marker id="pointe-seq-pkce" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6aa0"/>
+    </marker>
+    <style>
+      .acteur { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .vie { stroke: #5f6aa0; stroke-width: 1.5; stroke-dasharray: 6 6; fill: none; }
+      .trait { stroke: #5f6aa0; stroke-width: 2; fill: none; }
+      .retour { stroke: #5f6aa0; stroke-width: 1.5; stroke-dasharray: 7 5; fill: none; }
+      .nom { fill: #1f2328; font-family: sans-serif; font-size: 14px; font-weight: bold; }
+      .message { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+    </style>
+  </defs>
+
+  <rect class="acteur" x="40" y="26" width="200" height="48" rx="8"/>
+  <text class="nom" x="140" y="56" text-anchor="middle">Propriétaire</text>
+  <rect class="acteur" x="320" y="26" width="200" height="48" rx="8"/>
+  <text class="nom" x="420" y="56" text-anchor="middle">Client</text>
+  <rect class="acteur" x="620" y="26" width="200" height="48" rx="8"/>
+  <text class="nom" x="720" y="56" text-anchor="middle">Serveur d'autorisation</text>
+  <rect class="acteur" x="900" y="26" width="200" height="48" rx="8"/>
+  <text class="nom" x="1000" y="56" text-anchor="middle">Serveur de ressource</text>
+
+  <path class="vie" d="M 140 74 L 140 660"/>
+  <path class="vie" d="M 420 74 L 420 660"/>
+  <path class="vie" d="M 720 74 L 720 660"/>
+  <path class="vie" d="M 1000 74 L 1000 660"/>
+
+  <path class="trait" d="M 140 110 L 416 110" marker-end="url(#pointe-seq-pkce)"/>
+  <text class="message" x="280" y="102" text-anchor="middle">ouvre le client, demande ses réservations</text>
+
+  <path class="trait" d="M 420 170 L 470 170 L 470 200 L 424 200" marker-end="url(#pointe-seq-pkce)"/>
+  <text class="message" x="484" y="178">tire state et code_verifier,</text>
+  <text class="message" x="484" y="196">calcule le défi S256</text>
+
+  <path class="retour" d="M 420 250 L 144 250" marker-end="url(#pointe-seq-pkce)"/>
+  <text class="message" x="280" y="216" text-anchor="middle">redirige vers /authorize : client_id, redirect_uri,</text>
+  <text class="message" x="280" y="234" text-anchor="middle">scope, state, code_challenge</text>
+
+  <path class="trait" d="M 140 320 L 716 320" marker-end="url(#pointe-seq-pkce)"/>
+  <text class="message" x="430" y="312" text-anchor="middle">s'authentifie et consent, le client ne voit jamais le mot de passe</text>
+
+  <path class="retour" d="M 720 370 L 144 370" marker-end="url(#pointe-seq-pkce)"/>
+  <text class="message" x="430" y="362" text-anchor="middle">302 vers redirect_uri, avec code et state</text>
+
+  <path class="trait" d="M 140 420 L 416 420" marker-end="url(#pointe-seq-pkce)"/>
+  <text class="message" x="280" y="412" text-anchor="middle">rend le code et l'état reçu</text>
+
+  <path class="trait" d="M 420 480 L 716 480" marker-end="url(#pointe-seq-pkce)"/>
+  <text class="message" x="570" y="446" text-anchor="middle">POST /token avec code, code_verifier</text>
+  <text class="message" x="570" y="464" text-anchor="middle">et redirect_uri</text>
+
+  <path class="retour" d="M 720 530 L 424 530" marker-end="url(#pointe-seq-pkce)"/>
+  <text class="message" x="570" y="522" text-anchor="middle">access_token, Bearer, expires_in 3600, scope</text>
+
+  <path class="trait" d="M 420 590 L 996 590" marker-end="url(#pointe-seq-pkce)"/>
+  <text class="message" x="710" y="582" text-anchor="middle">GET avec Authorization Bearer</text>
+
+  <path class="retour" d="M 1000 630 L 424 630" marker-end="url(#pointe-seq-pkce)"/>
+  <text class="message" x="710" y="622" text-anchor="middle">200, la donnée demandée</text>
+
+  <text class="message" x="40" y="692">Premier aller-retour par le navigateur, second directement entre le client et le serveur d'autorisation : le jeton ne passe jamais par l'adresse.</text>
+  <text class="message" x="40" y="714">Le vérificateur ne quitte jamais le client, et un code rejoué ou un vérificateur qui ne correspond pas rendent invalid_grant.</text>
+</svg>

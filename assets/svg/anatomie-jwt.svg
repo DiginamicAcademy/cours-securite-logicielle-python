@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-anatomie-jwt">
+  <title id="titre-anatomie-jwt">Les trois segments d'un JWT, ce que chacun contient, ce qu'il prouve</title>
+  <desc>Le jeton se lit comme trois morceaux séparés par deux points. Le premier porte l'algorithme et le type, le deuxième les claims, le troisième la signature. Les deux premiers se décodent sans aucune clé et ne prouvent rien ; le troisième seul établit qui a signé et que rien n'a bougé.</desc>
+  <defs>
+    <style>
+      .noeud { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .carte { fill: none; stroke: #7c5ce6; stroke-width: 1.5; }
+      .titre { fill: #1f2328; font-family: sans-serif; font-size: 16px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .legende { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .mono { fill: #1f2328; font-family: monospace; font-size: 13px; }
+      .point { fill: #1f2328; font-family: sans-serif; font-size: 28px; }
+      .trait { stroke: #5f6aa0; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+
+  <text class="titre" x="40" y="70">1. En-tête</text>
+  <text class="titre" x="368" y="70">2. Charge utile</text>
+  <text class="titre" x="796" y="70">3. Signature</text>
+
+  <rect class="noeud" x="40" y="86" width="300" height="90" rx="8"/>
+  <text class="mono" x="56" y="126">eyJhbGciOiJSUzI1NiIsInR5cCI6</text>
+  <text class="mono" x="56" y="148">IkpXVCJ9</text>
+
+  <text class="point" x="348" y="140">.</text>
+
+  <rect class="noeud" x="368" y="86" width="400" height="90" rx="8"/>
+  <text class="detail" x="384" y="122">les claims, encodés en base64url</text>
+  <text class="mono" x="384" y="148">eyJpc3MiOiJyZXNlcnZhdGlvbi1sYWJvIi...</text>
+
+  <text class="point" x="776" y="140">.</text>
+
+  <rect class="noeud" x="796" y="86" width="284" height="90" rx="8"/>
+  <text class="detail" x="812" y="122">342 caractères</text>
+  <text class="legende" x="812" y="148">RS256 sur les deux premiers</text>
+
+  <path class="trait" d="M 190 176 L 190 220"/>
+  <path class="trait" d="M 568 176 L 568 220"/>
+  <path class="trait" d="M 938 176 L 938 220"/>
+
+  <rect class="carte" x="40" y="220" width="300" height="190" rx="8"/>
+  <text class="titre" x="60" y="250">Ce qu'il contient</text>
+  <text class="detail" x="60" y="280">l'algorithme et le type</text>
+  <text class="mono" x="60" y="308">{"alg":"RS256","typ":"JWT"}</text>
+  <text class="legende" x="60" y="340">lisible sans clé</text>
+  <text class="legende" x="60" y="362">ne prouve rien</text>
+
+  <rect class="carte" x="368" y="220" width="400" height="190" rx="8"/>
+  <text class="titre" x="388" y="250">Ce qu'il contient</text>
+  <text class="mono" x="388" y="280">iss = reservation-labo</text>
+  <text class="mono" x="388" y="302">sub = u-001</text>
+  <text class="mono" x="388" y="324">aud = api-reservation</text>
+  <text class="mono" x="388" y="346">exp = 1796891929</text>
+  <text class="legende" x="388" y="376">lisible sans clé, ne prouve rien</text>
+
+  <rect class="carte" x="796" y="220" width="284" height="190" rx="8"/>
+  <text class="titre" x="816" y="250">Ce qu'elle prouve</text>
+  <text class="detail" x="816" y="280">qui a signé</text>
+  <text class="detail" x="816" y="304">et que rien n'a bougé</text>
+  <text class="legende" x="816" y="336">illisible sans la clé</text>
+  <text class="legende" x="816" y="358">seul segment qui décide</text>
+
+  <text class="legende" x="40" y="456">Les deux premiers segments se décodent sans aucune clé : un jeton signé étale sa charge utile à quiconque le reçoit.</text>
+  <text class="legende" x="40" y="480">Le troisième ne cache rien non plus : il établit que ces deux segments sont exactement ceux que le détenteur de la clé a signés.</text>
+  <text class="legende" x="40" y="504">Un jeton de 571 caractères pour une paire de 2048 bits, dont 342 de signature, se transporte à chaque requête, jamais dans une adresse.</text>
+</svg>

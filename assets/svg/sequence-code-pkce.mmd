@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    participant P as Propriétaire
+    participant C as Client
+    participant SA as Serveur d'autorisation
+    participant SR as Serveur de ressource
+    P->>C: ouvre le client, demande ses réservations
+    C->>C: tire state et code_verifier, calcule le défi S256
+    C-->>P: redirige vers /authorize avec client_id, redirect_uri, scope, state et code_challenge
+    P->>SA: s'authentifie et consent, le client ne voit jamais le mot de passe
+    SA-->>P: 302 vers redirect_uri, avec code et state
+    P->>C: rend le code et l'état reçu
+    C->>SA: POST /token avec code, code_verifier et redirect_uri
+    Note over C,SA: second aller-retour, sans navigateur<br/>invalid_grant si le vérificateur ne correspond pas
+    SA-->>C: access_token, Bearer, expires_in 3600, scope
+    C->>SR: GET avec Authorization Bearer
+    SR-->>C: 200, la donnée demandée

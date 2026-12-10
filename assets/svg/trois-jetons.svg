@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-trois-jetons">
+  <title id="titre-trois-jetons">Trois jetons côte à côte : destinataire, durée de vie, claims lisibles</title>
+  <desc>Le jeton d'accès est un JWT destiné à l'API de ressource, présenté à chaque appel, lisible sans être nécessairement décodé, et il porte une portée. Le jeton d'identité est un JWT destiné au client, jamais présenté à une API, et sa charge utile se lit volontairement. Le jeton de rafraîchissement est une chaîne opaque de trente-trois caractères, destinée au point de terminaison de jeton, sans aucun claim lisible.</desc>
+  <defs>
+    <style>
+      .entete { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .cellule { fill: none; stroke: #7c5ce6; stroke-width: 1.5; }
+      .etiquette { fill: #1f2328; font-family: sans-serif; font-size: 14px; font-weight: bold; }
+      .titre { fill: #1f2328; font-family: sans-serif; font-size: 15px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .legende { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .mono { fill: #1f2328; font-family: monospace; font-size: 13px; }
+    </style>
+  </defs>
+
+  <rect class="entete" x="200" y="40" width="290" height="90" rx="6"/>
+  <text class="titre" x="220" y="70">Jeton d'accès</text>
+  <text class="legende" x="220" y="96">JWT signé RS256</text>
+  <text class="legende" x="220" y="116">aud : api-reservation</text>
+
+  <rect class="entete" x="510" y="40" width="290" height="90" rx="6"/>
+  <text class="titre" x="530" y="70">Jeton d'identité</text>
+  <text class="legende" x="530" y="96">JWT signé RS256</text>
+  <text class="legende" x="530" y="116">aud : api-reservation-labo</text>
+
+  <rect class="entete" x="820" y="40" width="280" height="90" rx="6"/>
+  <text class="titre" x="840" y="70">Jeton de rafraîchissement</text>
+  <text class="legende" x="840" y="96">chaîne opaque, 33 caractères</text>
+  <text class="legende" x="840" y="116">préfixe rt_, puis du hasard</text>
+
+  <rect class="cellule" x="20" y="140" width="170" height="76" rx="6"/>
+  <text class="etiquette" x="36" y="184">Destinataire</text>
+  <rect class="cellule" x="200" y="140" width="290" height="76" rx="6"/>
+  <text class="detail" x="216" y="184">l'API de ressource</text>
+  <rect class="cellule" x="510" y="140" width="290" height="76" rx="6"/>
+  <text class="detail" x="526" y="184">le client</text>
+  <rect class="cellule" x="820" y="140" width="280" height="76" rx="6"/>
+  <text class="detail" x="836" y="184">le service de jeton</text>
+
+  <rect class="cellule" x="20" y="226" width="170" height="76" rx="6"/>
+  <text class="etiquette" x="36" y="270">Présenté par</text>
+  <rect class="cellule" x="200" y="226" width="290" height="76" rx="6"/>
+  <text class="detail" x="216" y="270">le client, à chaque appel</text>
+  <rect class="cellule" x="510" y="226" width="290" height="76" rx="6"/>
+  <text class="detail" x="526" y="270">personne : jamais à une API</text>
+  <rect class="cellule" x="820" y="226" width="280" height="76" rx="6"/>
+  <text class="detail" x="836" y="270">le client, pour renouveler</text>
+
+  <rect class="cellule" x="20" y="312" width="170" height="60" rx="6"/>
+  <text class="etiquette" x="36" y="348">Durée de vie</text>
+  <rect class="cellule" x="200" y="312" width="290" height="60" rx="6"/>
+  <text class="detail" x="216" y="348">courte</text>
+  <rect class="cellule" x="510" y="312" width="290" height="60" rx="6"/>
+  <text class="detail" x="526" y="348">très courte</text>
+  <rect class="cellule" x="820" y="312" width="280" height="60" rx="6"/>
+  <text class="detail" x="836" y="348">longue</text>
+
+  <rect class="cellule" x="20" y="382" width="170" height="60" rx="6"/>
+  <text class="etiquette" x="36" y="418">Lisible</text>
+  <rect class="cellule" x="200" y="382" width="290" height="60" rx="6"/>
+  <text class="detail" x="216" y="418">pas nécessairement</text>
+  <rect class="cellule" x="510" y="382" width="290" height="60" rx="6"/>
+  <text class="detail" x="526" y="418">oui, et c'est voulu</text>
+  <rect class="cellule" x="820" y="382" width="280" height="60" rx="6"/>
+  <text class="detail" x="836" y="418">non, aucun claim</text>
+
+  <rect class="cellule" x="20" y="452" width="170" height="100" rx="6"/>
+  <text class="etiquette" x="36" y="508">Claims visibles</text>
+  <rect class="cellule" x="200" y="452" width="290" height="100" rx="6"/>
+  <text class="mono" x="216" y="480">sub = u-8f3a21</text>
+  <text class="mono" x="216" y="502">scope = reservations:lire</text>
+  <text class="mono" x="216" y="524">reservations:ecrire</text>
+  <rect class="cellule" x="510" y="452" width="290" height="100" rx="6"/>
+  <text class="mono" x="526" y="480">sub = u-8f3a21</text>
+  <text class="mono" x="526" y="502">email, nonce, auth_time</text>
+  <text class="mono" x="526" y="524">exp, iat</text>
+  <rect class="cellule" x="820" y="452" width="280" height="100" rx="6"/>
+  <text class="mono" x="836" y="480">rt_6Jd2...</text>
+  <text class="legende" x="836" y="506">rien de destiné au client,</text>
+  <text class="legende" x="836" y="526">donc rien de lisible</text>
+
+  <rect class="cellule" x="20" y="562" width="170" height="60" rx="6"/>
+  <text class="etiquette" x="36" y="598">Ce qu'on y cherche</text>
+  <rect class="cellule" x="200" y="562" width="290" height="60" rx="6"/>
+  <text class="detail" x="216" y="598">une portée, une décision</text>
+  <rect class="cellule" x="510" y="562" width="290" height="60" rx="6"/>
+  <text class="detail" x="526" y="598">une identité</text>
+  <rect class="cellule" x="820" y="562" width="280" height="60" rx="6"/>
+  <text class="detail" x="836" y="598">rien, on l'échange</text>
+</svg>

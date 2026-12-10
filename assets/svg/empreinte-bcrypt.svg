@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-empreinte-bcrypt">
+  <title id="titre-empreinte-bcrypt">Décomposition d'une empreinte bcrypt en algorithme, coût, sel et condensat</title>
+  <desc>Une chaîne de soixante caractères est découpée en quatre fragments soulignés : le préfixe 2b qui nomme l'algorithme et la version, le coût lu comme un exposant de deux, le sel de vingt-deux caractères tiré à chaque écriture, et le condensat de trente et un caractères. Chaque fragment mène à une carte qui donne sa longueur et son rôle.</desc>
+  <defs>
+    <style>
+      .carte { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .titre { fill: #1f2328; font-family: sans-serif; font-size: 16px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .legende { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .empreinte { fill: #1f2328; font-family: monospace; font-size: 16px; }
+      .trait { stroke: #5f6aa0; stroke-width: 1.5; fill: none; }
+      .souligne { stroke: #7c5ce6; stroke-width: 3; fill: none; }
+    </style>
+  </defs>
+
+  <text class="legende" x="20" y="52">la valeur rangée en base, telle quelle</text>
+
+  <text class="empreinte" x="80" y="90">$2b$</text>
+  <text class="empreinte" x="118.4" y="90">12</text>
+  <text class="empreinte" x="137.6" y="90">$</text>
+  <text class="empreinte" x="147.2" y="90">Q82l.A19JvIxMk6PlahycO</text>
+  <text class="empreinte" x="358.4" y="90">tJUNssyjoy.wBgC5fbGxR5vNRWSDgJS</text>
+
+  <line class="souligne" x1="80" y1="100" x2="118.4" y2="100"/>
+  <line class="souligne" x1="118.4" y1="100" x2="137.6" y2="100"/>
+  <line class="souligne" x1="147.2" y1="100" x2="358.4" y2="100"/>
+  <line class="souligne" x1="358.4" y1="100" x2="656" y2="100"/>
+
+  <path class="trait" d="M 99 104 L 142 170"/>
+  <path class="trait" d="M 128 104 L 407 170"/>
+  <path class="trait" d="M 252 104 L 672 170"/>
+  <path class="trait" d="M 507 104 L 937 170"/>
+
+  <rect class="carte" x="20" y="170" width="245" height="150" rx="8"/>
+  <text class="titre" x="40" y="200">Algorithme</text>
+  <text class="detail" x="40" y="228">4 caractères</text>
+  <text class="legende" x="40" y="256">2b : variante du format</text>
+  <text class="legende" x="40" y="276">bcrypt et version</text>
+
+  <rect class="carte" x="285" y="170" width="245" height="150" rx="8"/>
+  <text class="titre" x="305" y="200">Coût</text>
+  <text class="detail" x="305" y="228">2 caractères</text>
+  <text class="legende" x="305" y="256">lu comme un exposant</text>
+  <text class="legende" x="305" y="276">de deux : 2^12 tours</text>
+
+  <rect class="carte" x="550" y="170" width="245" height="150" rx="8"/>
+  <text class="titre" x="570" y="200">Sel</text>
+  <text class="detail" x="570" y="228">22 caractères</text>
+  <text class="legende" x="570" y="256">tiré au hasard à chaque</text>
+  <text class="legende" x="570" y="276">écriture, donc unique</text>
+  <text class="legende" x="570" y="296">par compte</text>
+
+  <rect class="carte" x="815" y="170" width="245" height="150" rx="8"/>
+  <text class="titre" x="835" y="200">Condensat</text>
+  <text class="detail" x="835" y="228">31 caractères</text>
+  <text class="legende" x="835" y="256">mot de passe salé,</text>
+  <text class="legende" x="835" y="276">passé les 2^12 tours</text>
+
+  <text class="legende" x="20" y="366">Le sel n'est pas un secret : il voyage dans la chaîne rangée en base, ce qui supprime la désynchronisation.</text>
+  <text class="legende" x="20" y="390">Soixante caractères au total, et la vérification relit les quatre morceaux depuis cette seule valeur.</text>
+</svg>

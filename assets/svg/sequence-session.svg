@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-sequence-session">
+  <title id="titre-sequence-session">Séquence d'une session : connexion avec rotation, requête protégée, déconnexion</title>
+  <desc>Quatre colonnes : le navigateur, l'API, la dépendance de session et la table des sessions. La connexion ouvre une ligne de trente minutes et rend un identifiant neuf, un identifiant présenté avant la connexion étant jeté. Une requête suivante fait lire et prolonger la ligne par la dépendance. La déconnexion supprime la ligne en base, puis vide le cookie.</desc>
+  <defs>
+    <marker id="pointe-seq-session" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6aa0"/>
+    </marker>
+    <style>
+      .acteur { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .vie { stroke: #5f6aa0; stroke-width: 1.5; stroke-dasharray: 6 6; fill: none; }
+      .trait { stroke: #5f6aa0; stroke-width: 2; fill: none; }
+      .retour { stroke: #5f6aa0; stroke-width: 1.5; stroke-dasharray: 7 5; fill: none; }
+      .nom { fill: #1f2328; font-family: sans-serif; font-size: 14px; font-weight: bold; }
+      .message { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .note { fill: none; stroke: #7c5ce6; stroke-width: 1.5; stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect class="acteur" x="40" y="26" width="200" height="48" rx="8"/>
+  <text class="nom" x="140" y="56" text-anchor="middle">Navigateur</text>
+  <rect class="acteur" x="320" y="26" width="200" height="48" rx="8"/>
+  <text class="nom" x="420" y="56" text-anchor="middle">API</text>
+  <rect class="acteur" x="600" y="26" width="200" height="48" rx="8"/>
+  <text class="nom" x="700" y="56" text-anchor="middle">Dépendance de session</text>
+  <rect class="acteur" x="860" y="26" width="200" height="48" rx="8"/>
+  <text class="nom" x="960" y="56" text-anchor="middle">Table session</text>
+
+  <path class="vie" d="M 140 74 L 140 600"/>
+  <path class="vie" d="M 420 74 L 420 600"/>
+  <path class="vie" d="M 700 74 L 700 600"/>
+  <path class="vie" d="M 960 74 L 960 600"/>
+
+  <path class="trait" d="M 140 120 L 416 120" marker-end="url(#pointe-seq-session)"/>
+  <text class="message" x="280" y="112" text-anchor="middle">POST /connexion, mot de passe</text>
+
+  <path class="trait" d="M 420 160 L 956 160" marker-end="url(#pointe-seq-session)"/>
+  <text class="message" x="690" y="152" text-anchor="middle">vérifie le mot de passe, ouvre une ligne de 30 minutes</text>
+
+  <path class="retour" d="M 420 200 L 144 200" marker-end="url(#pointe-seq-session)"/>
+  <text class="message" x="280" y="192" text-anchor="middle">Set-Cookie session, identifiant neuf</text>
+
+  <rect class="note" x="130" y="228" width="840" height="40" rx="6"/>
+  <text class="message" x="550" y="253" text-anchor="middle">rotation : un identifiant présenté avant la connexion est jeté, le serveur en émet un neuf</text>
+
+  <path class="trait" d="M 140 310 L 696 310" marker-end="url(#pointe-seq-session)"/>
+  <text class="message" x="420" y="302" text-anchor="middle">GET /moi, Cookie session</text>
+
+  <path class="trait" d="M 700 350 L 956 350" marker-end="url(#pointe-seq-session)"/>
+  <text class="message" x="830" y="342" text-anchor="middle">lit la ligne, vérifie expire_le</text>
+
+  <path class="retour" d="M 700 390 L 424 390" marker-end="url(#pointe-seq-session)"/>
+  <text class="message" x="560" y="382" text-anchor="middle">rend l'utilisateur, ou refuse en 401</text>
+
+  <path class="trait" d="M 420 430 L 956 430" marker-end="url(#pointe-seq-session)"/>
+  <text class="message" x="690" y="422" text-anchor="middle">prolonge expire_le, sans dépasser la durée maximale</text>
+
+  <path class="retour" d="M 420 470 L 144 470" marker-end="url(#pointe-seq-session)"/>
+  <text class="message" x="280" y="462" text-anchor="middle">200, demandeur</text>
+
+  <path class="trait" d="M 140 520 L 416 520" marker-end="url(#pointe-seq-session)"/>
+  <text class="message" x="280" y="512" text-anchor="middle">POST /deconnexion</text>
+
+  <path class="trait" d="M 420 560 L 956 560" marker-end="url(#pointe-seq-session)"/>
+  <text class="message" x="690" y="552" text-anchor="middle">supprime la ligne</text>
+
+  <path class="retour" d="M 420 600 L 144 600" marker-end="url(#pointe-seq-session)"/>
+  <text class="message" x="280" y="592" text-anchor="middle">Set-Cookie vidé, sans valeur</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-cycle-de-vie-jeton">
+  <title id="titre-cycle-de-vie-jeton">Cycle de vie d'un jeton : accès court, rafraîchissement à part, révocation par un état réintroduit</title>
+  <desc>La connexion émet deux jetons, un accès de quinze minutes et un rafraîchissement de longue durée portant une autre audience. Chaque appel présente l'accès ; une fois expiré, l'API rend 401 et le client présente son rafraîchissement, qui est consommé et remplacé par un couple neuf. Un rafraîchissement présenté deux fois signale une copie et révoque la famille. En bas, les trois endroits où révoquer un jeton sans état : la liste des jti révoqués, la version par compte, la liste des jti valides.</desc>
+  <defs>
+    <marker id="pointe-cycle" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6aa0"/>
+    </marker>
+    <style>
+      .noeud { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .titre { fill: #1f2328; font-family: sans-serif; font-size: 16px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .legende { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .trait { stroke: #5f6aa0; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <path class="trait" d="M 165 70 L 165 40 L 505 40 L 505 66" marker-end="url(#pointe-cycle)"/>
+  <text class="legende" x="200" y="32">le client repart avec un accès neuf</text>
+
+  <rect class="noeud" x="40" y="70" width="250" height="100" rx="8"/>
+  <text class="titre" x="60" y="100">1. Connexion</text>
+  <text class="detail" x="60" y="128">mot de passe vérifié</text>
+  <text class="legende" x="60" y="152">une personne, une fois</text>
+
+  <path class="trait" d="M 290 120 L 336 120" marker-end="url(#pointe-cycle)"/>
+
+  <rect class="noeud" x="340" y="70" width="330" height="100" rx="8"/>
+  <text class="titre" x="360" y="100">2. Deux jetons émis</text>
+  <text class="legende" x="360" y="124">accès : 15 minutes, aud de l'API</text>
+  <text class="legende" x="360" y="146">rafraîchissement : longtemps, autre aud</text>
+
+  <path class="trait" d="M 670 120 L 716 120" marker-end="url(#pointe-cycle)"/>
+
+  <rect class="noeud" x="720" y="70" width="360" height="100" rx="8"/>
+  <text class="titre" x="740" y="100">3. Chaque appel</text>
+  <text class="detail" x="740" y="128">l'accès est présenté</text>
+  <text class="legende" x="740" y="152">l'API valide signature, iss, aud et exp</text>
+
+  <path class="trait" d="M 900 170 L 900 246" marker-end="url(#pointe-cycle)"/>
+
+  <rect class="noeud" x="720" y="250" width="360" height="110" rx="8"/>
+  <text class="titre" x="740" y="280">4. exp passé</text>
+  <text class="detail" x="740" y="308">l'API rend 401, sans discuter</text>
+  <text class="legende" x="740" y="332">le jeton volé ne vaut plus rien non plus</text>
+
+  <path class="trait" d="M 720 305 L 674 305" marker-end="url(#pointe-cycle)"/>
+
+  <rect class="noeud" x="340" y="250" width="330" height="110" rx="8"/>
+  <text class="titre" x="360" y="280">5. Rafraîchissement présenté</text>
+  <text class="legende" x="360" y="306">au point de terminaison de jeton</text>
+  <text class="legende" x="360" y="328">l'ancien est marqué consommé</text>
+
+  <path class="trait" d="M 340 305 L 294 305" marker-end="url(#pointe-cycle)"/>
+
+  <rect class="noeud" x="40" y="250" width="250" height="110" rx="8"/>
+  <text class="titre" x="60" y="280">6. Couple neuf</text>
+  <text class="legende" x="60" y="308">un accès et un</text>
+  <text class="legende" x="60" y="330">rafraîchissement remplacés</text>
+
+  <path class="trait" d="M 505 360 L 505 426" marker-end="url(#pointe-cycle)"/>
+  <text class="legende" x="516" y="398">présenté deux fois</text>
+
+  <rect class="noeud" x="40" y="430" width="520" height="130" rx="8"/>
+  <text class="titre" x="60" y="460">Une copie en circulation</text>
+  <text class="detail" x="60" y="488">Un rafraîchissement employé deux fois signale une copie.</text>
+  <text class="detail" x="60" y="512">La famille entière est révoquée, pas seulement l'exemplaire.</text>
+  <text class="legende" x="60" y="538">Sans cette rotation, un jeton dérobé reste utile jusqu'à son exp.</text>
+
+  <rect class="noeud" x="600" y="430" width="480" height="130" rx="8"/>
+  <text class="titre" x="620" y="460">Révoquer un accès sans état</text>
+  <text class="legende" x="620" y="486">liste des jti révoqués, purgée sur exp : une lecture par requête</text>
+  <text class="legende" x="620" y="508">version par compte, recopiée en claim : la moins coûteuse</text>
+  <text class="legende" x="620" y="530">liste des jti valides : une session sous un autre nom</text>
+</svg>

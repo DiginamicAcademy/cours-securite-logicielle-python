@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-cycle-de-vie-donnee">
+  <title id="titre-cycle-de-vie-donnee">Cycle de vie d'une donnée, et les quatre endroits où elle survit à sa suppression</title>
+  <desc>La donnée est collectée pour une finalité, employée pour cette finalité seulement, conservée le temps d'une durée écrite dans le code, puis purgée par une requête paramétrée sur une date limite. La purge ne touche que la base : les sauvegardes, les journaux, les exports déjà remis et les répliques ou caches portent la même donnée avec d'autres délais.</desc>
+  <defs>
+    <marker id="pointe-donnee" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6aa0"/>
+    </marker>
+    <style>
+      .noeud { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .carte { fill: none; stroke: #7c5ce6; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .titre { fill: #1f2328; font-family: sans-serif; font-size: 16px; font-weight: bold; }
+      .sous-titre { fill: #1f2328; font-family: sans-serif; font-size: 14px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .legende { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .trait { stroke: #5f6aa0; stroke-width: 2; fill: none; }
+      .issue { stroke: #5f6aa0; stroke-width: 1.5; stroke-dasharray: 7 5; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="noeud" x="40" y="60" width="235" height="110" rx="8"/>
+  <text class="titre" x="58" y="92">Collecte</text>
+  <text class="detail" x="58" y="118">la finalité décide</text>
+  <text class="detail" x="58" y="140">de ce qui est demandé</text>
+
+  <path class="trait" d="M 275 115 L 296 115" marker-end="url(#pointe-donnee)"/>
+
+  <rect class="noeud" x="300" y="60" width="235" height="110" rx="8"/>
+  <text class="titre" x="318" y="92">Usage</text>
+  <text class="detail" x="318" y="118">seulement pour cette</text>
+  <text class="detail" x="318" y="140">finalité, et rien d'autre</text>
+
+  <path class="trait" d="M 535 115 L 556 115" marker-end="url(#pointe-donnee)"/>
+
+  <rect class="noeud" x="560" y="60" width="235" height="110" rx="8"/>
+  <text class="titre" x="578" y="92">Conservation</text>
+  <text class="detail" x="578" y="118">une durée écrite dans</text>
+  <text class="detail" x="578" y="140">le code : deux ans</text>
+  <text class="detail" x="578" y="162">après la fin</text>
+
+  <path class="trait" d="M 795 115 L 816 115" marker-end="url(#pointe-donnee)"/>
+
+  <rect class="noeud" x="820" y="60" width="235" height="110" rx="8"/>
+  <text class="titre" x="838" y="92">Purge</text>
+  <text class="detail" x="838" y="118">une requête sur une</text>
+  <text class="detail" x="838" y="140">date limite, qui rend</text>
+  <text class="detail" x="838" y="162">son compte au journal</text>
+
+  <path class="issue" d="M 937 170 L 937 190" marker-end="url(#pointe-donnee)"/>
+
+  <text class="legende" x="40" y="196">Ce que la purge ne touche pas : la donnée survit à sa suppression</text>
+
+  <rect class="carte" x="40" y="220" width="245" height="170" rx="8"/>
+  <text class="sous-titre" x="58" y="250">Sauvegardes</text>
+  <text class="detail" x="58" y="278">jusqu'à leur propre</text>
+  <text class="detail" x="58" y="300">expiration, et une</text>
+  <text class="detail" x="58" y="322">restauration ramène</text>
+  <text class="detail" x="58" y="344">la ligne supprimée</text>
+
+  <rect class="carte" x="307" y="220" width="245" height="170" rx="8"/>
+  <text class="sous-titre" x="325" y="250">Journaux</text>
+  <text class="detail" x="325" y="278">si un champ y a été</text>
+  <text class="detail" x="325" y="300">capté, et ils sont</text>
+  <text class="detail" x="325" y="322">souvent gardés plus</text>
+  <text class="detail" x="325" y="344">longtemps que la base</text>
+
+  <rect class="carte" x="574" y="220" width="245" height="170" rx="8"/>
+  <text class="sous-titre" x="592" y="250">Exports remis</text>
+  <text class="detail" x="592" y="278">ils vivent hors de votre</text>
+  <text class="detail" x="592" y="300">infrastructure, et la</text>
+  <text class="detail" x="592" y="322">purge ne les atteint</text>
+  <text class="detail" x="592" y="344">jamais</text>
+
+  <rect class="carte" x="841" y="220" width="245" height="170" rx="8"/>
+  <text class="sous-titre" x="859" y="250">Répliques et caches</text>
+  <text class="detail" x="859" y="278">la même ligne, portée</text>
+  <text class="detail" x="859" y="300">avec un autre délai</text>
+  <text class="detail" x="859" y="322">que celui de la base</text>
+  <text class="detail" x="859" y="344">qui vient d'être purgée</text>
+
+  <text class="legende" x="40" y="440">La durée s'applique à chaque copie, ou elle ne s'applique à rien.</text>
+  <text class="legende" x="40" y="464">Sept ans de sauvegardes quotidiennes fixent sept ans de conservation, quelles que soient les deux années écrites dans le code.</text>
+</svg>

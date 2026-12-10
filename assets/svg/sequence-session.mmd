@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant N as Navigateur
+    participant A as API
+    participant D as Dépendance de session
+    participant T as Table session
+    N->>A: POST /connexion, mot de passe
+    A->>T: vérifie le mot de passe, ouvre une ligne de 30 minutes
+    A-->>N: Set-Cookie session, identifiant neuf
+    Note over A,N: rotation : un identifiant présenté avant la connexion est jeté
+    N->>D: GET /moi, Cookie session
+    D->>T: lit la ligne, vérifie expire_le
+    D-->>A: rend l'utilisateur, ou refuse en 401
+    A->>T: prolonge expire_le, sans dépasser la durée maximale
+    A-->>N: 200, demandeur
+    N->>A: POST /deconnexion
+    A->>T: supprime la ligne
+    A-->>N: Set-Cookie vidé, sans valeur
