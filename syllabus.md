@@ -5,7 +5,7 @@
 | Information | Valeur |
 | --- | --- |
 | Intitulé | Sécurité logicielle avec Python |
-| Titre visé | Concepteur développeur d'applications (RNCP37873), niveau 6, certificateur : Ministère du Travail et des Solidarités |
+| Titre visé | Titre professionnel Concepteur développeur d'applications (RNCP37873), niveau 6, certificateur : Ministère du Travail et des Solidarités |
 | Blocs travaillés | BC01 : Développer une application sécurisée ; BC02 : Concevoir et développer une application sécurisée organisée en couches ; BC03 : Préparer le déploiement d'une application sécurisée |
 | Durée | 2 jours, soit 14 heures |
 | Modalité | mixte : la formation peut se dérouler en présentiel, en distanciel ou en mode mixte |
@@ -14,7 +14,7 @@
 
 ## Public visé
 
-Le module s'adresse aux personnes inscrites à un parcours de préparation du titre professionnel Concepteur développeur d'applications (RNCP37873), niveau 6, délivré par le Ministère du Travail et des Solidarités. Il vise les adultes en formation et les apprentis de ce parcours.
+Le module s'adresse aux personnes inscrites à un parcours de préparation du titre professionnel Concepteur développeur d'applications (RNCP37873), niveau 6, délivré par le Ministère du Travail et des Solidarités. Il constitue le septième et dernier module du parcours API Python.
 
 ## Prérequis
 
@@ -119,7 +119,7 @@ Le TP-05 est le travail de fin de parcours. La séance en présente le cadre et 
 ### Évaluation formative
 
 - Les 22 exercices des chapitres 01 à 10 sont corrigés en séance et ne sont pas notés pour le bulletin.
-- Le QCM formatif Sécurité logicielle avec Python (M7) comporte 20 questions à choix unique, deux par chapitre de 01 à 10, sans item sur le TP-05. Il se réalise sur un outil d'évaluation en ligne (LMS), en une seule tentative, sans limitation de temps, sans note minimale et sans note au bulletin ; la correction commentée est affichée.
+- Le QCM formatif Sécurité logicielle avec Python (M7) comporte 20 questions à choix unique, quatre options, deux par chapitre de 01 à 10, sans item sur le TP-05. Il se réalise sur un outil d'évaluation en ligne (LMS), en une seule tentative, sans limitation de temps, sans note minimale et sans note au bulletin ; la correction commentée est affichée.
 
 ### Évaluation certificative
 
@@ -157,5 +157,5 @@ Les chapitres et le TP-05 sont les ressources du module. Chaque entrée donne le
 ## Mise à jour
 
 - Dernière mise à jour : 10 décembre 2026.
-- Version du cours : v0.0.1.
+- Version du cours : v0.0.3.
 - Référentiel RNCP consulté le 10 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/
