@@ -104,18 +104,12 @@ Dix chapitres, vingt-deux exercices, un registre de durcissement : le diagnostic
 
 # 01 - Authentifier : principes et menaces
 
-## I. Trois verbes, et un seul point de contrôle
 
-- Trois questions, trois réponses
-- Preuves d'identité et facteurs
-- Quatre attaques dans une trace
-- Un point de contrôle, un journal
 
-Exercices 1 et 2.
 
 ---
 
-## II. Trois questions, trois réponses
+## I. Trois questions, trois réponses
 
 | Verbe | La question qu'il tranche | Ce qu'il laisse après lui |
 | --- | --- | --- |
@@ -127,7 +121,7 @@ L'ordre ne s'inverse pas : une autorisation décidée sur un nom non prouvé ne 
 
 ---
 
-## III. Une fois, puis à chaque appel
+## II. Une fois, puis à chaque appel
 
 ![Le nom se vérifie une fois, le jeton le remplace, la décision se reprend à chaque appel](assets/deck/m7c01-trois-questions.svg)
 
@@ -139,7 +133,7 @@ L'ordre ne s'inverse pas : une autorisation décidée sur un nom non prouvé ne 
 
 ---
 
-## IV. Quatre confusions, quatre trous
+## III. Quatre confusions, quatre trous
 
 | Confusion | Ce qu'elle laisse passer |
 | --- | --- |
@@ -152,7 +146,7 @@ L'ordre ne s'inverse pas : une autorisation décidée sur un nom non prouvé ne 
 
 ---
 
-## V. Trois responsabilités dans une fonction, aucune ne tient
+## IV. Trois responsabilités dans une fonction, aucune ne tient
 
 ```python
 @app.delete("/reservations/{reservation_id}")
@@ -172,7 +166,7 @@ def annuler(reservation_id: int, corps: dict[str, str]) -> dict[str, str]:
 
 ---
 
-## VI. Ce que l'exécution rend
+## V. Ce que l'exécution rend
 
 ```text
 cle absente      : 403 {"code":"refus","message":"Refus."}
@@ -185,7 +179,7 @@ cle juste, sien  : 200 {"etat":"annulee"}
 
 ---
 
-## VII. Ce que le socle garantit, ce qu'il manque encore
+## VI. Ce que le socle garantit, ce qu'il manque encore
 
 | Le mécanisme en place | Ce qui manque encore |
 | --- | --- |
@@ -198,7 +192,7 @@ Une route ajoutée sans la dépendance est ouverte, et rien dans le code ne le s
 
 ---
 
-## VIII. Trois familles de preuves, trois façons de se perdre
+## VII. Trois familles de preuves, trois façons de se perdre
 
 | Famille | Ce qu'elle résiste | Comment elle se perd |
 | --- | --- | --- |
@@ -208,7 +202,7 @@ Une route ajoutée sans la dépendance est ouverte, et rien dans le code ne le s
 
 ---
 
-## IX. Un seul facteur par famille
+## VIII. Un seul facteur par famille
 
 - Un mot de passe et une question secrète sont deux connaissances.
 - L'authentification multifacteur (MFA) exige deux familles, dans le même mouvement.
@@ -217,7 +211,7 @@ Une route ajoutée sans la dépendance est ouverte, et rien dans le code ne le s
 
 ---
 
-## X. Ce qui se relaie, ce qui ne se remplace pas
+## IX. Ce qui se relaie, ce qui ne se remplace pas
 
 | Preuve | Ce qu'elle prouve | Ce qu'elle laisse passer |
 | --- | --- | --- |
@@ -230,7 +224,7 @@ Un code TOTP vaut par son usage unique, pas par son secret.
 
 ---
 
-## XI. L'ordre des vérifications compte
+## X. L'ordre des vérifications compte
 
 - Le mot de passe se vérifie avant le code à usage unique, jamais l'inverse.
 - Dans l'autre sens, l'appelant apprend que son code était juste.
@@ -238,7 +232,7 @@ Un code TOTP vaut par son usage unique, pas par son secret.
 
 ---
 
-## XII. Quatre attaques dans une trace
+## XI. Quatre attaques dans une trace
 
 | Attaque | Ce qu'elle essaie | Le signal qui la trahit |
 | --- | --- | --- |
@@ -249,7 +243,7 @@ Un code TOTP vaut par son usage unique, pas par son secret.
 
 ---
 
-## XIII. L'axe du compteur se choisit avant l'incident
+## XII. L'axe du compteur se choisit avant l'incident
 
 | Axe de comptage | Ce qu'il arrête | Ce qu'il laisse passer |
 | --- | --- | --- |
@@ -261,7 +255,7 @@ Un verrouillage définitif pousse l'attaquant au compte suivant : la fenêtre gl
 
 ---
 
-## XIV. Tout ce qu'on ajoute au verdict est une réponse de trop
+## XIII. Tout ce qu'on ajoute au verdict est une réponse de trop
 
 - Une route de connexion rend un verdict binaire, rien de plus.
 - Une inscription qui refuse un courriel pris dit que le compte existe.
@@ -270,7 +264,7 @@ Un verrouillage définitif pousse l'attaquant au compte suivant : la fenêtre gl
 
 ---
 
-## XV. Trois emplacements, un seul visible
+## XIV. Trois emplacements, un seul visible
 
 ![La requête porte le jeton, la dépendance décide, la route ne s'exécute qu'après un nom rendu](assets/deck/m7c01-point-de-controle.svg)
 
@@ -281,7 +275,7 @@ Un verrouillage définitif pousse l'attaquant au compte suivant : la fenêtre gl
 
 ---
 
-## XVI. La dépendance, en entier
+## XV. La dépendance, en entier
 
 ```python
 from fastapi import Depends
@@ -307,7 +301,7 @@ def get_current_user(
 
 ---
 
-## XVII. `auto_error` décide qui répond
+## XVI. `auto_error` décide qui répond
 
 ```text
 schema par defaut, sans en-tete : 401 {"detail":"Not authenticated"}
@@ -321,7 +315,7 @@ jeton de labo: 200 {"demandeur":"Camille"}
 
 ---
 
-## XVIII. La route oubliée reste ouverte
+## XVII. La route oubliée reste ouverte
 
 - Une dépendance déclarée route par route laisse ouverte toute route ajoutée sans elle.
 - Une garde posée au niveau de l'application ferme ce trou, et la route publique vit à côté.
@@ -334,7 +328,7 @@ sous-app publique         : 200 {"etat":"ok"}
 
 ---
 
-## XIX. Le test qui nomme la route ouverte
+## XVIII. Le test qui nomme la route ouverte
 
 ```python
 from fastapi import FastAPI
@@ -361,7 +355,7 @@ Il ne voit que les routes déclarées à FastAPI : un point d'entrée écrit à 
 
 ---
 
-## XX. Ce qu'il rend sur une route oubliée
+## XIX. Ce qu'il rend sur une route oubliée
 
 ```text
 routes ouvertes  : ['/salles']
@@ -372,7 +366,7 @@ La liste des routes publiques se relit à chaque revue : trois entrées se véri
 
 ---
 
-## XXI. Journaliser un refus sans écrire le secret
+## XX. Journaliser un refus sans écrire le secret
 
 | À écrire | Jamais | Pourquoi |
 | --- | --- | --- |
@@ -384,7 +378,7 @@ La liste des routes publiques se relit à chaque revue : trois entrées se véri
 
 ---
 
-## XXII. Une ligne, un objet JSON
+## XXI. Une ligne, un objet JSON
 
 ![Un même refus sort deux fois : une réponse qui ne distingue rien, une ligne que l'exploitant peut compter](assets/deck/m7c01-journal-refus.svg)
 
@@ -401,7 +395,7 @@ La liste des routes publiques se relit à chaque revue : trois entrées se véri
 
 <!-- _class: exercise -->
 
-## XXIII. Exercices du chapitre 01
+## XXII. Exercices du chapitre 01
 
 Énoncés et corrigés : [exercices 1 et 2](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/01-authentification-principes.md#01-exercices).
 
@@ -416,18 +410,12 @@ La liste des routes publiques se relit à chaque revue : trois entrées se véri
 
 # 02 - Stocker et vérifier les mots de passe
 
-## I. Un mot de passe ne se stocke pas, il se transforme
 
-- Pourquoi un hachage rapide ne convient pas
-- Sel, coût et choix de la bibliothèque
-- Vérifier sans jamais comparer en clair
-- Une politique, puis une migration
 
-Exercices 3 à 5.
 
 ---
 
-## II. Une empreinte se vole avec la base
+## I. Une empreinte se vole avec la base
 
 ![h:230 La table des comptes copiée sort du serveur : ni le débit borné, ni le journal, ni l'alerte ne la suivent, et il ne reste que le prix d'une tentative](assets/deck/m7c02-fuite.svg)
 
@@ -437,7 +425,7 @@ Exercices 3 à 5.
 
 ---
 
-## III. Le même programme sur deux fonctions
+## II. Le même programme sur deux fonctions
 
 ```text
 sha256 : 0.46 microsecondes par calcul
@@ -450,7 +438,7 @@ rapport : 572715 fois plus lent
 
 ---
 
-## IV. Ce qu'une table volée rend
+## III. Ce qu'une table volée rend
 
 | Ce qui est stocké | Coût d'une tentative | Ce qu'une table volée rend |
 | --- | --- | --- |
@@ -462,7 +450,7 @@ Le coût ne remplace pas un mot de passe long et unique : il rend le dictionnair
 
 ---
 
-## V. Les quatre morceaux d'une empreinte
+## IV. Les quatre morceaux d'une empreinte
 
 ![h:220 Quatre morceaux lus dans la chaîne rangée en base, algorithme, coût, sel et condensat, et soixante caractères au total](assets/svg/empreinte-bcrypt.svg)
 
@@ -472,7 +460,7 @@ Le coût ne remplace pas un mot de passe long et unique : il rend le dictionnair
 
 ---
 
-## VI. Deux comptes, même mot de passe
+## V. Deux comptes, même mot de passe
 
 ```text
 $2b$10$7hElt2EK8RMUNbYm0Dh1IuZHq4MCRRng/8HqEnqdu4KYf5cKGTiNu
@@ -484,7 +472,7 @@ $2b$10$zkYVJamroq48SyJzUtKOquRxnHLAF7Lc7oylVOn4L8V9gKg9eMQBi
 
 ---
 
-## VII. La limite des 72 octets
+## VI. La limite des 72 octets
 
 ```text
 ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
@@ -496,7 +484,7 @@ ValueError: password cannot be longer than 72 bytes, truncate manually if necess
 
 ---
 
-## VIII. Stocker et vérifier
+## VII. Stocker et vérifier
 
 ```python
 import bcrypt
@@ -522,7 +510,7 @@ def verify_password(clair: str, empreinte: str | None) -> bool:
 
 ---
 
-## IX. Le coût se règle par la mesure
+## VIII. Le coût se règle par la mesure
 
 ```python
 import timeit
@@ -541,7 +529,7 @@ for cout in (10, 12, 14):
 
 ---
 
-## X. Trois coûts, mesurés ici
+## IX. Trois coûts, mesurés ici
 
 | Coût | Durée par vérification |
 | --- | --- |
@@ -556,7 +544,7 @@ for cout in (10, 12, 14):
 
 ---
 
-## XI. Le choix de la bibliothèque
+## X. Le choix de la bibliothèque
 
 | Bibliothèque | Ce qu'elle expose | Ce qui décide |
 | --- | --- | --- |
@@ -569,7 +557,7 @@ Le critère n'est pas la popularité mais la forme de l'API : une fonction qui p
 
 ---
 
-## XII. L'identifiant inconnu se vérifie aussi
+## XI. L'identifiant inconnu se vérifie aussi
 
 | Route | Compte connu | Compte inconnu |
 | --- | --- | --- |
@@ -581,7 +569,7 @@ Le critère n'est pas la popularité mais la forme de l'API : une fonction qui p
 
 ---
 
-## XIII. Un chemin unique, deux empreintes
+## XII. Un chemin unique, deux empreintes
 
 ![h:270 Le compte absent passe par une empreinte factice, le coût est payé dans les deux branches et seul le résultat change](assets/deck/m7c02-verification.svg)
 
@@ -590,7 +578,7 @@ Le critère n'est pas la popularité mais la forme de l'API : une fonction qui p
 
 ---
 
-## XIV. Trois erreurs qui annulent la vérification
+## XIII. Trois erreurs qui annulent la vérification
 
 | Erreur | Ce qu'elle donne |
 | --- | --- |
@@ -602,7 +590,7 @@ Le critère n'est pas la popularité mais la forme de l'API : une fonction qui p
 
 ---
 
-## XV. Une politique est une liste de refus
+## XIV. Une politique est une liste de refus
 
 | Ce qui tient | Ce que les recommandations ont abandonné |
 | --- | --- |
@@ -616,7 +604,7 @@ NIST, juillet 2025 : 15 caractères seul, 8 avec un second facteur ; ANSSI, 2021
 
 ---
 
-## XVI. La composition produit ce qu'elle interdit
+## XV. La composition produit ce qu'elle interdit
 
 - Une majuscule, un chiffre et un symbole imposés donnent `Clavecin-42`.
 - L'expiration suivante donne `Clavecin-43` : deux mots de passe d'une même famille.
@@ -624,7 +612,7 @@ NIST, juillet 2025 : 15 caractères seul, 8 avec un second facteur ; ANSSI, 2021
 
 ---
 
-## XVII. Le contrôle, en code
+## XVI. Le contrôle, en code
 
 ```python
 # securite/politique.py
@@ -652,7 +640,7 @@ def refus(clair: str, identifiant: str) -> list[str]:
 
 ---
 
-## XVIII. Migrer sans déconnecter
+## XVII. Migrer sans déconnecter
 
 | Ce qui est en base | Ce qu'on fait | Ce que cela donne |
 | --- | --- | --- |
@@ -664,7 +652,7 @@ Le rehachage se fait au seul instant où le clair est disponible : pendant la co
 
 ---
 
-## XIX. Ce que fait la vérification selon le format
+## XVIII. Ce que fait la vérification selon le format
 
 ![h:250 Trois formats reconnus et trois suites, bcrypt se vérifie sans réécriture, sha256 se réécrit après un succès, tout le reste est un incident nommé](assets/deck/m7c02-migration.svg)
 
@@ -673,7 +661,7 @@ Le rehachage se fait au seul instant où le clair est disponible : pendant la co
 
 ---
 
-## XX. Nommer le format stocké
+## XIX. Nommer le format stocké
 
 ```python
 class EmpreinteInconnue(ValueError):
@@ -693,7 +681,7 @@ def type_empreinte(empreinte: str) -> str:
 
 ---
 
-## XXI. Vérifier, puis réécrire
+## XX. Vérifier, puis réécrire
 
 ```python
 # securite/mots_de_passe.py, suite
@@ -719,7 +707,7 @@ def verifier_et_migrer(clair: str, empreinte: str) -> tuple[bool, str | None]:
 
 ---
 
-## XXII. Deux fautes, dont une irréversible
+## XXI. Deux fautes, dont une irréversible
 
 | Faute | Ce qu'elle coûte |
 | --- | --- |
@@ -732,7 +720,7 @@ Un compteur de lignes encore au format ancien dit où en est la migration ; une 
 
 <!-- _class: exercise -->
 
-## XXIII. Exercices du chapitre 02
+## XXII. Exercices du chapitre 02
 
 Énoncés et corrigés : [exercices 3 à 5](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/02-mots-de-passe.md#02-exercices).
 
@@ -748,18 +736,12 @@ Un compteur de lignes encore au format ancien dit où en est la migration ; une 
 
 # 03 - Sessions et cookies
 
-## I. Un état côté serveur, un identifiant opaque
 
-- Le cycle de vie d'une session
-- Un identifiant, et rien d'autre
-- Trois attributs qui protègent
-- Fixation, rotation, CSRF
 
-Exercices 6 et 7.
 
 ---
 
-## II. Une session est un état, pas un fichier
+## I. Une session est un état, pas un fichier
 
 ![Trois temps d'une session : ouverture après le mot de passe, relecture et report à chaque requête, suppression de la ligne à la déconnexion](assets/deck/m7c03-cycle-session.svg)
 
@@ -770,7 +752,7 @@ Exercices 6 et 7.
 
 ---
 
-## III. Deux dates, deux questions
+## II. Deux dates, deux questions
 
 ```python
 # app/models/session.py
@@ -793,7 +775,7 @@ class Session(SQLModel, table=True):
 
 ---
 
-## IV. Un dictionnaire de module ne remplace pas une table
+## III. Un dictionnaire de module ne remplace pas une table
 
 - Au redémarrage, toutes les sessions disparaissent d'un coup.
 - Avec plusieurs processus, un identifiant créé par l'un est inconnu de l'autre.
@@ -801,7 +783,7 @@ class Session(SQLModel, table=True):
 
 ---
 
-## V. Ouvrir : un identifiant tiré, jamais choisi
+## IV. Ouvrir : un identifiant tiré, jamais choisi
 
 ```python
 # app/services/sessions.py
@@ -831,7 +813,7 @@ def ouvrir(session: SessionDep, utilisateur_id: int) -> Session:
 
 ---
 
-## VI. Prolonger sans dépasser le plafond
+## V. Prolonger sans dépasser le plafond
 
 ```python
 def prolonger(session: SessionDep, ouverte: Session) -> Session:
@@ -849,7 +831,7 @@ def prolonger(session: SessionDep, ouverte: Session) -> Session:
 
 ---
 
-## VII. La déconnexion n'est réelle que si la ligne disparaît
+## VI. La déconnexion n'est réelle que si la ligne disparaît
 
 - Un client qui garde une copie du cookie retrouve une session vivante.
 - Demander au navigateur d'oublier ne détruit rien côté serveur.
@@ -857,7 +839,7 @@ def prolonger(session: SessionDep, ouverte: Session) -> Session:
 
 ---
 
-## VIII. Ce qu'on ne met pas dans le cookie
+## VII. Ce qu'on ne met pas dans le cookie
 
 | Ce que le cookie porterait | Ce que cela coûte |
 | --- | --- |
@@ -871,7 +853,7 @@ def prolonger(session: SessionDep, ouverte: Session) -> Session:
 
 ---
 
-## IX. Un identifiant opaque, et rien d'autre
+## VIII. Un identifiant opaque, et rien d'autre
 
 ![Le cookie ne porte qu'un identifiant ; le compte et l'expiration restent dans la table des sessions](assets/deck/m7c03-opaque.svg)
 
@@ -881,7 +863,7 @@ def prolonger(session: SessionDep, ouverte: Session) -> Session:
 
 ---
 
-## X. Quel générateur pour l'identifiant
+## IX. Quel générateur pour l'identifiant
 
 | Générateur | Ce qu'il donne | Verdict |
 | --- | --- | --- |
@@ -892,7 +874,7 @@ def prolonger(session: SessionDep, ouverte: Session) -> Session:
 
 ---
 
-## XI. Ce que le serveur écrit vraiment
+## X. Ce que le serveur écrit vraiment
 
 ```http
 session_id=valeur-de-labo; HttpOnly; Max-Age=1800; Path=/; SameSite=strict; Secure
@@ -907,7 +889,7 @@ session_id=valeur-de-labo; Path=/; SameSite=lax
 
 ---
 
-## XII. Trois attributs, trois protections
+## XI. Trois attributs, trois protections
 
 | Attribut | Ce qu'il ferme | Ce qu'il laisse ouvert |
 | --- | --- | --- |
@@ -919,7 +901,7 @@ session_id=valeur-de-labo; Path=/; SameSite=lax
 
 ---
 
-## XIII. SameSite : trois valeurs, trois portées
+## XII. SameSite : trois valeurs, trois portées
 
 | Valeur | Le cookie est joint | Ce que cela laisse passer |
 | --- | --- | --- |
@@ -931,7 +913,7 @@ session_id=valeur-de-labo; Path=/; SameSite=lax
 
 ---
 
-## XIV. Le piège du poste de développement
+## XIII. Le piège du poste de développement
 
 | Adresse appelée | Statut rendu | Le cookie est pourtant conservé |
 | --- | --- | --- |
@@ -943,7 +925,7 @@ session_id=valeur-de-labo; Path=/; SameSite=lax
 
 ---
 
-## XV. Sans navigateur, il n'y a pas de cookie
+## XIV. Sans navigateur, il n'y a pas de cookie
 
 - Un script `httpx` n'a pas de `document.cookie` et n'applique pas `SameSite`.
 - Il transmet ce qu'on lui dit de transmettre : `Secure` ne décide rien pour lui.
@@ -951,7 +933,7 @@ session_id=valeur-de-labo; Path=/; SameSite=lax
 
 ---
 
-## XVI. Fixation : l'identifiant que l'attaquant connaît déjà
+## XV. Fixation : l'identifiant que l'attaquant connaît déjà
 
 ![Quatre temps de la fixation, et la correction placée au troisième : supprimer la ligne reçue avant d'en ouvrir une neuve](assets/deck/m7c03-fixation.svg)
 
@@ -960,7 +942,7 @@ session_id=valeur-de-labo; Path=/; SameSite=lax
 
 ---
 
-## XVII. La rotation : supprimer avant de créer
+## XVI. La rotation : supprimer avant de créer
 
 ```python
 # dans la route de connexion, apres verification du mot de passe
@@ -980,7 +962,7 @@ reponse.set_cookie("session_id", ouverte.identifiant, httponly=True, secure=True
 
 ---
 
-## XVIII. Deux tests, deux défauts
+## XVII. Deux tests, deux défauts
 
 ```python
 def test_la_connexion_change_l_identifiant(client):
@@ -1001,7 +983,7 @@ def test_la_deconnexion_detruit_la_session(client):
 
 ---
 
-## XIX. CSRF : le navigateur joint le cookie tout seul
+## XVIII. CSRF : le navigateur joint le cookie tout seul
 
 - Aucune faille de l'application : le cookie part avec toute requête du site.
 - La page hostile n'a pas besoin de lire le cookie, seulement qu'il parte.
@@ -1010,7 +992,7 @@ def test_la_deconnexion_detruit_la_session(client):
 
 ---
 
-## XX. Ce que SameSite ne couvre pas
+## XIX. Ce que SameSite ne couvre pas
 
 - Il compare des sites, pas des origines : un sous-domaine reste le même site.
 - En `Lax`, une navigation de niveau supérieur passe, donc un `GET` mutant.
@@ -1019,7 +1001,7 @@ def test_la_deconnexion_detruit_la_session(client):
 
 ---
 
-## XXI. La question qui décide : preuve ambiante ou non
+## XX. La question qui décide : preuve ambiante ou non
 
 ![Deux branches : le cookie est ajouté par le navigateur et CSRF concerne ; le jeton Authorization est écrit par le client et il n'y a rien à forger](assets/deck/m7c03-csrf.svg)
 
@@ -1030,7 +1012,7 @@ def test_la_deconnexion_detruit_la_session(client):
 
 <!-- _class: exercise -->
 
-## XXII. Exercices du chapitre 03
+## XXI. Exercices du chapitre 03
 
 Énoncés et corrigés : [exercices 6 et 7](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/03-sessions-cookies.md#03-exercices).
 
@@ -1045,18 +1027,12 @@ def test_la_deconnexion_detruit_la_session(client):
 
 # 04 - Jetons JWT : émettre, transmettre, valider
 
-## I. Signé n'est pas chiffré
 
-- Trois segments, une signature
-- Les claims qui portent une décision
-- Valider en imposant l'algorithme
-- Durée de vie et révocation
 
-Exercices 8 à 10.
 
 ---
 
-## II. Anatomie d'un jeton
+## I. Anatomie d'un jeton
 
 ![Les trois segments d'un jeton : ce qui se lit sans clé, et ce que seule la signature établit](assets/deck/m7c04-anatomie.svg)
 
@@ -1066,7 +1042,7 @@ Exercices 8 à 10.
 
 ---
 
-## III. Ce que chaque segment prouve
+## II. Ce que chaque segment prouve
 
 | Segment | Ce qu'il contient | Lisible sans clé | Ce qu'il prouve |
 | --- | --- | --- | --- |
@@ -1078,7 +1054,7 @@ Un octet changé dans les deux premiers segments : `InvalidSignatureError`.
 
 ---
 
-## IV. Une signature ne cache rien
+## III. Une signature ne cache rien
 
 > Une signature prouve qui a signé. Elle ne rend rien secret.
 
@@ -1088,7 +1064,7 @@ Un octet changé dans les deux premiers segments : `InvalidSignatureError`.
 
 ---
 
-## V. Les claims qui portent une décision
+## IV. Les claims qui portent une décision
 
 | Claim | Ce qu'il porte | La décision qui repose dessus |
 | --- | --- | --- |
@@ -1101,7 +1077,7 @@ Un octet changé dans les deux premiers segments : `InvalidSignatureError`.
 
 ---
 
-## VI. Émettre un jeton
+## V. Émettre un jeton
 
 ```python
 from datetime import UTC, datetime, timedelta
@@ -1126,7 +1102,7 @@ def emettre(sub: str, cle_privee: str) -> str:
 
 ---
 
-## VII. Ce qui reste dehors
+## VI. Ce qui reste dehors
 
 - Un claim que personne ne lit est un commentaire.
 - Rien de secret, rien de personnel au-delà d'un identifiant.
@@ -1134,7 +1110,7 @@ def emettre(sub: str, cle_privee: str) -> str:
 
 ---
 
-## VIII. Valider en imposant quatre paramètres
+## VII. Valider en imposant quatre paramètres
 
 ```python
 from typing import Any
@@ -1161,7 +1137,7 @@ def valider(jeton: str, cle_publique: str) -> dict[str, Any]:
 
 ---
 
-## IX. RS256 ou HS256
+## VIII. RS256 ou HS256
 
 |  | `RS256` | `HS256` |
 | --- | --- | --- |
@@ -1174,7 +1150,7 @@ def valider(jeton: str, cle_publique: str) -> dict[str, Any]:
 
 ---
 
-## X. Deux erreurs qui acceptent un jeton fabriqué
+## IX. Deux erreurs qui acceptent un jeton fabriqué
 
 ![Deux chemins par lesquels un jeton fabriqué sans clé privée passe, et la ligne qui les ferme](assets/deck/m7c04-algo.svg)
 
@@ -1185,7 +1161,7 @@ def valider(jeton: str, cle_publique: str) -> dict[str, Any]:
 
 ---
 
-## XI. L'émetteur ne se vérifie pas de lui-même
+## X. L'émetteur ne se vérifie pas de lui-même
 
 | Paramètre retiré | Ce qui se passe |
 | --- | --- |
@@ -1197,7 +1173,7 @@ def valider(jeton: str, cle_publique: str) -> dict[str, Any]:
 
 ---
 
-## XII. Durée de vie et rafraîchissement
+## XI. Durée de vie et rafraîchissement
 
 ![Le trajet d'un jeton, avec le rafraîchissement qui se remplace à chaque usage](assets/deck/m7c04-cycle.svg)
 
@@ -1207,7 +1183,7 @@ def valider(jeton: str, cle_publique: str) -> dict[str, Any]:
 
 ---
 
-## XIII. Révoquer, c'est réintroduire un état
+## XII. Révoquer, c'est réintroduire un état
 
 | Moyen | Ce qu'on stocke | Ce que ça coûte |
 | --- | --- | --- |
@@ -1220,7 +1196,7 @@ def valider(jeton: str, cle_publique: str) -> dict[str, Any]:
 
 ---
 
-## XIV. Où ranger le jeton côté client
+## XIII. Où ranger le jeton côté client
 
 | Emplacement | Survit au rechargement | Lisible par un script | Ce qu'une page compromise permet |
 | --- | --- | --- | --- |
@@ -1237,7 +1213,7 @@ def valider(jeton: str, cle_publique: str) -> dict[str, Any]:
 
 <!-- _class: exercise -->
 
-## XV. Exercices du chapitre 04
+## XIV. Exercices du chapitre 04
 
 Énoncés et corrigés : [exercices 8 à 10](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/04-jwt.md#04-exercices).
 
@@ -1253,18 +1229,12 @@ def valider(jeton: str, cle_publique: str) -> dict[str, Any]:
 
 # 05 - Autorisation et contrôle d'accès côté serveur
 
-## I. La décision d'accès se prend côté serveur
 
-- Rôle, permission, propriétaire
-- Une dépendance qui refuse par défaut
-- Le contrôle au niveau objet
-- La matrice, puis ses tests
 
-Exercices 11 à 13.
 
 ---
 
-## II. Un jeton valide ne décide rien
+## I. Un jeton valide ne décide rien
 
 ![Le jeton établit l'identité, puis la décision d'accès rend 403 sur un rôle et 404 sur une ligne d'autrui](assets/deck/m7c05-deux-decisions.svg)
 
@@ -1274,7 +1244,7 @@ Exercices 11 à 13.
 
 ---
 
-## III. Trois niveaux, trois questions
+## II. Trois niveaux, trois questions
 
 | Niveau | Question posée | Où il vit |
 | --- | --- | --- |
@@ -1287,7 +1257,7 @@ Exercices 11 à 13.
 
 ---
 
-## IV. RBAC et ABAC, sans la règle métier
+## III. RBAC et ABAC, sans la règle métier
 
 | Contrôle | Ce sur quoi la décision se calcule |
 | --- | --- |
@@ -1298,7 +1268,7 @@ Exercices 11 à 13.
 
 ---
 
-## V. La règle métier n'appartient à aucun des deux
+## IV. La règle métier n'appartient à aucun des deux
 
 - Un membre annule sa réservation jusqu'à 24 heures avant le début.
 - Propriétaire, heure et existence de la ligne : elle vit dans la route, aucun rôle ne l'exprime.
@@ -1320,7 +1290,7 @@ HTTP 409
 
 ---
 
-## VI. Un seul point de contrôle, dans la signature
+## V. Un seul point de contrôle, dans la signature
 
 ![La dépendance est appelée avant la route, et son refus empêche la route de s'exécuter](assets/deck/m7c05-dependance.svg)
 
@@ -1329,7 +1299,7 @@ HTTP 409
 
 ---
 
-## VII. Une dépendance qui refuse par défaut
+## VI. Une dépendance qui refuse par défaut
 
 Dans `app/securite.py`, `Depends`, `Callable` et `Awaitable` étant importés :
 
@@ -1362,7 +1332,7 @@ HTTP 403
 
 ---
 
-## VIII. La route déclare ce qu'elle attend
+## VII. La route déclare ce qu'elle attend
 
 ```python
 # app/main.py
@@ -1394,7 +1364,7 @@ HTTP 201
 
 ---
 
-## IX. Quatre codes, quatre choses apprises
+## VIII. Quatre codes, quatre choses apprises
 
 | Code | Situation | Ce qu'il apprend à celui qui essaie |
 | --- | --- | --- |
@@ -1407,7 +1377,7 @@ HTTP 201
 
 ---
 
-## X. Filtrer la requête, pas la réponse
+## IX. Filtrer la requête, pas la réponse
 
 ![La même liste par deux écritures : l'une garde le total d'avant le retrait, l'autre ne lit que les lignes autorisées](assets/deck/m7c05-filtre.svg)
 
@@ -1416,7 +1386,7 @@ HTTP 201
 
 ---
 
-## XI. La fuite tient dans le total
+## X. La fuite tient dans le total
 
 ```text
 # filtre appliqué après lecture
@@ -1430,7 +1400,7 @@ HTTP 201
 
 ---
 
-## XII. La condition entre dans le `select`
+## XI. La condition entre dans le `select`
 
 ```python
 # app/main.py
@@ -1458,7 +1428,7 @@ HTTP 200
 
 ---
 
-## XIII. La matrice est la spécification
+## XII. La matrice est la spécification
 
 | Route | membre, la sienne | membre, celle d'un autre | administrateur |
 | --- | --- | --- | --- |
@@ -1473,7 +1443,7 @@ HTTP 200
 
 ---
 
-## XIV. Douze cases, douze tests
+## XIII. Douze cases, douze tests
 
 Dans `tests/test_matrice.py`, `MEMBRE`, `ADMIN`, `entetes` et `CORPS_SALLE` venant de `conftest` :
 
@@ -1502,7 +1472,7 @@ def test_matrice_de_droits(client, qui, attendu):
 
 ---
 
-## XV. Un bouton masqué n'est pas un contrôle
+## XIV. Un bouton masqué n'est pas un contrôle
 
 ![Le rôle se lit sur le compte en base, après vérification du jeton ; l'en-tête du client n'entre pas dans la décision](assets/deck/m7c05-role-lu-en-base.svg)
 
@@ -1515,7 +1485,7 @@ def test_matrice_de_droits(client, qui, attendu):
 
 <!-- _class: exercise -->
 
-## XVI. Exercices du chapitre 05
+## XV. Exercices du chapitre 05
 
 Énoncés et corrigés : [exercices 11 à 13](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/05-autorisation.md#05-exercices).
 
@@ -1525,7 +1495,7 @@ def test_matrice_de_droits(client, qui, attendu):
 
 ---
 
-## XVII. Ce que vous savez de l'authentification
+## XVI. Ce que vous savez de l'authentification
 
 - Trois verbes distincts, un point de contrôle où le refus se décide.
 - Un mot de passe se transforme, se compare, ne se relit jamais.
@@ -1540,18 +1510,12 @@ def test_matrice_de_droits(client, qui, attendu):
 
 # 06 - OAuth2 : déléguer sans partager le mot de passe
 
-## I. Déléguer une autorisation, pas une identité
 
-- Quatre rôles, et ce qui circule
-- Le flux par code avec PKCE
-- Le flux client credentials
-- Portées, et ce qu'OAuth2 ne dit pas
 
-Exercice 14.
 
 ---
 
-## II. Un droit limité, sans le mot de passe
+## I. Un droit limité, sans le mot de passe
 
 - Une application agit sur des données qu'elle n'héberge pas.
 - Le droit porte sur un périmètre nommé et une durée limitée.
@@ -1560,7 +1524,7 @@ Exercice 14.
 
 ---
 
-## III. Quatre rôles, et un seul secret
+## II. Quatre rôles, et un seul secret
 
 | Rôle | Ce qu'il possède | Ce qu'il ne voit jamais |
 | --- | --- | --- |
@@ -1573,7 +1537,7 @@ Exercice 14.
 
 ---
 
-## IV. Ce qui circule, et ce qui ne circule pas
+## III. Ce qui circule, et ce qui ne circule pas
 
 ![Le propriétaire, le client, le serveur d'autorisation et le serveur de ressource, et les messages échangés deux à deux](assets/deck/m7c06-quatre-roles.svg)
 
@@ -1582,7 +1546,7 @@ Exercice 14.
 
 ---
 
-## V. Client public, client confidentiel
+## IV. Client public, client confidentiel
 
 | | Client confidentiel | Client public |
 | --- | --- | --- |
@@ -1594,7 +1558,7 @@ Exercice 14.
 
 ---
 
-## VI. Enregistrer un client, c'est déclarer quatre choses
+## V. Enregistrer un client, c'est déclarer quatre choses
 
 - Un nom, et les adresses de retour autorisées.
 - Les portées qu'il peut demander.
@@ -1603,7 +1567,7 @@ Exercice 14.
 
 ---
 
-## VII. Le serveur de ressource ne lit plus une session
+## VI. Le serveur de ressource ne lit plus une session
 
 - Il lit un jeton, et décide seul de l'accepter.
 - Un jeton accepté sans vérification rend l'autorisation au client.
@@ -1611,7 +1575,7 @@ Exercice 14.
 
 ---
 
-## VIII. Une session se révoque, un jeton non
+## VII. Une session se révoque, un jeton non
 
 - Une session se révoque en supprimant une ligne : le serveur la relit.
 - Un jeton se vérifie avec une clé, sans personne à interroger.
@@ -1620,7 +1584,7 @@ Exercice 14.
 
 ---
 
-## IX. Un code dans l'adresse, le jeton jamais
+## VIII. Un code dans l'adresse, le jeton jamais
 
 - Le client renvoie le navigateur vers le serveur d'autorisation.
 - Ce qui revient par l'adresse est un code, à usage unique.
@@ -1628,7 +1592,7 @@ Exercice 14.
 
 ---
 
-## X. Six étapes, deux allers-retours
+## IX. Six étapes, deux allers-retours
 
 ![h:460](assets/deck/m7c06-sequence-code.svg)
 
@@ -1637,7 +1601,7 @@ Exercice 14.
 
 ---
 
-## XI. L'aller-retour par le navigateur
+## X. L'aller-retour par le navigateur
 
 ```text
 GET https://as.exemple.invalid/authorize
@@ -1658,7 +1622,7 @@ Location: https://app.exemple.invalid/callback?code=code-factice-0001&state=etat
 
 ---
 
-## XII. L'échange se joue sans navigateur
+## XI. L'échange se joue sans navigateur
 
 ```text
 POST https://as.exemple.invalid/token
@@ -1677,7 +1641,7 @@ grant_type=authorization_code
 
 ---
 
-## XIII. Ce que le serveur rend
+## XII. Ce que le serveur rend
 
 ```json
 {
@@ -1693,7 +1657,7 @@ grant_type=authorization_code
 
 ---
 
-## XIV. Deux paramètres, deux attaques
+## XIII. Deux paramètres, deux attaques
 
 | Paramètre | Étapes | Ce que son absence rend possible |
 | --- | --- | --- |
@@ -1705,7 +1669,7 @@ grant_type=authorization_code
 
 ---
 
-## XV. PKCE : le défi part, le vérificateur reste
+## XIV. PKCE : le défi part, le vérificateur reste
 
 ![Le vérificateur reste chez le client, son empreinte part dans l'adresse, et le serveur recalcule l'empreinte à l'échange](assets/deck/m7c06-defi-verificateur.svg)
 
@@ -1714,7 +1678,7 @@ grant_type=authorization_code
 
 ---
 
-## XVI. S256, jamais plain
+## XV. S256, jamais plain
 
 ```python
 import base64
@@ -1732,7 +1696,7 @@ print(base64.urlsafe_b64encode(empreinte).rstrip(b"=").decode("ascii"))
 
 ---
 
-## XVII. Un service n'a personne à faire consentir
+## XVI. Un service n'a personne à faire consentir
 
 ```text
 POST https://as.exemple.invalid/token
@@ -1748,7 +1712,7 @@ grant_type=client_credentials
 
 ---
 
-## XVIII. Le jeton ne représente personne
+## XVII. Le jeton ne représente personne
 
 ```json
 {
@@ -1765,7 +1729,7 @@ grant_type=client_credentials
 
 ---
 
-## XIX. Le piège : représenter une personne
+## XVIII. Le piège : représenter une personne
 
 - Le journal ne nomme plus que le service, jamais qui a demandé quoi.
 - Le contrôle de propriété perd son sujet.
@@ -1773,7 +1737,7 @@ grant_type=client_credentials
 
 ---
 
-## XX. Le secret du client est son identité
+## XIX. Le secret du client est son identité
 
 - Qui le lit se fait passer pour le service jusqu'au remplacement.
 - Il vit dans l'environnement, jamais dans un fichier versionné.
@@ -1781,7 +1745,7 @@ grant_type=client_credentials
 
 ---
 
-## XXI. Deux flux qu'on n'écrit plus
+## XX. Deux flux qu'on n'écrit plus
 
 | Flux | Ce qu'il faisait | Aujourd'hui |
 | --- | --- | --- |
@@ -1794,7 +1758,7 @@ grant_type=client_credentials
 
 ---
 
-## XXII. La règle qui reste
+## XXI. La règle qui reste
 
 ![L'arbre de décision : une personne à faire consentir ou non, et les deux flux autorisés](assets/deck/m7c06-deux-flux.svg)
 
@@ -1803,7 +1767,7 @@ grant_type=client_credentials
 
 ---
 
-## XXIII. Une portée nomme ce qu'un jeton autorise
+## XXII. Une portée nomme ce qu'un jeton autorise
 
 - Une liste de mots séparés par des espaces : `salles:lire reservations:ecrire`.
 - Le client la demande, le serveur d'autorisation peut la réduire.
@@ -1811,7 +1775,7 @@ grant_type=client_credentials
 
 ---
 
-## XXIV. Chaque route nomme sa portée
+## XXIII. Chaque route nomme sa portée
 
 | Route | Portée exigée |
 | --- | --- |
@@ -1826,7 +1790,7 @@ grant_type=client_credentials
 
 ---
 
-## XXV. Une portée n'est pas un rôle
+## XXIV. Une portée n'est pas un rôle
 
 | | Rôle | Portée |
 | --- | --- | --- |
@@ -1838,7 +1802,7 @@ grant_type=client_credentials
 
 ---
 
-## XXVI. Une portée large ne protège pas mieux
+## XXV. Une portée large ne protège pas mieux
 
 - Un jeton large circule dans le même en-tête qu'un jeton étroit.
 - Le jour où il fuit, l'un annule les réservations d'autrui, l'autre lit un catalogue.
@@ -1846,7 +1810,7 @@ grant_type=client_credentials
 
 ---
 
-## XXVII. Bearer : quiconque le détient s'en sert
+## XXVI. Bearer : quiconque le détient s'en sert
 
 - `Authorization: Bearer <jeton>`, selon RFC 6750 : aucune preuve de possession.
 - Rien ne distingue le client légitime de celui qui a recopié la valeur.
@@ -1854,7 +1818,7 @@ grant_type=client_credentials
 
 ---
 
-## XXVIII. Jamais dans une adresse
+## XXVII. Jamais dans une adresse
 
 - Le journal d'accès du serveur, et celui du mandataire.
 - L'historique du navigateur, et l'en-tête `Referer` des ressources voisines.
@@ -1864,7 +1828,7 @@ grant_type=client_credentials
 
 ---
 
-## XXIX. Vérifier un jeton, dans l'ordre
+## XXVIII. Vérifier un jeton, dans l'ordre
 
 ![Les quatre contrôles successifs du serveur de ressource, de l'émetteur à la portée exigée](assets/deck/m7c06-verification-jeton.svg)
 
@@ -1873,7 +1837,7 @@ grant_type=client_credentials
 
 ---
 
-## XXX. Ce qu'un journal doit garder
+## XXIX. Ce qu'un journal doit garder
 
 - Le client, la portée accordée, la route et le code rendu instruisent un incident.
 - La valeur du jeton, jamais : un journal se lit, s'exporte et se conserve.
@@ -1881,7 +1845,7 @@ grant_type=client_credentials
 
 ---
 
-## XXXI. Un jeton d'accès ne dit pas qui
+## XXX. Un jeton d'accès ne dit pas qui
 
 - Aucune identité normalisée : rien n'y nomme la personne.
 - Il porte un droit : agir sur telle ressource, jusqu'à telle heure.
@@ -1889,7 +1853,7 @@ grant_type=client_credentials
 
 ---
 
-## XXXII. Se connecter avec, c'est OIDC
+## XXXI. Se connecter avec, c'est OIDC
 
 - OIDC reprend les mêmes rôles et le même flux par code avec PKCE.
 - Il ajoute un `id_token`, JWT signé : `iss`, `sub`, `aud`, `exp`.
@@ -1898,7 +1862,7 @@ grant_type=client_credentials
 
 ---
 
-## XXXIII. Le compte local reste la référence
+## XXXII. Le compte local reste la référence
 
 - On relie le `sub` reçu à une ligne, jamais l'adresse électronique, qui change.
 - On garde le `sub`, l'émetteur et les dates ; le profil se redemande.
@@ -1906,7 +1870,7 @@ grant_type=client_credentials
 
 ---
 
-## XXXIV. Une révocation ne remonte pas
+## XXXIII. Une révocation ne remonte pas
 
 - L'application l'apprend au premier jeton refusé, jamais avant.
 - Le compte local reste, avec ses droits et sa politique.
@@ -1914,7 +1878,7 @@ grant_type=client_credentials
 
 ---
 
-## XXXV. Trois mécanismes, trois situations
+## XXXIV. Trois mécanismes, trois situations
 
 | Mécanisme | Pour quoi | Ce qui le porte |
 | --- | --- | --- |
@@ -1929,7 +1893,7 @@ grant_type=client_credentials
 
 <!-- _class: exercise -->
 
-## XXXVI. Exercice du chapitre 06
+## XXXV. Exercice du chapitre 06
 
 Énoncé et corrigé : [exercice 14](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/06-oauth2.md#06-exercices).
 
@@ -1943,18 +1907,12 @@ grant_type=client_credentials
 
 # 07 - OpenID Connect : lire les notions et un jeu de jetons
 
-## I. Lire un jeu de jetons plutôt que le croire
 
-- Une couche d'identité sur OAuth2
-- Le document de découverte
-- Trois jetons dans un jeu fourni
-- Valider un jeton d'identité
 
-Exercices 15 et 16.
 
 ---
 
-## II. Deux questions, deux protocoles
+## I. Deux questions, deux protocoles
 
 ![OAuth 2.0 délègue un droit par le flux par code ; OIDC s'ajoute au même flux pour établir une identité signée](assets/deck/m7c07-couches.svg)
 
@@ -1964,7 +1922,7 @@ Exercices 15 et 16.
 
 ---
 
-## III. Ce qu'OIDC ajoute au flux existant
+## II. Ce qu'OIDC ajoute au flux existant
 
 | Ce qu'OAuth 2.0 fournit | Ce qu'OIDC ajoute |
 | --- | --- |
@@ -1977,7 +1935,7 @@ Le nombre d'objets à vérifier passe de un à deux, et leurs destinataires diff
 
 ---
 
-## IV. Trois rôles nommés par la spécification
+## III. Trois rôles nommés par la spécification
 
 | Rôle | Qui c'est |
 | --- | --- |
@@ -1989,7 +1947,7 @@ Un réglage cherché sous client se trouve sous application, et l'inverse est vr
 
 ---
 
-## V. Le scope commande le contenu de la réponse
+## IV. Le scope commande le contenu de la réponse
 
 | Portée demandée | Ce qu'elle ajoute au jeton d'identité |
 | --- | --- |
@@ -2002,7 +1960,7 @@ Un écran qui affiche un bonjour sans nom n'a pas un problème de validation : s
 
 ---
 
-## VI. Le document de découverte
+## V. Le document de découverte
 
 ```json
 {
@@ -2021,7 +1979,7 @@ Un écran qui affiche un bonjour sans nom n'a pas un problème de validation : s
 
 ---
 
-## VII. Ce que chaque clé remplace dans le code
+## VI. Ce que chaque clé remplace dans le code
 
 | Clé | Ce qu'elle remplace |
 | --- | --- |
@@ -2034,7 +1992,7 @@ Lire le document plutôt que le supposer : c'est ce qui survit à un déménagem
 
 ---
 
-## VIII. Ce qui trompe dans la comparaison de l'émetteur
+## VII. Ce qui trompe dans la comparaison de l'émetteur
 
 | Ce qu'on compare | Ce que cela laisse passer |
 | --- | --- |
@@ -2046,7 +2004,7 @@ Le document de découverte est public : il est un index, pas une preuve.
 
 ---
 
-## IX. Trois jetons, trois destinataires
+## VIII. Trois jetons, trois destinataires
 
 ![Le jeton d'identité s'adresse au client, le jeton d'accès à l'API, le jeton de rafraîchissement au point de terminaison de jeton](assets/deck/m7c07-trois-jetons.svg)
 
@@ -2057,7 +2015,7 @@ Le document de découverte est public : il est un index, pas une preuve.
 
 ---
 
-## X. Le jeton d'identité du jeu
+## IX. Le jeton d'identité du jeu
 
 ```json
 {"alg": "RS256", "typ": "JWT", "kid": "labo-2027-01"}
@@ -2075,7 +2033,7 @@ Le document de découverte est public : il est un index, pas une preuve.
 
 ---
 
-## XI. Qui, et pour qui
+## X. Qui, et pour qui
 
 | Claim | Valeur du jeu | Ce qu'il établit |
 | --- | --- | --- |
@@ -2088,7 +2046,7 @@ Le document de découverte est public : il est un index, pas une preuve.
 
 ---
 
-## XII. Quand, et une seule fois
+## XI. Quand, et une seule fois
 
 | Claim | Valeur du jeu | Ce qu'il établit |
 | --- | --- | --- |
@@ -2101,7 +2059,7 @@ Le document de découverte est public : il est un index, pas une preuve.
 
 ---
 
-## XIII. Le jeton d'accès n'est pas une pièce d'identité
+## XII. Le jeton d'accès n'est pas une pièce d'identité
 
 ```json
 {"iss": "https://fournisseur.exemple.test", "sub": "u-8f3a21",
@@ -2117,7 +2075,7 @@ Le document de découverte est public : il est un index, pas une preuve.
 
 ---
 
-## XIV. Valider, c'est refuser dans l'ordre
+## XIII. Valider, c'est refuser dans l'ordre
 
 ![Quatre refus successifs : la signature par la clé du kid, l'émetteur, l'audience, l'expiration](assets/deck/m7c07-validation.svg)
 
@@ -2126,7 +2084,7 @@ Le document de découverte est public : il est un index, pas une preuve.
 
 ---
 
-## XV. L'appel de validation
+## XIV. L'appel de validation
 
 ```python
 import jwt
@@ -2146,7 +2104,7 @@ charge = jwt.decode(
 
 ---
 
-## XVI. La clé se choisit par le `kid`
+## XV. La clé se choisit par le `kid`
 
 ![Un kid publié donne la clé de signature ; un kid inconnu déclenche une seule relecture du JWKS, puis un refus](assets/deck/m7c07-kid.svg)
 
@@ -2155,7 +2113,7 @@ charge = jwt.decode(
 
 ---
 
-## XVII. Cinq refus mesurés
+## XVI. Cinq refus mesurés
 
 | Ce qu'on présente | Exception | Message rendu |
 | --- | --- | --- |
@@ -2170,7 +2128,7 @@ charge = jwt.decode(
 
 ---
 
-## XVIII. Ce que la validation n'établit pas
+## XVII. Ce que la validation n'établit pas
 
 | Ce qu'elle établit | Ce qu'elle n'établit pas |
 | --- | --- |
@@ -2181,7 +2139,7 @@ charge = jwt.decode(
 
 ---
 
-## XIX. Trois cas que la validation ne couvre pas
+## XVIII. Trois cas que la validation ne couvre pas
 
 - Un claim absent se traite comme un écran dégradé, jamais comme une valeur de repli.
 - Ce qu'on ne peut pas vérifier sans le fournisseur se dit, il ne se tait pas.
@@ -2190,7 +2148,7 @@ charge = jwt.decode(
 
 ---
 
-## XX. `sub` comme clé stable
+## XIX. `sub` comme clé stable
 
 | Ce qu'on prend pour clé | Ce qui tient | Ce qui casse |
 | --- | --- | --- |
@@ -2205,7 +2163,7 @@ charge = jwt.decode(
 
 <!-- _class: exercise -->
 
-## XXI. Exercices du chapitre 07
+## XX. Exercices du chapitre 07
 
 Énoncés et corrigés : [exercices 15 et 16](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/07-oidc.md#07-exercices).
 
@@ -2220,18 +2178,12 @@ charge = jwt.decode(
 
 # 08 - Chiffrement et protection des données
 
-## I. Trois propriétés, deux familles de clés
 
-- Trois propriétés à ne pas confondre
-- Symétrique, asymétrique, et l'usage
-- Chiffrement authentifié et nonce
-- Générer, stocker, faire tourner
 
-Exercices 17 et 18.
 
 ---
 
-## II. Trois propriétés à ne pas confondre
+## I. Trois propriétés à ne pas confondre
 
 Demander un champ chiffré contient trois besoins, que le même mécanisme ne couvre pas toujours.
 
@@ -2243,7 +2195,7 @@ Demander un champ chiffré contient trois besoins, que le même mécanisme ne co
 
 ---
 
-## III. Nommer le besoin avant de choisir l'outil
+## II. Nommer le besoin avant de choisir l'outil
 
 | Champ de la fiche | Ce qu'on veut | Ce que ça impose |
 | --- | --- | --- |
@@ -2256,7 +2208,7 @@ Demander un champ chiffré contient trois besoins, que le même mécanisme ne co
 
 ---
 
-## IV. Ce que le chiffrement ne couvre pas
+## III. Ce que le chiffrement ne couvre pas
 
 - Il protège d'un lecteur sans la clé, pas d'un lecteur autorisé.
 - L'application déchiffre pour servir : une route bavarde rend le clair.
@@ -2264,7 +2216,7 @@ Demander un champ chiffré contient trois besoins, que le même mécanisme ne co
 
 ---
 
-## V. Deux familles de clés, un seul critère
+## IV. Deux familles de clés, un seul critère
 
 ![h:220](assets/svg/cle-partagee-cle-paire.svg)
 
@@ -2275,7 +2227,7 @@ Demander un champ chiffré contient trois besoins, que le même mécanisme ne co
 
 ---
 
-## VI. Signer n'est pas chiffrer
+## V. Signer n'est pas chiffrer
 
 | Usage | Ce qui produit | Ce qui vérifie |
 | --- | --- | --- |
@@ -2287,7 +2239,7 @@ Demander un champ chiffré contient trois besoins, que le même mécanisme ne co
 
 ---
 
-## VII. Un mode authentifié, et pourquoi
+## VI. Un mode authentifié, et pourquoi
 
 - Un chiffré qui change sans prévenir laisse l'application servir une valeur fausse.
 - Le mode joint au chiffre une étiquette calculée avec la clé, et la recalcule à la lecture.
@@ -2295,7 +2247,7 @@ Demander un champ chiffré contient trois besoins, que le même mécanisme ne co
 
 ---
 
-## VIII. Ce qu'on écrit : le chiffrement
+## VII. Ce qu'on écrit : le chiffrement
 
 ```python
 # app/securite/champs.py
@@ -2316,7 +2268,7 @@ def chiffrer(cle: bytes, clair: str) -> bytes:
 
 ---
 
-## IX. Ce qu'on écrit : la relecture
+## VIII. Ce qu'on écrit : la relecture
 
 ```python
 # app/securite/champs.py, la suite du même module
@@ -2333,7 +2285,7 @@ def dechiffrer(cle: bytes, enveloppe: bytes) -> str:
 
 ---
 
-## X. L'enveloppe rangée en base
+## IX. L'enveloppe rangée en base
 
 ![h:120](assets/deck/m7c08-enveloppe.svg)
 
@@ -2351,7 +2303,7 @@ octet modifié : refus, InvalidTag
 
 ---
 
-## XI. Le nonce, jamais deux fois sous une clé
+## X. Le nonce, jamais deux fois sous une clé
 
 ![h:280](assets/deck/m7c08-nonce.svg)
 
@@ -2361,7 +2313,7 @@ octet modifié : refus, InvalidTag
 
 ---
 
-## XII. Le troisième argument de l'appel
+## XI. Le troisième argument de l'appel
 
 - Des données associées ne sont pas chiffrées, mais entrent dans le calcul de l'étiquette.
 - Passer l'identifiant de ligne lie le chiffré à son contexte : le recopier échoue.
@@ -2369,7 +2321,7 @@ octet modifié : refus, InvalidTag
 
 ---
 
-## XIII. TLS s'arrête à la porte du serveur
+## XII. TLS s'arrête à la porte du serveur
 
 | Ce que TLS couvre | Ce qu'il ne couvre pas |
 | --- | --- |
@@ -2381,7 +2333,7 @@ Un répartiteur qui termine TLS fait reprendre le trafic en clair à l'intérieu
 
 ---
 
-## XIV. Où le clair subsiste
+## XIII. Où le clair subsiste
 
 ![h:230](assets/deck/m7c08-perimetre-tls.svg)
 
@@ -2391,7 +2343,7 @@ Un répartiteur qui termine TLS fait reprendre le trafic en clair à l'intérieu
 
 ---
 
-## XV. Une clé se génère, se range, et survit aux redémarrages
+## XIV. Une clé se génère, se range, et survit aux redémarrages
 
 - Elle se tire par la bibliothèque, jamais d'un mot de passe ni d'un fichier.
 - Elle ne vit ni dans le dépôt, ni dans la base qu'elle protège, ni avec la sauvegarde.
@@ -2399,7 +2351,7 @@ Un répartiteur qui termine TLS fait reprendre le trafic en clair à l'intérieu
 
 ---
 
-## XVI. Le chiffré porte la version de sa clé
+## XV. Le chiffré porte la version de sa clé
 
 ```python
 # app/securite/champs.py, le trousseau de versions
@@ -2423,7 +2375,7 @@ def dechiffrer(trousseau: dict[int, bytes], enveloppe: bytes) -> str:
 
 ---
 
-## XVII. Faire tourner sans réécrire d'un coup
+## XVI. Faire tourner sans réécrire d'un coup
 
 ![h:240](assets/deck/m7c08-rotation.svg)
 
@@ -2438,7 +2390,7 @@ versions en base  : [2, 2, 2]
 
 ---
 
-## XVIII. Ce qu'une rotation ne répare pas
+## XVII. Ce qu'une rotation ne répare pas
 
 - Si la clé a fuité, tout ce qu'elle a chiffré est à considérer comme lu.
 - Deux versions suffisent : celle qui chiffre et celle qui déchiffre encore.
@@ -2446,7 +2398,7 @@ versions en base  : [2, 2, 2]
 
 ---
 
-## XIX. Hacher n'est pas chiffrer
+## XVIII. Hacher n'est pas chiffrer
 
 |  | Hachage | Chiffrement |
 | --- | --- | --- |
@@ -2461,7 +2413,7 @@ versions en base  : [2, 2, 2]
 
 ---
 
-## XX. Chercher dans une colonne chiffrée
+## XIX. Chercher dans une colonne chiffrée
 
 - Une condition d'égalité ne trouve rien : deux chiffrés de la même valeur diffèrent.
 - L'index aveugle est un HMAC de la valeur normalisée, avec une clé distincte.
@@ -2471,7 +2423,7 @@ versions en base  : [2, 2, 2]
 
 <!-- _class: exercise -->
 
-## XXI. Exercices du chapitre 08
+## XX. Exercices du chapitre 08
 
 Énoncés et corrigés : [exercices 17 et 18](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/08-chiffrement-donnees.md#08-exercices).
 
@@ -2486,18 +2438,12 @@ versions en base  : [2, 2, 2]
 
 # 09 - Secrets, clés et configuration sensible
 
-## I. Ce qui vit hors du dépôt
 
-- Configuration, donnée sensible, secret
-- Charger par environnement
-- Ce qu'un coffre apporte
-- Une fuite dans Git
 
-Exercices 19 et 20.
 
 ---
 
-## II. Le coût de la fuite décide de la catégorie
+## I. Le coût de la fuite décide de la catégorie
 
 | Catégorie | Exemple dans l'API | Qui la lit | Traitement |
 | --- | --- | --- | --- |
@@ -2509,7 +2455,7 @@ Si publier la valeur oblige à changer autre chose qu'un fichier, c'est un secre
 
 ---
 
-## III. Un type qui retire la valeur des traces
+## II. Un type qui retire la valeur des traces
 
 ```python
 from pydantic import SecretStr
@@ -2538,7 +2484,7 @@ cle_signature=SecretStr('**********') cle_signature_precedente=None
 
 ---
 
-## IV. Un fichier d'environnement protège d'un dépôt, pas d'un poste
+## III. Un fichier d'environnement protège d'un dépôt, pas d'un poste
 
 | Ce qu'il protège | Ce qu'il ne donne pas |
 | --- | --- |
@@ -2550,7 +2496,7 @@ Trois conditions le rendent tenable : non versionné, permissions fermées, aucu
 
 ---
 
-## V. `.env.example` documente des noms, et rien d'autre
+## IV. `.env.example` documente des noms, et rien d'autre
 
 ```ini
 # .env.example, valeurs à produire sur la machine
@@ -2566,7 +2512,7 @@ CLE_CHIFFREMENT=
 
 ---
 
-## VI. Un exemple qui démarre est un exemple qui circule
+## V. Un exemple qui démarre est un exemple qui circule
 
 Copier l'exemple tel quel et lancer rend, sur le banc du chapitre :
 
@@ -2581,7 +2527,7 @@ cle_signature
 
 ---
 
-## VII. Quatre sources, un seul ordre
+## VI. Quatre sources, un seul ordre
 
 ![Du plus faible au plus fort : le défaut de la classe, le fichier .env, la variable du processus, l'argument du constructeur](assets/deck/m7c09-priorite-sources.svg)
 
@@ -2592,7 +2538,7 @@ cle_signature
 
 ---
 
-## VIII. Ce qui manque arrête le démarrage
+## VII. Ce qui manque arrête le démarrage
 
 Sans clé, ni dans le fichier ni dans l'environnement, la construction rend, avant le port d'écoute :
 
@@ -2607,7 +2553,7 @@ cle_signature
 
 ---
 
-## IX. Une faute de frappe se refuse, elle ne s'ignore pas
+## VIII. Une faute de frappe se refuse, elle ne s'ignore pas
 
 Avec `DUREE_JETON_MINUTE` au lieu de `DUREE_JETON_MINUTES`, et `extra="forbid"` :
 
@@ -2622,7 +2568,7 @@ duree_jeton_minute
 
 ---
 
-## X. Ce qu'un coffre apporte
+## IX. Ce qu'un coffre apporte
 
 | Ce qu'il apporte | Le défaut du fichier qu'il corrige |
 | --- | --- |
@@ -2634,7 +2580,7 @@ Aucune de ces trois choses ne tient dans un fichier.
 
 ---
 
-## XI. Le prix, et le niveau du laboratoire
+## X. Le prix, et le niveau du laboratoire
 
 - Un service à exploiter, une authentification, un mode de panne de plus.
 - Coffre indisponible veut dire application incapable de démarrer.
@@ -2643,7 +2589,7 @@ Aucune de ces trois choses ne tient dans un fichier.
 
 ---
 
-## XII. Ce qu'un fichier donne se vérifie en trois lignes
+## XI. Ce qu'un fichier donne se vérifie en trois lignes
 
 ```python
 from pathlib import Path
@@ -2665,7 +2611,7 @@ mode 600 : accepté
 
 ---
 
-## XIII. Générer une clé, et la dater
+## XII. Générer une clé, et la dater
 
 ```python
 import secrets
@@ -2683,7 +2629,7 @@ def nouvelle_cle() -> str:
 
 ---
 
-## XIV. Une rotation en deux temps
+## XIII. Une rotation en deux temps
 
 ![Le nouveau signe, l'ancien vérifie encore, puis sort quand plus aucun jeton qu'il a signé ne peut vivre](assets/deck/m7c09-rotation-deux-temps.svg)
 
@@ -2694,7 +2640,7 @@ def nouvelle_cle() -> str:
 
 ---
 
-## XV. Ce que la vérification lit, pendant et après
+## XIV. Ce que la vérification lit, pendant et après
 
 ```python
 import hashlib
@@ -2725,7 +2671,7 @@ La signature ne lit que la clé courante : tout jeton émis pendant la rotation 
 
 ---
 
-## XVI. Ce qui rate une rotation
+## XV. Ce qui rate une rotation
 
 - Garder l'ancienne indéfiniment : la clé fuitée fonctionne encore.
 - Faire tourner une clé compromise : la tolérance suppose l'autre intacte.
@@ -2735,7 +2681,7 @@ Le temps de confort est exactement ce qu'une fuite interdit.
 
 ---
 
-## XVII. Une clé versionnée est compromise dès le premier push
+## XVI. Une clé versionnée est compromise dès le premier push
 
 ![La valeur survit dans l'objet du commit, chaque clone, chaque fork et le cache d'intégration ; réécrire l'histoire ne les atteint pas](assets/deck/m7c09-fuite-git.svg)
 
@@ -2745,7 +2691,7 @@ Le temps de confort est exactement ce qu'une fuite interdit.
 
 ---
 
-## XVIII. L'ordre qui marche est celui de la gravité
+## XVII. L'ordre qui marche est celui de la gravité
 
 | Temps | Geste |
 | --- | --- |
@@ -2758,7 +2704,7 @@ Le temps de confort est exactement ce qu'une fuite interdit.
 
 ---
 
-## XIX. Ce que la détection automatique laisse passer
+## XVIII. Ce que la détection automatique laisse passer
 
 - Un contrôle reconnaît la forme d'une clé connue, pas un mot de passe écrit à la main.
 - Il attrape le cas facile et laisse passer l'autre.
@@ -2768,7 +2714,7 @@ Le temps de confort est exactement ce qu'une fuite interdit.
 
 <!-- _class: exercise -->
 
-## XX. Exercices du chapitre 09
+## XIX. Exercices du chapitre 09
 
 Énoncés et corrigés : [exercices 19 et 20](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/09-secrets.md#09-exercices).
 
@@ -2783,18 +2729,12 @@ Le temps de confort est exactement ce qu'une fuite interdit.
 
 # 10 - Minimisation, conservation et droits des personnes
 
-## I. Ce qu'on garde, et ce qu'on efface
 
-- Finalité et minimisation
-- Donnée personnelle, pseudonymisation
-- Durée de conservation et purge
-- Les droits des personnes, côté technique
 
-Exercices 21 et 22.
 
 ---
 
-## II. Le cycle de vie d'une donnée
+## I. Le cycle de vie d'une donnée
 
 ![Collecte, usage, conservation et purge d'un champ, et les quatre copies qui survivent à la purge](assets/deck/m7c10-cycle-de-vie.svg)
 
@@ -2804,7 +2744,7 @@ Exercices 21 et 22.
 
 ---
 
-## III. Une route collecte, aucune ne rend
+## II. Une route collecte, aucune ne rend
 
 | Route | `telephone` au contrat |
 | --- | --- |
@@ -2821,7 +2761,7 @@ Exercices 21 et 22.
 
 ---
 
-## IV. Le retrait demande deux gestes
+## III. Le retrait demande deux gestes
 
 ![Le trajet d'un champ retiré, et les deux réponses possibles d'un client qui l'envoie encore](assets/deck/m7c10-retrait-champ.svg)
 
@@ -2831,7 +2771,7 @@ Exercices 21 et 22.
 
 ---
 
-## V. Une finalité, et un champ qui n'en a pas
+## IV. Une finalité, et un champ qui n'en a pas
 
 | Champ | Finalité |
 | --- | --- |
@@ -2845,7 +2785,7 @@ Exercices 21 et 22.
 
 ---
 
-## VI. Pseudonymiser remplace l'identifiant direct
+## V. Pseudonymiser remplace l'identifiant direct
 
 ```python
 import hashlib
@@ -2866,7 +2806,7 @@ def pseudonyme(valeur: str) -> str:
 
 ---
 
-## VII. L'anonymat se mesure, il ne se déclare pas
+## VI. L'anonymat se mesure, il ne se déclare pas
 
 ![Six réservations pseudonymisées groupées en classes, dont quatre de taille un](assets/deck/m7c10-classes-equivalence.svg)
 
@@ -2877,7 +2817,7 @@ def pseudonyme(valeur: str) -> str:
 
 ---
 
-## VIII. Suppression logique : la donnée reste
+## VII. Suppression logique : la donnée reste
 
 - Une colonne `supprime_le` marque la ligne, et chaque lecture la filtre.
 - Une seule requête qui oublie le filtre rend la ligne visible.
@@ -2885,7 +2825,7 @@ def pseudonyme(valeur: str) -> str:
 
 ---
 
-## IX. La purge supprime pour de bon
+## VIII. La purge supprime pour de bon
 
 ```python
 # app/services/conservation.py, avec Session, delete et Reservation importes
@@ -2907,7 +2847,7 @@ def purger(session: Session, maintenant: datetime) -> int:
 
 ---
 
-## X. La preuve est un compte, et un second passage à zéro
+## IX. La preuve est un compte, et un second passage à zéro
 
 ```text
 date limite    : 2024-12-10T00:00:00+00:00
@@ -2923,7 +2863,7 @@ base apres     : 3 lignes
 
 ---
 
-## XI. Ce que la purge ne supprime pas
+## X. Ce que la purge ne supprime pas
 
 | Copie | Ce qui remet la ligne en vie | Quand elle expire |
 | --- | --- | --- |
@@ -2936,7 +2876,7 @@ base apres     : 3 lignes
 
 ---
 
-## XII. Ce qui n'entre jamais dans un journal
+## XI. Ce qui n'entre jamais dans un journal
 
 | Entre | N'entre jamais | Pourquoi |
 | --- | --- | --- |
@@ -2949,7 +2889,7 @@ base apres     : 3 lignes
 
 ---
 
-## XIII. Un filtre masque les motifs reconnaissables
+## XII. Un filtre masque les motifs reconnaissables
 
 ```python
 import logging
@@ -2976,7 +2916,7 @@ class Masque(logging.Filter):
 
 ---
 
-## XIV. La sortie, et la limite du procédé
+## XIII. La sortie, et la limite du procédé
 
 ```text
 --- sans filtre ---
@@ -2992,7 +2932,7 @@ INFO reservation 42 annulee par Camille
 
 ---
 
-## XV. Le geste, et sa forme naïve
+## XIV. Le geste, et sa forme naïve
 
 ```python
 # app/main.py, avec app, Session, Depends, delete, Reservation et get_session importes
@@ -3011,7 +2951,7 @@ def effacer_moi(demandeur: str, session: Session = Depends(get_session)) -> dict
 
 ---
 
-## XVI. La trace qui démontre la faute
+## XV. La trace qui démontre la faute
 
 ```text
 GET /moi/donnees     : 200 {'demandeur': 'Camille', 'reservations': [{'id': 1, ...}, {'id': 2, ...}]}
@@ -3025,7 +2965,7 @@ GET autre personne   : 200 {'demandeur': 'Sacha', 'reservations': [{'id': 3, ...
 
 ---
 
-## XVII. Ce que `DELETE /moi` atteint, et ce qu'il laisse
+## XVI. Ce que `DELETE /moi` atteint, et ce qu'il laisse
 
 ![Le jeton du porteur décide de l'effacement, la base perd les lignes et les copies survivent](assets/deck/m7c10-effacement.svg)
 
@@ -3034,7 +2974,7 @@ GET autre personne   : 200 {'demandeur': 'Sacha', 'reservations': [{'id': 3, ...
 
 ---
 
-## XVIII. Rectifier crée une seconde valeur
+## XVII. Rectifier crée une seconde valeur
 
 - Corriger en place est le cas simple ; l'ancienne survit ailleurs.
 - Un historique, un journal ou un export la gardent.
@@ -3043,7 +2983,7 @@ GET autre personne   : 200 {'demandeur': 'Sacha', 'reservations': [{'id': 3, ...
 
 ---
 
-## XIX. Une fiche de traitement
+## XVIII. Une fiche de traitement
 
 | Donnée | Finalité | Durée | Ce qui la supprime |
 | --- | --- | --- | --- |
@@ -3058,7 +2998,7 @@ GET autre personne   : 200 {'demandeur': 'Sacha', 'reservations': [{'id': 3, ...
 
 ---
 
-## XX. Trois contrôles, et la fiche devient vérifiable
+## XIX. Trois contrôles, et la fiche devient vérifiable
 
 | Le contrôle | Ce qu'il relie au code |
 | --- | --- |
@@ -3072,7 +3012,7 @@ GET autre personne   : 200 {'demandeur': 'Sacha', 'reservations': [{'id': 3, ...
 
 <!-- _class: exercise -->
 
-## XXI. Exercices du chapitre 10
+## XX. Exercices du chapitre 10
 
 Énoncés et corrigés : [exercices 21 et 22](https://github.com/DiginamicAcademy/cours-securite-logicielle-python/blob/main/10-protection-donnees.md#10-exercices).
 
@@ -3081,7 +3021,7 @@ GET autre personne   : 200 {'demandeur': 'Sacha', 'reservations': [{'id': 3, ...
 
 ---
 
-## XXII. Ce que vous savez de la protection des données
+## XXI. Ce que vous savez de la protection des données
 
 - Ce qu'on garde a une finalité, et une date.
 - Une durée s'applique par une purge, pas par une intention.
@@ -3093,7 +3033,7 @@ GET autre personne   : 200 {'demandeur': 'Sacha', 'reservations': [{'id': 3, ...
 <!-- _class: exercise -->
 <!-- header: "Module 7 - Sécurité logicielle avec Python" -->
 
-## XXIII. Le TP-05, un registre de durcissement
+## XXII. Le TP-05, un registre de durcissement
 
 - Point de départ : le socle précédent, six routes, deux points de contrat qui bougent.
 - Deux routes de droits s'ajoutent : lire, corriger, effacer.
@@ -3103,7 +3043,7 @@ GET autre personne   : 200 {'demandeur': 'Sacha', 'reservations': [{'id': 3, ...
 
 ---
 
-## XXIV. Le registre de durcissement
+## XXIII. Le registre de durcissement
 
 | Colonne | Ce qu'elle porte |
 | --- | --- |
@@ -3120,7 +3060,7 @@ GET autre personne   : 200 {'demandeur': 'Sacha', 'reservations': [{'id': 3, ...
 
 ---
 
-## XXV. Le contrat du rendu
+## XXIV. Le contrat du rendu
 
 ```bash
 pip install -r requirements-dev.txt
@@ -3137,7 +3077,7 @@ python -m pytest
 
 ---
 
-## XXVI. Le barème : douze items, cinq familles
+## XXV. Le barème : douze items, cinq familles
 
 | Famille | Items | Points |
 | --- | --- | --- |
@@ -3152,7 +3092,7 @@ python -m pytest
 
 ---
 
-## XXVII. Éliminatoire, et hors barème
+## XXVI. Éliminatoire, et hors barème
 
 | Défaut éliminatoire | Ce qu'il dit |
 | --- | --- |
