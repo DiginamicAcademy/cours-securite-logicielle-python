@@ -30,45 +30,66 @@
   <text class="colonne" x="960" y="106" text-anchor="middle">administrateur</text>
 
   <rect class="servi" x="40" y="140" width="400" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="57.5" y="158.7" width="97.8" height="17.1" rx="3"/>
   <text class="mono" x="60" y="172">GET /salles</text>
+  <rect fill="#f2f2f7" x="57.7" y="183.7" width="177.7" height="15.9" rx="3"/>
   <text class="legende" x="60" y="196">la liste, filtrée par visibilité</text>
   <rect class="servi" x="460" y="140" width="200" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="542.7" y="170.8" width="34.7" height="19.5" rx="3"/>
   <text class="code" x="560" y="186" text-anchor="middle">200</text>
   <rect class="servi" x="660" y="140" width="200" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="742.7" y="170.8" width="34.7" height="19.5" rx="3"/>
   <text class="code" x="760" y="186" text-anchor="middle">200</text>
   <rect class="servi" x="860" y="140" width="200" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="942.7" y="170.8" width="34.7" height="19.5" rx="3"/>
   <text class="code" x="960" y="186" text-anchor="middle">200</text>
 
   <rect class="servi" x="40" y="216" width="400" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="57.5" y="234.7" width="106.2" height="17.1" rx="3"/>
   <text class="mono" x="60" y="248">POST /salles</text>
+  <rect fill="#f2f2f7" x="57.7" y="259.6" width="241.3" height="15.9" rx="3"/>
   <text class="legende" x="60" y="272">création, réservée à l'administration</text>
   <rect class="refus" x="460" y="216" width="200" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="542.7" y="246.8" width="34.7" height="19.5" rx="3"/>
   <text class="code" x="560" y="262" text-anchor="middle">403</text>
   <rect class="refus" x="660" y="216" width="200" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="742.7" y="246.8" width="34.7" height="19.5" rx="3"/>
   <text class="code" x="760" y="262" text-anchor="middle">403</text>
   <rect class="servi" x="860" y="216" width="200" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="942.7" y="246.8" width="34.7" height="19.5" rx="3"/>
   <text class="code" x="960" y="262" text-anchor="middle">201</text>
 
   <rect class="servi" x="40" y="292" width="400" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="57.5" y="310.7" width="190.5" height="17.1" rx="3"/>
   <text class="mono" x="60" y="324">GET /reservations/{id}</text>
+  <rect fill="#f2f2f7" x="57.7" y="335.6" width="220.0" height="15.9" rx="3"/>
   <text class="legende" x="60" y="348">lecture d'une réservation précise</text>
   <rect class="servi" x="460" y="292" width="200" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="542.7" y="322.8" width="34.7" height="19.5" rx="3"/>
   <text class="code" x="560" y="338" text-anchor="middle">200</text>
   <rect class="refus" x="660" y="292" width="200" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="742.7" y="322.8" width="34.7" height="19.5" rx="3"/>
   <text class="code" x="760" y="338" text-anchor="middle">404</text>
   <rect class="servi" x="860" y="292" width="200" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="942.7" y="322.8" width="34.7" height="19.5" rx="3"/>
   <text class="code" x="960" y="338" text-anchor="middle">200</text>
 
   <rect class="servi" x="40" y="368" width="400" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="57.5" y="386.7" width="215.8" height="17.1" rx="3"/>
   <text class="mono" x="60" y="400">DELETE /reservations/{id}</text>
+  <rect fill="#f2f2f7" x="57.7" y="411.6" width="188.1" height="15.9" rx="3"/>
   <text class="legende" x="60" y="424">annulation de la réservation</text>
   <rect class="servi" x="460" y="368" width="200" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="542.7" y="398.8" width="34.7" height="19.5" rx="3"/>
   <text class="code" x="560" y="414" text-anchor="middle">204</text>
   <rect class="refus" x="660" y="368" width="200" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="742.7" y="398.8" width="34.7" height="19.5" rx="3"/>
   <text class="code" x="760" y="414" text-anchor="middle">404</text>
   <rect class="servi" x="860" y="368" width="200" height="76" rx="6"/>
+  <rect fill="#f2f2f7" x="942.7" y="398.8" width="34.7" height="19.5" rx="3"/>
   <text class="code" x="960" y="414" text-anchor="middle">204</text>
 
+  <rect fill="#f2f2f7" x="37.7" y="469.6" width="747.9" height="63.9" rx="3"/>
   <text class="legende" x="40" y="482">Trait plein : la réponse servie. Trait pointillé : le refus, qui est ce qu'on écrit.</text>
   <text class="legende" x="40" y="506">Le 404 sur la réservation d'un autre est un choix documenté : il ne dit pas que la ligne existe.</text>
   <text class="legende" x="40" y="530">Douze cases, donc douze tests. La colonne DELETE suppose une demande faite plus de 24 heures avant le début.</text>

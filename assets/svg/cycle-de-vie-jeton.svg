@@ -15,6 +15,7 @@
   </defs>
 
   <path class="trait" d="M 165 70 L 165 40 L 505 40 L 505 66" marker-end="url(#pointe-cycle)"/>
+  <rect fill="#f2f2f7" x="197.7" y="19.6" width="230.2" height="15.9" rx="3"/>
   <text class="legende" x="200" y="32">le client repart avec un accès neuf</text>
 
   <rect class="noeud" x="40" y="70" width="250" height="100" rx="8"/>
@@ -58,6 +59,7 @@
   <text class="legende" x="60" y="330">rafraîchissement remplacés</text>
 
   <path class="trait" d="M 505 360 L 505 426" marker-end="url(#pointe-cycle)"/>
+  <rect fill="#f2f2f7" x="513.7" y="385.6" width="125.7" height="15.9" rx="3"/>
   <text class="legende" x="516" y="398">présenté deux fois</text>
 
   <rect class="noeud" x="40" y="430" width="520" height="130" rx="8"/>

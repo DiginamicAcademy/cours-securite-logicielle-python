@@ -30,38 +30,51 @@
   <path class="vie" d="M 1000 74 L 1000 660"/>
 
   <path class="trait" d="M 140 110 L 416 110" marker-end="url(#pointe-seq-pkce)"/>
+  <rect fill="#f2f2f7" x="141.1" y="89.7" width="277.7" height="15.9" rx="3"/>
   <text class="message" x="280" y="102" text-anchor="middle">ouvre le client, demande ses réservations</text>
 
   <path class="trait" d="M 420 170 L 470 170 L 470 200 L 424 200" marker-end="url(#pointe-seq-pkce)"/>
+  <rect fill="#f2f2f7" x="481.7" y="165.7" width="173.3" height="33.9" rx="3"/>
   <text class="message" x="484" y="178">tire state et code_verifier,</text>
   <text class="message" x="484" y="196">calcule le défi S256</text>
 
   <path class="retour" d="M 420 250 L 144 250" marker-end="url(#pointe-seq-pkce)"/>
+  <rect fill="#f2f2f7" x="124.8" y="203.7" width="310.4" height="15.9" rx="3"/>
   <text class="message" x="280" y="216" text-anchor="middle">redirige vers /authorize : client_id, redirect_uri,</text>
+  <rect fill="#f2f2f7" x="183.4" y="221.7" width="193.2" height="15.9" rx="3"/>
   <text class="message" x="280" y="234" text-anchor="middle">scope, state, code_challenge</text>
 
   <path class="trait" d="M 140 320 L 716 320" marker-end="url(#pointe-seq-pkce)"/>
+  <rect fill="#f2f2f7" x="219.2" y="299.6" width="421.7" height="15.9" rx="3"/>
   <text class="message" x="430" y="312" text-anchor="middle">s'authentifie et consent, le client ne voit jamais le mot de passe</text>
 
   <path class="retour" d="M 720 370 L 144 370" marker-end="url(#pointe-seq-pkce)"/>
+  <rect fill="#f2f2f7" x="295.5" y="349.6" width="268.9" height="15.9" rx="3"/>
   <text class="message" x="430" y="362" text-anchor="middle">302 vers redirect_uri, avec code et state</text>
 
   <path class="trait" d="M 140 420 L 416 420" marker-end="url(#pointe-seq-pkce)"/>
+  <rect fill="#f2f2f7" x="193.3" y="399.6" width="173.3" height="15.9" rx="3"/>
   <text class="message" x="280" y="412" text-anchor="middle">rend le code et l'état reçu</text>
 
   <path class="trait" d="M 420 480 L 716 480" marker-end="url(#pointe-seq-pkce)"/>
+  <rect fill="#f2f2f7" x="446.5" y="433.6" width="247.0" height="15.9" rx="3"/>
   <text class="message" x="570" y="446" text-anchor="middle">POST /token avec code, code_verifier</text>
+  <rect fill="#f2f2f7" x="521.8" y="451.6" width="96.4" height="15.9" rx="3"/>
   <text class="message" x="570" y="464" text-anchor="middle">et redirect_uri</text>
 
   <path class="retour" d="M 720 530 L 424 530" marker-end="url(#pointe-seq-pkce)"/>
+  <rect fill="#f2f2f7" x="419.2" y="509.6" width="301.5" height="15.9" rx="3"/>
   <text class="message" x="570" y="522" text-anchor="middle">access_token, Bearer, expires_in 3600, scope</text>
 
   <path class="trait" d="M 420 590 L 996 590" marker-end="url(#pointe-seq-pkce)"/>
+  <rect fill="#f2f2f7" x="607.6" y="569.6" width="204.8" height="15.9" rx="3"/>
   <text class="message" x="710" y="582" text-anchor="middle">GET avec Authorization Bearer</text>
 
   <path class="retour" d="M 1000 630 L 424 630" marker-end="url(#pointe-seq-pkce)"/>
+  <rect fill="#f2f2f7" x="622.2" y="609.6" width="175.6" height="15.9" rx="3"/>
   <text class="message" x="710" y="622" text-anchor="middle">200, la donnée demandée</text>
 
+  <rect fill="#f2f2f7" x="37.7" y="679.6" width="924.2" height="37.9" rx="3"/>
   <text class="message" x="40" y="692">Premier aller-retour par le navigateur, second directement entre le client et le serveur d'autorisation : le jeton ne passe jamais par l'adresse.</text>
   <text class="message" x="40" y="714">Le vérificateur ne quitte jamais le client, et un code rejoué ou un vérificateur qui ne correspond pas rendent invalid_grant.</text>
 </svg>

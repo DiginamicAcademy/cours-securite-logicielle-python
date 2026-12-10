@@ -47,36 +47,46 @@
 
   <path class="issue" d="M 937 170 L 937 190" marker-end="url(#pointe-donnee)"/>
 
+  <rect fill="#f2f2f7" x="37.7" y="183.7" width="435.8" height="15.9" rx="3"/>
   <text class="legende" x="40" y="196">Ce que la purge ne touche pas : la donnée survit à sa suppression</text>
 
   <rect class="carte" x="40" y="220" width="245" height="170" rx="8"/>
+  <rect fill="#f2f2f7" x="55.5" y="236.7" width="107.4" height="17.1" rx="3"/>
   <text class="sous-titre" x="58" y="250">Sauvegardes</text>
+  <rect fill="#f2f2f7" x="55.7" y="265.6" width="138.7" height="81.9" rx="3"/>
   <text class="detail" x="58" y="278">jusqu'à leur propre</text>
   <text class="detail" x="58" y="300">expiration, et une</text>
   <text class="detail" x="58" y="322">restauration ramène</text>
   <text class="detail" x="58" y="344">la ligne supprimée</text>
 
   <rect class="carte" x="307" y="220" width="245" height="170" rx="8"/>
+  <rect fill="#f2f2f7" x="322.5" y="236.7" width="75.1" height="17.1" rx="3"/>
   <text class="sous-titre" x="325" y="250">Journaux</text>
+  <rect fill="#f2f2f7" x="322.7" y="265.6" width="153.0" height="81.9" rx="3"/>
   <text class="detail" x="325" y="278">si un champ y a été</text>
   <text class="detail" x="325" y="300">capté, et ils sont</text>
   <text class="detail" x="325" y="322">souvent gardés plus</text>
   <text class="detail" x="325" y="344">longtemps que la base</text>
 
   <rect class="carte" x="574" y="220" width="245" height="170" rx="8"/>
+  <rect fill="#f2f2f7" x="589.5" y="236.7" width="114.2" height="17.1" rx="3"/>
   <text class="sous-titre" x="592" y="250">Exports remis</text>
+  <rect fill="#f2f2f7" x="589.7" y="265.6" width="154.2" height="81.9" rx="3"/>
   <text class="detail" x="592" y="278">ils vivent hors de votre</text>
   <text class="detail" x="592" y="300">infrastructure, et la</text>
   <text class="detail" x="592" y="322">purge ne les atteint</text>
   <text class="detail" x="592" y="344">jamais</text>
 
   <rect class="carte" x="841" y="220" width="245" height="170" rx="8"/>
+  <rect fill="#f2f2f7" x="856.5" y="236.7" width="162.5" height="17.1" rx="3"/>
   <text class="sous-titre" x="859" y="250">Répliques et caches</text>
+  <rect fill="#f2f2f7" x="856.7" y="265.6" width="154.2" height="81.9" rx="3"/>
   <text class="detail" x="859" y="278">la même ligne, portée</text>
   <text class="detail" x="859" y="300">avec un autre délai</text>
   <text class="detail" x="859" y="322">que celui de la base</text>
   <text class="detail" x="859" y="344">qui vient d'être purgée</text>
 
+  <rect fill="#f2f2f7" x="37.7" y="427.6" width="843.0" height="39.9" rx="3"/>
   <text class="legende" x="40" y="440">La durée s'applique à chaque copie, ou elle ne s'applique à rien.</text>
   <text class="legende" x="40" y="464">Sept ans de sauvegardes quotidiennes fixent sept ans de conservation, quelles que soient les deux années écrites dans le code.</text>
 </svg>

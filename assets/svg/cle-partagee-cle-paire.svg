@@ -19,10 +19,14 @@
 
   <path class="frontiere" d="M 560 40 L 560 590"/>
 
+  <rect fill="#f2f2f7" x="56.9" y="43.9" width="228.7" height="20.7" rx="3"/>
   <text class="colonne" x="60" y="60">Clé unique, symétrique</text>
+  <rect fill="#f2f2f7" x="57.7" y="71.7" width="359.4" height="15.9" rx="3"/>
   <text class="sous-titre" x="60" y="84">une seule clé, la même pour chiffrer et pour déchiffrer</text>
 
+  <rect fill="#f2f2f7" x="596.9" y="43.9" width="261.3" height="20.7" rx="3"/>
   <text class="colonne" x="600" y="60">Paire de clés, asymétrique</text>
+  <rect fill="#f2f2f7" x="597.7" y="71.7" width="458.1" height="15.9" rx="3"/>
   <text class="sous-titre" x="600" y="84">une publique que tout le monde lit, une privée que son porteur garde</text>
 
   <rect class="noeud" x="60" y="120" width="190" height="46" rx="8"/>
@@ -30,6 +34,7 @@
   <rect class="noeud" x="290" y="120" width="190" height="46" rx="8"/>
   <text class="detail" x="306" y="148">déchiffrer</text>
   <path class="trait" d="M 250 143 L 286 143" marker-end="url(#pointe-cles)"/>
+  <rect fill="#f2f2f7" x="57.7" y="179.7" width="187.2" height="15.9" rx="3"/>
   <text class="legende" x="60" y="192">la même clé des deux côtés</text>
 
   <rect class="noeud" x="600" y="110" width="190" height="46" rx="8"/>
@@ -43,45 +48,56 @@
   <rect class="noeud" x="810" y="168" width="190" height="46" rx="8"/>
   <text class="legende" x="822" y="196">vérifier, clé publique</text>
   <path class="trait" d="M 790 191 L 806 191" marker-end="url(#pointe-cles)"/>
+  <rect fill="#f2f2f7" x="597.7" y="225.7" width="253.8" height="15.9" rx="3"/>
   <text class="legende" x="600" y="238">deux usages, deux sens de circulation</text>
 
   <circle class="puce" cx="48" cy="288" r="3"/>
+  <rect fill="#f2f2f7" x="59.5" y="279.7" width="279.5" height="39.1" rx="3"/>
   <text class="detail" x="62" y="293">Une seule clé, la même pour chiffrer et</text>
   <text class="detail" x="62" y="315">déchiffrer.</text>
 
   <circle class="puce" cx="48" cy="347" r="3"/>
+  <rect fill="#f2f2f7" x="59.5" y="338.7" width="329.3" height="61.1" rx="3"/>
   <text class="detail" x="62" y="352">Suffit quand celui qui écrit et celui qui lit</text>
   <text class="detail" x="62" y="374">sont le même système : colonne, sauvegarde,</text>
   <text class="detail" x="62" y="396">export.</text>
 
   <circle class="puce" cx="48" cy="428" r="3"/>
+  <rect fill="#f2f2f7" x="59.5" y="419.7" width="330.4" height="17.1" rx="3"/>
   <text class="detail" x="62" y="433">Rapide, et sans aucune infrastructure à poser.</text>
 
   <circle class="puce" cx="48" cy="487" r="3"/>
+  <rect fill="#f2f2f7" x="59.5" y="478.7" width="274.1" height="39.1" rx="3"/>
   <text class="detail" x="62" y="492">Quatre partenaires réclament six clés,</text>
   <text class="detail" x="62" y="514">et six façons d'en perdre une.</text>
 
   <circle class="puce" cx="48" cy="548" r="3"/>
+  <rect fill="#f2f2f7" x="59.5" y="539.7" width="265.8" height="39.1" rx="3"/>
   <text class="detail" x="62" y="553">La rotation ne protège que ce qui est</text>
   <text class="detail" x="62" y="575">chiffré après elle.</text>
 
   <circle class="puce" cx="588" cy="288" r="3"/>
+  <rect fill="#f2f2f7" x="599.5" y="279.7" width="324.0" height="39.1" rx="3"/>
   <text class="detail" x="602" y="293">Confidentialité : on chiffre avec la publique</text>
   <text class="detail" x="602" y="315">du destinataire, lui seul ouvre avec la sienne.</text>
 
   <circle class="puce" cx="588" cy="347" r="3"/>
+  <rect fill="#f2f2f7" x="599.5" y="338.7" width="311.9" height="39.1" rx="3"/>
   <text class="detail" x="602" y="352">Signature : on signe avec sa privée, chacun</text>
   <text class="detail" x="602" y="374">vérifie avec la publique correspondante.</text>
 
   <circle class="puce" cx="588" cy="406" r="3"/>
+  <rect fill="#f2f2f7" x="599.5" y="397.7" width="305.4" height="39.1" rx="3"/>
   <text class="detail" x="602" y="411">Aucun secret partagé ne circule, et rien ne</text>
   <text class="detail" x="602" y="433">se révoque chez un partenaire.</text>
 
   <circle class="puce" cx="588" cy="465" r="3"/>
+  <rect fill="#f2f2f7" x="599.5" y="456.7" width="265.1" height="39.1" rx="3"/>
   <text class="detail" x="602" y="470">Une clé publique ne dit pas à qui elle</text>
   <text class="detail" x="602" y="492">appartient : un certificat le dit.</text>
 
   <circle class="puce" cx="588" cy="524" r="3"/>
+  <rect fill="#f2f2f7" x="599.5" y="515.7" width="310.0" height="61.1" rx="3"/>
   <text class="detail" x="602" y="529">Plusieurs ordres de grandeur plus lent,</text>
   <text class="detail" x="602" y="551">d'où l'usage hybride : l'asymétrie convient</text>
   <text class="detail" x="602" y="573">d'une clé symétrique, qui chiffre le volume.</text>

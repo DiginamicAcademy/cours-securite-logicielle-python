@@ -13,8 +13,10 @@
     </style>
   </defs>
 
+  <rect fill="#f2f2f7" x="17.7" y="39.6" width="247.1" height="15.9" rx="3"/>
   <text class="legende" x="20" y="52">la valeur rangée en base, telle quelle</text>
 
+  <rect fill="#f2f2f7" x="77.1" y="74.8" width="582.8" height="19.5" rx="3"/>
   <text class="empreinte" x="80" y="90">$2b$</text>
   <text class="empreinte" x="118.4" y="90">12</text>
   <text class="empreinte" x="137.6" y="90">$</text>
@@ -56,6 +58,7 @@
   <text class="legende" x="835" y="256">mot de passe salé,</text>
   <text class="legende" x="835" y="276">passé les 2^12 tours</text>
 
+  <rect fill="#f2f2f7" x="17.7" y="353.6" width="701.9" height="39.9" rx="3"/>
   <text class="legende" x="20" y="366">Le sel n'est pas un secret : il voyage dans la chaîne rangée en base, ce qui supprime la désynchronisation.</text>
   <text class="legende" x="20" y="390">Soixante caractères au total, et la vérification relit les quatre morceaux depuis cette seule valeur.</text>
 </svg>

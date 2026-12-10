@@ -32,6 +32,7 @@
   <text class="legende" x="88" y="342">elle reçoit ce que la route reçoit, et se teste seule</text>
 
   <path class="trait" d="M 370 370 L 370 400" marker-end="url(#pointe-controle)"/>
+  <rect fill="#f2f2f7" x="383.7" y="379.6" width="75.7" height="15.9" rx="3"/>
   <text class="legende" x="386" y="392">nom rendu</text>
 
   <rect class="noeud" x="60" y="400" width="620" height="110" rx="8"/>
@@ -40,15 +41,20 @@
   <text class="legende" x="88" y="486">atteinte seulement dans le premier cas</text>
 
   <path class="issue-trait" d="M 680 285 L 720 285" marker-end="url(#pointe-controle)"/>
+  <rect fill="#f2f2f7" x="683.7" y="259.6" width="37.6" height="15.9" rx="3"/>
   <text class="legende" x="686" y="272">refus</text>
 
   <rect class="issue" x="720" y="200" width="280" height="170" rx="8"/>
+  <rect fill="#f2f2f7" x="741.1" y="218.8" width="146.6" height="19.5" rx="3"/>
   <text class="titre" x="744" y="234">Le refus sort ici</text>
+  <rect fill="#f2f2f7" x="741.5" y="250.7" width="224.2" height="63.1" rx="3"/>
   <text class="detail" x="744" y="264">statut 401</text>
   <text class="code" x="744" y="288">{"code":"jeton_absent",</text>
   <text class="code" x="744" y="310"> "message":"Jeton absent."}</text>
+  <rect fill="#f2f2f7" x="741.7" y="333.6" width="201.5" height="15.9" rx="3"/>
   <text class="legende" x="744" y="346">une seule enveloppe, toujours</text>
 
+  <rect fill="#f2f2f7" x="57.7" y="547.6" width="594.7" height="59.9" rx="3"/>
   <text class="legende" x="60" y="560">Un intergiciel voit la requête avant le routage et doit tenir une liste de chemins à exclure.</text>
   <text class="legende" x="60" y="582">Un décorateur maison court-circuite l'injection de dépendances et la documentation d'API.</text>
   <text class="legende" x="60" y="604">La dépendance déclarée par la route est le seul endroit où l'oubli se voit.</text>
