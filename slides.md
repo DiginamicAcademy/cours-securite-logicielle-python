@@ -135,7 +135,7 @@ L'ordre ne s'inverse pas : une autorisation décidée sur un nom non prouvé ne 
 - La décision se reprend à chaque appel, sur une ressource qui a pu changer.
 - Un `403` sur une preuve absente confond deux refus que le client ne traite pas pareil.
 - Une API qui vérifie ses jetons sans en tirer de contrôle reste ouverte.
-<div class="glossaire"><strong>API</strong> : interface de programmation : ce qu'un programme expose à un autre, sous contrat.</div>
+<div class="glossaire"><strong>API</strong> : Application Programming Interface, l'interface de programmation qu'un programme expose à un autre sous contrat.</div>
 
 ---
 
@@ -395,7 +395,7 @@ La liste des routes publiques se relit à chaque revue : trois entrées se véri
 - Une phrase concaténée ne se compte pas sans une expression régulière fragile.
 - L'instant s'écrit en UTC de bout en bout, ou avec son décalage, jamais les deux.
 - Le contrôle est un test qui sérialise une ligne et vérifie les champs interdits.
-<div class="glossaire"><strong>JSON</strong> : format texte à six types de valeur, celui que l'API échange.</div>
+<div class="glossaire"><strong>JSON</strong> : JavaScript Object Notation, format texte à six types de valeur que l'API échange.</div>
 
 ---
 
@@ -766,7 +766,7 @@ Exercices 6 et 7.
 - HTTP ne garde aucune mémoire : l'état est créé à la connexion, côté serveur.
 - Le cookie ne porte qu'un identifiant ; la ligne porte l'utilisateur et l'expiration.
 - La déconnexion supprime la ligne, pas seulement le cookie du client.
-<div class="glossaire"><strong>HTTP</strong> : protocole requête et réponse sans état, où une méthode dit l'intention.</div>
+<div class="glossaire"><strong>HTTP</strong> : HyperText Transfer Protocol, protocole de requête et de réponse sans état où une méthode dit l'intention.</div>
 
 ---
 
@@ -1006,7 +1006,7 @@ def test_la_deconnexion_detruit_la_session(client):
 - Aucune faille de l'application : le cookie part avec toute requête du site.
 - La page hostile n'a pas besoin de lire le cookie, seulement qu'il parte.
 - Une balise suffit : la victime n'a rien fait, et l'action est passée.
-<div class="glossaire"><strong>CSRF</strong> : action déclenchée à l'insu de l'utilisateur, portée par ses propres cookies.</div>
+<div class="glossaire"><strong>CSRF</strong> : Cross-Site Request Forgery, action déclenchée à l'insu de l'utilisateur, portée par ses cookies.</div>
 
 ---
 
@@ -1231,7 +1231,7 @@ def valider(jeton: str, cle_publique: str) -> dict[str, Any]:
 - Le cookie se règle avec ses trois attributs à la fois.
 - Ici, pas de navigateur : le jeton voyage dans l'en-tête `Authorization`.
 - Pour un script : jamais dans un fichier, jamais dans un journal.
-<div class="glossaire"><strong>XSS</strong> : injection de script dans une page que verra un autre utilisateur.</div>
+<div class="glossaire"><strong>XSS</strong> : Cross-Site Scripting, injection de script dans une page que verra un autre utilisateur.</div>
 
 ---
 
@@ -1894,7 +1894,7 @@ grant_type=client_credentials
 - OIDC reprend les mêmes rôles et le même flux par code avec PKCE.
 - Il ajoute un `id_token`, JWT signé : `iss`, `sub`, `aud`, `exp`.
 - Il publie un document de découverte et un point d'accès `userinfo`.
-<div class="glossaire"><strong>JWT</strong> : jeton signé qui porte des revendications, vérifiable sans consulter de base.</div>
+<div class="glossaire"><strong>JWT</strong> : JSON Web Token, jeton signé qui porte des revendications, vérifiable sans consulter de base.</div>
 
 ---
 
@@ -1923,7 +1923,7 @@ grant_type=client_credentials
 | délégation OAuth2 et OIDC | un tiers détient déjà l'identité | un `id_token`, un `sub` |
 
 - Choisir la délégation quand la session suffit ajoute une dépendance à chaque connexion.
-<div class="glossaire"><strong>OIDC</strong> : couche d'identité bâtie sur OAuth 2, qui authentifie un utilisateur.</div>
+<div class="glossaire"><strong>OIDC</strong> : OpenID Connect, couche d'identité bâtie sur OAuth 2 qui authentifie un utilisateur.</div>
 
 ---
 
