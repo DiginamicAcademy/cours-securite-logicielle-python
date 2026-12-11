@@ -17,7 +17,7 @@ style: |
   table { font-size: 0.85em; }
   section img { max-height: 360px; }
   section pre { font-size: 0.9em; }
-  section .glossaire { position: absolute; left: 60px; right: 60px; bottom: 52px; font-size: 0.66em; color: #c8c4d0; border-top: 1px solid #3a3542; padding-top: 6px; }
+  section .glossaire { position: absolute; left: 150px; right: 90px; bottom: 31px; font-size: 0.6em; line-height: 1.2; color: #c8c4d0; text-align: center; }
   section tr, section td { background-color: transparent !important; }
   section th { background-color: #272133 !important; font-weight: bolder; }
   th { color: #8393f0; }
@@ -164,6 +164,12 @@ def annuler(reservation_id: int, corps: dict[str, str]) -> dict[str, str]:
 - Une clé unique et partagée ne dit pas qui parle, seulement qu'on la connaît.
 - Le `demandeur` vient du corps : l'appelant choisit son identité.
 
+<!--
+Faire nommer les trois décisions prises par cette seule fonction : qui parle, à qui appartient la ligne, et ce qu'on supprime.
+Demander au groupe ce qu'un appelant apprend en recevant 404 plutôt que 403 : la réponse dit déjà si la réservation existe.
+Le piège est la clé partagée lue dans le corps de la requête : elle prouve qu'on la connaît, jamais qui parle.
+-->
+
 ---
 
 ## V. Ce que l'exécution rend
@@ -301,6 +307,13 @@ def get_current_user(
 - `COMPTES` est un magasin de trois jetons factices ; `Refus` porte l'enveloppe.
 - La dépendance rend le nom du porteur, pas l'objet : la table peut changer.
 
+<!--
+Dérouler la dépendance dans l'ordre où FastAPI l'exécute : l'en-tête est lu, puis la fonction reçoit le résultat.
+Demander au groupe ce que change `auto_error=False` dans le corps de cette fonction, et qui aurait répondu à sa place.
+Faire remarquer que le refus est levé depuis la dépendance : le format d'erreur reste celui du socle, hors de la route.
+Le piège est de la croire protectrice partout : elle ne s'applique qu'aux routes qui la déclarent.
+-->
+
 ---
 
 ## XVI. `auto_error` décide qui répond
@@ -354,6 +367,12 @@ def routes_sans_controle(application: FastAPI) -> list[str]:
 
 Il ne voit que les routes déclarées à FastAPI : un point d'entrée écrit à la main lui échappe.
 <div class="glossaire"><strong>FastAPI</strong> : cadre d'API web pour Python, bâti sur Starlette et Pydantic.</div>
+
+<!--
+Faire lire la fonction comme un inventaire : les routes de l'application, puis celles qui n'ont pas la dépendance.
+Demander au groupe quelle route du projet passerait ce test sans être protégée, et pourquoi le test la raterait.
+Le piège est de le prendre pour une preuve d'étanchéité : il ne voit que ce que FastAPI connaît, un point d'entrée monté à la main lui échappe.
+-->
 
 ---
 
@@ -510,6 +529,12 @@ def verify_password(clair: str, empreinte: str | None) -> bool:
 - Le clair ne vit que le temps de la requête, et n'est jamais écrit.
 - Une empreinte **ne se relit pas** : on recalcule, puis on compare deux transformations.
 
+<!--
+Montrer les deux fonctions comme une paire : l'une produit une empreinte avec sel et coût, l'autre rejoue la même opération.
+Demander au groupe où se trouve le sel dans la valeur stockée, et pourquoi la vérification n'a pas besoin qu'on le lui passe.
+Le piège est de comparer deux chaînes à la main : la comparaison de la bibliothèque ne s'arrête pas au premier octet différent.
+-->
+
 ---
 
 ## VIII. Le coût se règle par la mesure
@@ -528,6 +553,12 @@ for cout in (10, 12, 14):
 ```
 
 - On garde le minimum de trois séries : une machine partagée gonfle certaines mesures.
+
+<!--
+Faire exécuter la boucle devant le groupe et lire les trois durées obtenues, plutôt que d'annoncer un chiffre.
+Demander ce que coûte le réglage le plus élevé le jour où la table des comptes est pleine, et à quel moment la mesure d'un poste de développement cesse d'être représentative.
+Le piège est de retenir le coût le plus haut comme plus sûr : il protège mieux, et il se paie à chaque connexion, pas une fois par compte.
+-->
 
 ---
 
@@ -622,13 +653,11 @@ EMPREINTE_FACTICE = bcrypt.hashpw(
 
 ## XVI. Une politique est une liste de refus
 
-| Ce qui tient | Ce que les recommandations ont abandonné |
-| --- | --- |
-| une longueur minimale, seule contrainte de forme | la composition imposée, majuscule, chiffre et symbole |
-| l'acceptation des espaces et des caractères non latins | l'expiration périodique tous les trois mois |
-| une longueur maximale haute, jamais une troncature | la question secrète, second mot de passe plus faible |
-| le refus des valeurs d'une liste de compromis | le refus des caractères spéciaux dans le champ |
-| le refus d'un mot de passe contenant l'identifiant | l'interdiction de coller le mot de passe |
+| Ce qui tient | Ce que les recommandations ont abandonné | Ce qui tient | Ce que les recommandations ont abandonné |
+| --- | --- | --- | --- |
+| une longueur minimale, seule contrainte de forme | la composition imposée, majuscule, chiffre et symbole | le refus des valeurs d'une liste de compromis | le refus des caractères spéciaux dans le champ |
+| l'acceptation des espaces et des caractères non latins | l'expiration périodique tous les trois mois | le refus d'un mot de passe contenant l'identifiant | l'interdiction de coller le mot de passe |
+| une longueur maximale haute, jamais une troncature | la question secrète, second mot de passe plus faible |  |  |
 
 NIST, juillet 2025 : 15 caractères seul, 8 avec un second facteur ; ANSSI, 2021 : le second facteur avant l'allongement.
 
@@ -649,8 +678,16 @@ NIST, juillet 2025 : 15 caractères seul, 8 avec un second facteur ; ANSSI, 2021
 LONGUEUR_MINIMALE = 15
 OCTETS_MAXIMAUX = 72  # limite de bcrypt, comptee en octets et non en caracteres
 COMPROMIS = {"motdepasse", "123456", "azerty", "qwerty123"}
+```
 
+- La longueur maximale se compte **en octets** : en caractères, l'erreur arrive après coup.
 
+---
+
+## La fonction qui rend les refus
+
+```python
+# securite/politique.py, suite
 def refus(clair: str, identifiant: str) -> list[str]:
     """Rend la liste des refus ; une liste vide vaut acceptation."""
     motifs = []
@@ -665,8 +702,13 @@ def refus(clair: str, identifiant: str) -> list[str]:
     return motifs
 ```
 
-- La longueur maximale se compte **en octets** : en caractères, l'erreur arrive après coup.
 - La comparaison passe par `casefold`, sans quoi `MotDePasse` traverse la liste.
+
+<!--
+Découler les quatre conditions dans l'ordre écrit, et faire dire au groupe ce que rend la fonction pour un mot de passe qui en viole deux.
+Insister sur le retour : elle ne lève rien, elle collectionne, et c'est l'appelant qui refuse ; demander où ce refus devient une réponse.
+Le piège est la garde `identifiant and` : sans elle, un identifiant vide fait chercher la chaîne vide dans tous les mots de passe.
+-->
 
 ---
 
@@ -709,6 +751,12 @@ def type_empreinte(empreinte: str) -> str:
 
 - Le format se lit dans la valeur, **jamais dans une colonne voisine** qui pourrait mentir.
 
+<!--
+Présenter cette fonction comme le seul juge du format : elle regarde la valeur, pas le schéma de la table.
+Demander au groupe ce que rend une empreinte de soixante-quatre caractères dont un seul n'est pas hexadécimal, et pourquoi l'ordre des tests compte.
+Le piège est de faire confiance à une colonne qui nomme l'algorithme : elle survit aux migrations et se désynchronise des valeurs qu'elle décrit.
+-->
+
 ---
 
 ## XXII. Vérifier, puis réécrire
@@ -734,6 +782,12 @@ def verifier_et_migrer(clair: str, empreinte: str) -> tuple[bool, str | None]:
 
 - Trois issues distinctes, donc testables : accepté, accepté avec réécriture, refusé.
 - `hmac.compare_digest` ne s'arrête pas au premier octet différent.
+
+<!--
+Faire lire la fonction par ses sorties : accepté, accepté avec réécriture, refusé, et le format inconnu qui lève.
+Demander au groupe quand la nouvelle empreinte est réellement écrite en base, et ce qui se passe si le commit tombe après le retour.
+Le piège est de comparer l'empreinte recalculée avec une égalité ordinaire : la comparaison s'arrête au premier octet différent, et le temps de réponse parle.
+-->
 
 ---
 
@@ -803,6 +857,12 @@ class Session(SQLModel, table=True):
 - La plus courte des deux gagne.
 <div class="glossaire"><strong>SQLModel</strong> : bibliothèque qui réunit modèle Pydantic et table SQLAlchemy.</div>
 
+<!--
+Montrer que la table ne porte aucun secret : un identifiant opaque, deux dates, un propriétaire.
+Demander au groupe laquelle des deux dates gagne quand les deux limites tombent le même jour, et où cette comparaison s'écrit.
+Le piège est de stocker ces dates en heure locale : deux serveurs dans deux fuseaux refusent alors des sessions valides.
+-->
+
 ---
 
 ## III. Un dictionnaire de module ne remplace pas une table
@@ -822,8 +882,22 @@ from datetime import datetime, timedelta, timezone
 
 DUREE_INACTIVITE = timedelta(minutes=30)
 DUREE_MAXIMALE = timedelta(hours=12)
+```
 
+- Trente minutes décidées par le serveur : le client ne choisit pas la durée.
 
+<!--
+Montrer les deux durées ensemble : celle de l'inactivité, et le plafond absolu que le chapitre emploie deux diapositives plus loin.
+Demander au groupe pourquoi l'une s'écrit en minutes et l'autre en heures, puis ce que changerait une durée choisie par le client.
+Le piège est de croire la durée courte suffisante : sans plafond, une session entretenue par un script ne finit jamais.
+-->
+
+---
+
+## La même ouverture, jusqu'à la ligne en base
+
+```python
+# app/services/sessions.py, suite
 def ouvrir(session: SessionDep, utilisateur_id: int) -> Session:
     """Ouvre une session et rend l'objet qui la désigne."""
     maintenant = datetime.now(timezone.utc)
@@ -839,7 +913,12 @@ def ouvrir(session: SessionDep, utilisateur_id: int) -> Session:
 ```
 
 - `secrets.token_urlsafe(32)` rend 43 caractères, pris au générateur du système.
-- Trente minutes décidées par le serveur : le client ne choisit pas la durée.
+
+<!--
+Suivre l'identifiant du tirage jusqu'à la ligne écrite en base, et faire constater qu'à aucun moment le client ne propose sa valeur.
+Demander ce que rend le premier appel suivant si le commit manque : un cookie parfaitement valable, et un 401, parce que la ligne n'existe pas.
+Le piège est de remplacer la table par un dictionnaire de module : il survit à la déconnexion et disparaît au redémarrage.
+-->
 
 ---
 
@@ -858,6 +937,12 @@ def prolonger(session: SessionDep, ouverte: Session) -> Session:
 
 - À onze heures quarante-cinq de vie, le report tombe à quinze minutes.
 - Sans report, l'utilisateur actif est déconnecté en pleine saisie.
+
+<!--
+Faire calculer à voix haute la nouvelle date sur une session ouverte depuis onze heures trente : le minimum borne, et le report devient court.
+Demander au groupe ce qui se passe quand le plafond est atteint : la session se ferme sans prévenir, et l'écran doit le dire.
+Le piège est de repousser la date sans plafond : une session entretenue par un script ne finit jamais, et le cookie vit des mois.
+-->
 
 ---
 
@@ -990,6 +1075,12 @@ reponse.set_cookie("session_id", ouverte.identifiant, httponly=True, secure=True
 - La suppression de l'ancienne ligne compte autant que la création.
 - Une rotation qui laisse l'ancien identifiant valable ne corrige rien.
 
+<!--
+Faire dérouler le scénario de la fixation : l'attaquant connaît déjà l'identifiant avant que la victime se connecte.
+Demander au groupe ce qu'il reste de cette attaque si la suppression de l'ancienne ligne est oubliée.
+Le piège est de créer avant de supprimer : entre les deux instructions, deux identifiants sont valables à la fois.
+-->
+
 ---
 
 ## XVII. Deux tests, deux défauts
@@ -1010,6 +1101,12 @@ def test_la_deconnexion_detruit_la_session(client):
 - Contre la route d'origine, le premier compare deux valeurs identiques.
 - Le second ignore la rotation : une campagne écrite pour l'un laisse passer l'autre.
 - Un test de rotation jamais vu rouge passe aussi quand la route ne fait rien.
+
+<!--
+Faire écrire au tableau ce que chaque test prouverait s'il passait : le premier compare souvent deux fois la même valeur.
+Demander au groupe comment le rendre rouge volontairement, en commentant la suppression de l'ancienne ligne.
+Le piège est de croire qu'un test vert protège : un test qui n'a jamais échoué ne prouve rien de la route qu'il visait.
+-->
 
 ---
 
@@ -1096,14 +1193,11 @@ Un octet changé dans les deux premiers segments : `InvalidSignatureError`.
 
 ## IV. Les claims qui portent une décision
 
-| Claim | Ce qu'il porte | La décision qui repose dessus |
-| --- | --- | --- |
-| `iss` | l'émetteur | refuser un jeton venu d'un autre service |
-| `sub` | le porteur | retrouver le compte, et lui seul |
-| `aud` | le destinataire | un jeton émis pour ailleurs ne sert pas ici |
-| `exp` | l'expiration | borner ce qu'un vol rapporte |
-| `iat` | l'émission | refuser un jeton trop ancien, dater un incident |
-| `jti` | l'identifiant du jeton | inscrire ce jeton précis sur une liste |
+| Claim | Ce qu'il porte | La décision qui repose dessus | Claim | Ce qu'il porte | La décision qui repose dessus |
+| --- | --- | --- | --- | --- | --- |
+| `iss` | l'émetteur | refuser un jeton venu d'un autre service | `exp` | l'expiration | borner ce qu'un vol rapporte |
+| `sub` | le porteur | retrouver le compte, et lui seul | `iat` | l'émission | refuser un jeton trop ancien, dater un incident |
+| `aud` | le destinataire | un jeton émis pour ailleurs ne sert pas ici | `jti` | l'identifiant du jeton | inscrire ce jeton précis sur une liste |
 
 ---
 
@@ -1118,7 +1212,19 @@ import jwt
 ALGO = "RS256"
 EMETTEUR = "reservation-labo"
 AUDIENCE = "api-reservation"
+```
 
+<!--
+Faire nommer les trois valeurs déclarées ici et ce qu'elles engagent : l'algorithme, l'émetteur, le destinataire.
+Demander au groupe ce qui se perdrait à écrire l'algorithme au seul moment de la signature, et pourquoi ces trois-là vivent en constantes.
+Le piège est de recopier `RS256` dans plusieurs modules : le jour où la clé change de famille, un seul des appels suit.
+-->
+
+---
+
+## La même émission, jusqu'à la signature
+
+```python
 def emettre(sub: str, cle_privee: str) -> str:
     maintenant = datetime.now(UTC)
     return jwt.encode(
@@ -1129,6 +1235,12 @@ def emettre(sub: str, cle_privee: str) -> str:
         algorithm=ALGO,
     )
 ```
+
+<!--
+Dérouler les six claims et demander, pour chacun, la décision qu'il rend possible : refuser un émetteur, borner un vol, désigner un jeton.
+Faire remarquer que la durée de quinze minutes s'écrit ici et non dans la configuration : c'est cette fonction qui la fixe.
+Le piège est de ranger une donnée personnelle dans la charge : la signature ne cache rien, quiconque reçoit le jeton la lit.
+-->
 
 ---
 
@@ -1164,6 +1276,12 @@ def valider(jeton: str, cle_publique: str) -> dict[str, Any]:
 
 - La liste d'algorithmes s'écrit ici, **jamais lue dans l'en-tête reçu**.
 - `require` impose les cinq claims : sans lui, un jeton sans `exp` passe.
+
+<!--
+Insister sur ce qui est imposé à la validation : l'algorithme, l'audience, l'émetteur, et les claims présents.
+Demander au groupe ce que fait le décodage quand la liste d'algorithmes n'est pas fournie : il lit l'algorithme dans l'en-tête reçu.
+Le piège est de croire la signature suffisante : un jeton signé par le bon émetteur, mais destiné à un autre service, reste valable sans audience.
+-->
 
 ---
 
@@ -1319,6 +1437,12 @@ HTTP 409
 {"code": "annulation_tardive", "message": "Annulation possible 24 heures avant le début."}
 ```
 
+<!--
+Faire nommer les trois choses que la règle vérifie et qu'aucun rôle n'exprime : le propriétaire, l'heure, l'existence de la ligne.
+Demander au groupe pourquoi ce refus porte un code métier et pas un simple 403, et ce que le client fait de l'un et pas de l'autre.
+Le piège est le fuseau de la date de début : comparée en heure locale, la même réservation est tardive ici et pas ailleurs.
+-->
+
 ---
 
 ## V. Un seul point de contrôle, dans la signature
@@ -1361,6 +1485,12 @@ HTTP 403
 {"code": "acces_refuse", "message": "Route non ouverte : aucun rôle autorisé."}
 ```
 
+<!--
+Faire lire la fabrique à l'envers : elle ne vérifie rien, elle rend une dépendance qui vérifiera.
+Demander au groupe ce que protège un appel sans argument, et pourquoi la route reste fermée dans ce cas.
+Le piège est d'écrire l'appartenance sans la négation : tout ce qui n'est pas nommé s'ouvre, et la faute ne se voit pas en relecture.
+-->
+
 ---
 
 ## VII. La route déclare ce qu'elle attend
@@ -1392,6 +1522,12 @@ HTTP 403
 HTTP 201
 {"nom": "Atelier 2", "capacite": 8, "id": 2}
 ```
+
+<!--
+Montrer la signature seule : plus une ligne de contrôle dans le corps, la décision vit dans les dépendances.
+Faire relire les trois réponses mesurées et demander au groupe laquelle vient de l'absence de jeton, laquelle du rôle.
+Le piège est d'attendre un refus d'autorisation pour un appelant sans jeton : le client reçoit 401 et va chercher un rôle qu'il n'a pas.
+-->
 
 ---
 
@@ -1456,6 +1592,12 @@ HTTP 404
 HTTP 200
 {"id": 2, "demandeur": "bob@exemple.test", "salle_id": 1, "effectif": 2}
 ```
+
+<!--
+Comparer les deux réponses pour le même identifiant : absente pour le membre, rendue pour l'administrateur.
+Demander au groupe ce qu'un filtre appliqué après la lecture aurait laissé fuir : la ligne existe en mémoire, et un contrôle oublié la rend.
+Le piège est de filtrer la réponse et non la requête : les totaux, les compteurs et les journaux disent alors ce que la réponse cache.
+-->
 
 ---
 
@@ -1554,6 +1696,12 @@ def test_matrice_de_droits(client, qui, attendu):
 - Une case sans test est une autorisation que personne n'a relue.
 - Le nombre de tests doit égaler le nombre de cases : un compte vert seul ne vaut rien.
 <div class="glossaire"><strong>pytest</strong> : outil de test Python : il découvre les fichiers test_*.py et exécute leurs fonctions.</div>
+
+<!--
+Faire lire le cas paramétré comme une ligne du tableau de la matrice : l'identifiant du cas porte le nom de la case.
+Demander au groupe combien de tests devraient exister pour douze cases, et ce qu'un compte vert à onze dit du douzième.
+Le piège est de se fier au nombre de tests affiché sans le rapprocher du nombre de cases : deux cas oubliés passent inaperçus.
+-->
 
 ---
 
@@ -1707,6 +1855,12 @@ Location: https://app.exemple.invalid/callback?code=code-factice-0001&state=etat
 - Les valeurs sont factices : `.invalid` ne résout nulle part.
 - Le code est à usage unique, et sa valeur ne dit rien des droits qu'il ouvrira.
 
+<!--
+Suivre l'adresse dans l'ordre : le navigateur part, le fournisseur répond par une redirection, le code arrive à l'application.
+Demander au groupe ce qui empêche un tiers de rejouer cette adresse, et quel paramètre le lui interdit.
+Le piège est de prendre le code pour un jeton : il ne s'échange qu'une fois, contre un jeton, et seulement par le client qui l'a demandé.
+-->
+
 ---
 
 ## XI. L'échange se joue sans navigateur
@@ -1727,6 +1881,12 @@ grant_type=authorization_code
 - Réessayer sur cette erreur transforme un refus en boucle.
 - Un client public n'authentifie rien ici : PKCE tient ce rôle.
 
+<!--
+Montrer que cette requête ne vient pas d'un navigateur : le corps est un formulaire, l'échange se fait entre serveurs.
+Demander au groupe ce qui distingue un refus de la part du serveur d'une erreur de réseau, et pourquoi la réponse reste muette.
+Le piège est de réessayer sur ce refus : le code est consommé, la boucle ne rendra jamais de jeton.
+-->
+
 ---
 
 ## XII. Ce que le serveur rend
@@ -1742,6 +1902,12 @@ grant_type=authorization_code
 
 - Une heure de vie : un jeton qui fuit cesse d'être utile vite.
 - Le jeton de rafraîchissement survit, se range comme un secret et se révoque.
+
+<!--
+Faire nommer chaque champ de la réponse et ce qu'il engage : la durée, la portée, le type.
+Demander au groupe ce que la durée annoncée garantit et ce qu'elle ne garantit pas : le serveur peut révoquer avant l'heure.
+Le piège est de ranger le jeton d'accès dans un stockage lisible côté client : il vaut un mot de passe pendant toute sa vie.
+-->
 
 ---
 
@@ -1782,6 +1948,12 @@ print(base64.urlsafe_b64encode(empreinte).rstrip(b"=").decode("ascii"))
 - En production, il vient de `secrets.token_urlsafe`, pas d'un générateur ordinaire.
 - RFC 9700 demande PKCE en `S256` pour tous les clients, publics comme confidentiels.
 
+<!--
+Faire recalculer l'empreinte devant le groupe et comparer à la valeur affichée en commentaire.
+Demander au groupe ce que la variante non transformée enverrait sur le réseau, et ce qu'il resterait à intercepter.
+Le piège est de tirer le vérificateur avec le générateur ordinaire : la valeur se prédit, et le défi ne protège plus rien.
+-->
+
 ---
 
 ## XVI. Un service n'a personne à faire consentir
@@ -1797,6 +1969,12 @@ grant_type=client_credentials
 
 - Tâche de nuit, API à API, supervision : le client **parle pour lui-même**.
 - Ni adresse de retour, ni état, ni code, ni défi : il ne reste que le secret du client.
+
+<!--
+Faire constater tout ce qui manque à cette requête par rapport à la précédente : pas de navigateur, donc pas de retour ni de code.
+Demander au groupe qui est le sujet quand un service demande un jeton pour lui-même, et ce que la trace peut nommer.
+Le piège est de distribuer le secret du client à une application mobile : il y est lisible, et le client devient public sans le dire.
+-->
 
 ---
 
@@ -1814,6 +1992,12 @@ grant_type=client_credentials
 - Aucun `sub`, aucun nom : il dit un droit, rien de la personne.
 - Pas de jeton de rafraîchissement : le client a déjà de quoi en redemander.
 - Le journal ne peut nommer que le client, et cette trace est souvent la seule.
+
+<!--
+Faire lire l'absence : pas de sujet, pas de nom, donc aucune personne derrière ce jeton.
+Demander au groupe ce qu'une revue peut conclure le lendemain d'un incident, et pourquoi la trace du client devient la pièce principale.
+Le piège est d'ajouter un sujet au jeton de service pour le rendre plus complet : on invente alors un porteur qui n'existe pas.
+-->
 
 ---
 
@@ -1865,14 +2049,11 @@ grant_type=client_credentials
 
 ## XXIII. Chaque route nomme sa portée
 
-| Route | Portée exigée |
-| --- | --- |
-| `GET /salles` | `salles:lire` |
-| `POST /salles` | `salles:ecrire` |
-| `GET /salles/{id}/reservations` | `salles:lire` et `reservations:lire` |
-| `POST /reservations` | `reservations:ecrire` |
-| `GET /reservations/{id}` | `reservations:lire` |
-| `DELETE /reservations/{id}` | `reservations:annuler` |
+| Route | Portée exigée | Route | Portée exigée |
+| --- | --- | --- | --- |
+| `GET /salles` | `salles:lire` | `POST /reservations` | `reservations:ecrire` |
+| `POST /salles` | `salles:ecrire` | `GET /reservations/{id}` | `reservations:lire` |
+| `GET /salles/{id}/reservations` | `salles:lire` et `reservations:lire` | `DELETE /reservations/{id}` | `reservations:annuler` |
 
 - Le serveur refuse quand le jeton ne porte pas la portée de la route.
 
@@ -2065,6 +2246,12 @@ Un écran qui affiche un bonjour sans nom n'a pas un problème de validation : s
 - `/.well-known/openid-configuration`, à la racine de l'émetteur.
 - Il se relit au démarrage ou à intervalle long, jamais à chaque requête.
 
+<!--
+Faire pointer chaque adresse du document sur l'étape correspondante du parcours : autorisation, jeton, clés.
+Demander au groupe ce que la liste des clés apporte qu'une clé recopiée dans la configuration n'apporte pas.
+Le piège est de relire ce document à chaque requête : il devient une dépendance de disponibilité, et sa panne ferme l'application.
+-->
+
 ---
 
 ## VI. Ce que chaque clé remplace dans le code
@@ -2190,6 +2377,12 @@ charge = jwt.decode(
 - `algorithms` est une liste fermée décidée par l'appelant, jamais par l'en-tête reçu.
 - `require` impose les claims sans lesquels la décision n'a pas de sens.
 
+<!--
+Montrer que la clé vient de la liste publiée par le fournisseur et se choisit par identifiant : il peut tourner sa clé sans prévenir.
+Demander au groupe ce qui se passe si l'en-tête annonce un algorithme que la liste fermée n'accepte pas.
+Le piège est de laisser le décodeur choisir l'algorithme dans l'en-tête : un jeton non signé, ou signé avec la clé publique, passe alors.
+-->
+
 ---
 
 ## XV. La clé se choisit par le `kid`
@@ -2203,13 +2396,11 @@ charge = jwt.decode(
 
 ## XVI. Cinq refus mesurés
 
-| Ce qu'on présente | Exception | Message rendu |
-| --- | --- | --- |
-| l'audience d'une autre API | `InvalidAudienceError` | `Audience doesn't match` |
-| un jeton expiré | `ExpiredSignatureError` | `Signature has expired` |
-| une autre clé de signature | `InvalidSignatureError` | `Signature verification failed` |
-| une liste qui ne contient pas `RS256` | `InvalidAlgorithmError` | `The specified alg value is not allowed` |
-| un autre émetteur | `InvalidIssuerError` | `Invalid issuer` |
+| Ce qu'on présente | Exception | Message rendu | Ce qu'on présente | Exception | Message rendu |
+| --- | --- | --- | --- | --- | --- |
+| l'audience d'une autre API | `InvalidAudienceError` | `Audience doesn't match` | une liste qui ne contient pas `RS256` | `InvalidAlgorithmError` | `The specified alg value is not allowed` |
+| un jeton expiré | `ExpiredSignatureError` | `Signature has expired` | un autre émetteur | `InvalidIssuerError` | `Invalid issuer` |
+| une autre clé de signature | `InvalidSignatureError` | `Signature verification failed` |  |  |  |
 
 - Un jeton sans `exp` est accepté par défaut, et `require` le refuse alors.
 - `leeway` absorbe la dérive d'horloge entre le fournisseur et vous, une minute au plus.
@@ -2354,6 +2545,12 @@ def chiffrer(cle: bytes, clair: str) -> bytes:
 
 - Le nonce est tiré à chaque écriture ; la bibliothèque refuse `None`.
 
+<!--
+Faire nommer les trois entrées du chiffrement : la clé, le nonce, le clair.
+Demander au groupe ce qui se passe si le nonce est réutilisé avec la même clé, et pourquoi la réponse tient en un mot.
+Le piège est d'écrire la clé dans le module, ou de la dériver du nom de l'application : elle se lit alors dans le dépôt.
+-->
+
 ---
 
 ## VIII. Ce qu'on écrit : la relecture
@@ -2370,6 +2567,12 @@ def dechiffrer(cle: bytes, enveloppe: bytes) -> str:
 
 - L'enveloppe suffit à elle seule : elle porte le nonce et le chiffre, rien d'autre.
 - Le modèle stocke `bytes`, jamais le clair : rien ne peut le servir par distraction.
+
+<!--
+Faire découper l'enveloppe à voix haute : les premiers octets pour le nonce, le reste pour le chiffré.
+Demander au groupe ce que lève la relecture quand un seul octet a bougé, et ce que la route doit en faire.
+Le piège est d'avaler l'erreur d'intégrité pour rendre une chaîne vide : une altération du disque passe alors pour une donnée absente.
+-->
 
 ---
 
@@ -2388,6 +2591,12 @@ octet modifié : refus, InvalidTag
 ```
 
 - 45 octets pour 17 de donnée, dont 28 pour le nonce et l'étiquette.
+
+<!--
+Faire compter les octets avec le groupe : douze de nonce, seize d'étiquette, le reste de chiffré.
+Demander à quoi tient l'étiquette et ce qu'elle prouve, puis ce que le chiffrement ne protège pas.
+Le piège est de croire le chiffrement suffisant : la clé rangée dans le même dépôt rend l'enveloppe lisible.
+-->
 
 ---
 
@@ -2462,6 +2671,12 @@ def dechiffrer(trousseau: dict[int, bytes], enveloppe: bytes) -> str:
 - Un octet de version devant le nonce : le trousseau le traduit en clé réelle.
 - Ces deux fonctions remplacent celles de la section III, dans le même fichier.
 - Garder les deux, c'est la seconde qui écrase, et un `TypeError` aux anciens appels.
+
+<!--
+Faire comparer ces deux fonctions avec celles de la section III : mêmes noms, une entrée de plus.
+Demander au groupe comment on relit une valeur écrite avec l'ancienne clé, et jusqu'à quand on garde celle-ci.
+Le piège est de retirer l'ancienne clé au soir de la rotation : les enveloppes déjà en base deviennent illisibles, sans erreur au déploiement.
+-->
 
 ---
 
@@ -2572,6 +2787,12 @@ cle_signature=SecretStr('**********') cle_signature_precedente=None
 - La valeur reste en clair en mémoire, `get_secret_value()` la rend à qui la demande.
 - Ce qui est garanti : aucun `print`, aucun `repr`, aucun message de validation ne la sort.
 
+<!--
+Montrer l'impression réelle de l'objet, puis faire chercher où la valeur reste accessible.
+Demander au groupe ce que ce type empêche exactement, et ce qu'il n'empêche pas : la valeur circule en clair en mémoire.
+Le piège est de le croire protecteur partout : la lecture explicite remet le secret dans une chaîne ordinaire, et cette chaîne se journalise.
+-->
+
 ---
 
 ## III. Un fichier d'environnement protège d'un dépôt, pas d'un poste
@@ -2599,6 +2820,12 @@ CLE_CHIFFREMENT=
 
 - Une valeur de configuration s'écrit avec son défaut : elle est publique.
 - Une ligne de secret reste vide, ou porte une valeur manifestement inutilisable.
+
+<!--
+Faire lire le fichier comme une documentation : des noms, des défauts publics, et des lignes vides.
+Demander au groupe ce que coûte un secret écrit dans ce fichier une fois poussé, même retiré au commit suivant.
+Le piège est de remplir une ligne pour que le projet démarre : la valeur devient le secret de tout le monde, et personne ne la change.
+-->
 
 ---
 
@@ -2701,6 +2928,12 @@ mode 600 : accepté
 
 - Il ferme la lecture par un autre compte, et laisse l'audit et la rotation ouverts.
 
+<!--
+Faire exécuter les deux modes et commenter le refus, puis l'acceptation.
+Demander au groupe ce que le masque testé couvre exactement, et pourquoi il s'écrit en octal.
+Le piège est de croire ce contrôle suffisant sur un montage de système de fichiers venu d'ailleurs : les droits y sont simulés, et la vérification ment.
+-->
+
 ---
 
 ## XII. Générer une clé, et la dater
@@ -2718,6 +2951,12 @@ def nouvelle_cle() -> str:
 - `random` convient à un tirage, pas à une clé.
 - Une clé dérivée du nom de l'application se devine ; une clé transmise se recopie.
 - Une clé sans date est une clé que personne n'ose changer.
+
+<!--
+Faire tirer deux clés devant le groupe et comparer les valeurs : rien de commun, même longueur.
+Demander au groupe où dater la clé, et ce qui doit se passer le jour où on la remplace.
+Le piège est de générer la clé au démarrage de l'application qui signe : chaque redémarrage invalide tout ce qui vit.
+-->
 
 ---
 
@@ -2760,6 +2999,12 @@ def verifier(charge: str, signature: str, reglages: Reglages) -> bool:
 | après retrait de l'ancienne | refusé, `False` |
 
 La signature ne lit que la clé courante : tout jeton émis pendant la rotation porte la neuve.
+
+<!--
+Faire lire la liste des clés : la courante d'abord, l'ancienne en second recours, et rien d'autre.
+Demander au groupe combien de temps garder l'ancienne, et ce qui fixe cette durée : la vie du plus long jeton en circulation.
+Le piège est de garder l'ancienne indéfiniment pour éviter les déconnexions : une clé qui fuit reste alors utilisable sans limite.
+-->
 
 ---
 
@@ -2838,14 +3083,11 @@ Le temps de confort est exactement ce qu'une fuite interdit.
 
 ## II. Une route collecte, aucune ne rend
 
-| Route | `telephone` au contrat |
-| --- | --- |
-| `GET /salles` | non |
-| `POST /salles` | non |
-| `GET /salles/{id}/reservations` | non |
-| `POST /reservations` | oui |
-| `GET /reservations/{id}` | non |
-| `DELETE /reservations/{id}` | non |
+| Route | `telephone` au contrat | Route | `telephone` au contrat |
+| --- | --- | --- | --- |
+| `GET /salles` | non | `POST /reservations` | oui |
+| `POST /salles` | non | `GET /reservations/{id}` | non |
+| `GET /salles/{id}/reservations` | non | `DELETE /reservations/{id}` | non |
 
 - Une route sur six le collecte, et aucune ne le rend.
 - La valeur entre en base et n'en ressort jamais.
@@ -2896,6 +3138,12 @@ def pseudonyme(valeur: str) -> str:
 - Une table pseudonymisée **reste une donnée personnelle**.
 - La clé de pseudonymisation est un secret, au sens du chapitre 09.
 
+<!--
+Faire calculer deux fois le même pseudonyme, puis changer la clé et recommencer.
+Demander au groupe ce qui rend le jeton réversible pour l'organisation et non pour un tiers, et pourquoi la clé vit hors de la base.
+Le piège est de tronquer trop court : douze caractères tiennent sur un volume réel, six rendent les collisions probables.
+-->
+
 ---
 
 ## VI. L'anonymat se mesure, il ne se déclare pas
@@ -2936,6 +3184,12 @@ def purger(session: Session, maintenant: datetime) -> int:
 
 - La durée vit dans une constante, la limite se calcule à partir d'elle.
 - La fonction rend le compte : sans compte, une purge ne se distingue pas d'une panne.
+
+<!--
+Faire lire la constante de durée et la façon dont la limite en découle : un seul endroit à changer.
+Demander au groupe ce que la purge ne supprime pas, et où vivent les copies qui survivent.
+Le piège est de compter les lignes supprimées sans les journaliser : le jour du contrôle, la preuve manque.
+-->
 
 ---
 
@@ -2991,8 +3245,19 @@ MOTIFS = (
     (re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"), "<email>"),
     (re.compile(r"\+?\d[\d .-]{8,}\d"), "<telephone>"),
 )
+```
 
+<!--
+Faire lire les deux expressions comme deux filets : ce qu'ils attrapent, et ce qu'ils laissent passer.
+Demander au groupe de proposer un numéro qui traverserait le second motif, puis de le corriger sans élargir au hasard.
+Le piège est de tenir ce masque pour une anonymisation : il couvre les formes connues, et chaque nouvelle forme demande une mise à jour.
+-->
 
+---
+
+## Le filtre qui réécrit l'enregistrement
+
+```python
 class Masque(logging.Filter):
     """Remplace les identifiants directs par une etiquette neutre."""
 
@@ -3005,6 +3270,12 @@ class Masque(logging.Filter):
 ```
 
 - Vider `record.args` n'est pas décoratif : un journal paresseux formate plus tard.
+
+<!--
+Faire suivre un enregistrement de bout en bout : le message brut, la substitution, puis ce qui part réellement dans le fichier.
+Demander au groupe ce qui resterait lisible si seul `record.msg` était réécrit, le formatage attendant `record.args`.
+Le piège est de brancher ce filtre sur un seul gestionnaire : les autres sorties, console comprise, gardent la donnée directe.
+-->
 
 ---
 
@@ -3040,6 +3311,12 @@ def effacer_moi(demandeur: str, session: Session = Depends(get_session)) -> dict
 
 - La réponse nomme le compte effacé et les copies qui survivent.
 - Rien n'empêche un autre compte de fournir `demandeur` : **il vient du client**.
+
+<!--
+Faire jouer la route avec le nom d'un autre compte dans la requête, et constater ce qui disparaît.
+Demander au groupe d'où doit venir le demandeur, et ce que la dépendance d'authentification fournit déjà.
+Le piège est de répondre effacé sans dire ce qui survit : les sauvegardes, les journaux, et la copie qui rendra la demande contestable.
+-->
 
 ---
 
@@ -3137,14 +3414,11 @@ GET autre personne   : 200 {'demandeur': 'Sacha', 'reservations': [{'id': 3, ...
 
 ## XXIII. Le registre de durcissement
 
-| Colonne | Ce qu'elle porte |
-| --- | --- |
-| le numéro | celui qui se cite depuis la note ou un test |
-| la faiblesse | ce qui était possible et ne le sera plus |
-| le mécanisme | son nom, quand il y en avait plusieurs |
-| l'endroit | un fichier et une fonction, jamais un dossier |
-| la preuve | une sortie recopiée telle quelle |
-| la limite | ce que le mécanisme ne couvre pas |
+| Colonne | Ce qu'elle porte | Colonne | Ce qu'elle porte |
+| --- | --- | --- | --- |
+| le numéro | celui qui se cite depuis la note ou un test | l'endroit | un fichier et une fonction, jamais un dossier |
+| la faiblesse | ce qui était possible et ne le sera plus | la preuve | une sortie recopiée telle quelle |
+| le mécanisme | son nom, quand il y en avait plusieurs | la limite | ce que le mécanisme ne couvre pas |
 
 - Une colonne de vérification vide ne vaut pas une demi-preuve : c'est une absence.
 - Une preuve ne contient ni mot de passe, ni jeton, ni donnée personnelle.
@@ -3171,13 +3445,11 @@ python -m pytest
 
 ## XXV. Le barème : douze items, cinq familles
 
-| Famille | Items | Points |
-| --- | --- | --- |
-| Fonctionnement | 1 et 2 | 4 |
-| Contrôles | 3 et 4 | 4 |
-| Sécurité | 5 à 7 | 6 |
-| Observabilité | 8 et 9 | 2 |
-| Recul critique | 10 à 12 | 4 |
+| Famille | Items | Points | Famille | Items | Points |
+| --- | --- | --- | --- | --- | --- |
+| Fonctionnement | 1 et 2 | 4 | Observabilité | 8 et 9 | 2 |
+| Contrôles | 3 et 4 | 4 | Recul critique | 10 à 12 | 4 |
+| Sécurité | 5 à 7 | 6 |  |  |  |
 
 - Chaque item nomme le chapitre dont il applique la matière.
 - C'est la pièce observable qui décide, **pas la déclaration de l'auteur**.
