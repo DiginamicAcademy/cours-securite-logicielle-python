@@ -14,7 +14,7 @@
 
 ## Public visé
 
-Le module s'adresse aux personnes inscrites à un parcours de préparation du titre professionnel Concepteur développeur d'applications (RNCP37873), niveau 6, délivré par le Ministère du Travail et des Solidarités. Il constitue le septième et dernier module du parcours API Python.
+Le module s'adresse aux personnes inscrites à un parcours de préparation du titre professionnel Concepteur développeur d'applications (RNCP37873), niveau 6, délivré par le Ministère du Travail et des Solidarités. Il constitue le dernier module du parcours API Python.
 
 ## Prérequis
 
@@ -29,7 +29,7 @@ Le module ne repart pas d'un projet neuf : chaque apprenant durcit l'API de rés
 
 - Python 3.12 ou plus récent.
 - Les bibliothèques du module, bcrypt, PyJWT, cryptography et pydantic-settings, s'installent avec pip.
-- Aucun compte externe n'est requis : les chapitres OAuth2 et OpenID Connect lisent des échanges et des jetons réels, sans créer de client chez un fournisseur d'identité.
+- Aucun compte externe n'est requis : les chapitres OAuth2 et OpenID Connect déroulent des échanges et lisent des jeux de jetons, sans créer de client chez un fournisseur d'identité.
 
 ## Objectifs pédagogiques et contribution au bloc
 
@@ -156,6 +156,6 @@ Les chapitres et le TP-05 sont les ressources du module. Chaque entrée donne le
 
 ## Mise à jour
 
-- Dernière mise à jour : 10 décembre 2026.
-- Version du cours : v0.0.3.
-- Référentiel RNCP consulté le 10 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/
+- Dernière mise à jour : 11 décembre 2026.
+- Version du cours : v0.0.5.
+- Référentiel RNCP consulté le 11 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/
