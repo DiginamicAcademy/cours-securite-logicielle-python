@@ -1739,18 +1739,18 @@ Le piège est de se fier au nombre de tests affiché sans le rapprocher du nombr
 ---
 
 <!-- _class: intercalaire -->
-<!-- header: "Ce qu'on n'a pas fait, et où ça mène" -->
+<!-- header: "OAuth2 et OpenID Connect" -->
 <!-- _header: "" -->
 
-# Ce qu'on n'a pas fait, et où ça mène
+# OAuth2 et OpenID Connect
 
-## Deux protocoles qu'on lira le jour où un fournisseur d'identité entrera dans le projet
+## La délégation d'authentification, le jour où un fournisseur d'identité entre dans le projet
 
 ---
 
-## La porte, et ce qu'il y a derrière
+## Ce qu'ils résolvent, et quand on les rencontre
 
 - **OAuth2, déléguer sans partager le mot de passe.** Quatre rôles, un flux par code avec PKCE, des portées. L'application obtient le droit d'agir, jamais le secret de la personne.
 - **OpenID Connect, la couche d'identité posée dessus.** Le même flux, plus trois jetons dont un seul se valide, et un `sub` qui sert de clé stable.
 
-> Ce cours s'arrête ici. Ces deux protocoles se lisent en une demi-journée quand le besoin est réel, et se comprennent mal avant. Retenez la question qu'ils résolvent : comment prouver qui parle, et ce qu'il a le droit de faire, sans jamais voir son mot de passe.
+> Ces deux protocoles se lisent en une demi-journée le jour où un fournisseur d'identité entre dans le projet. La question qu'ils résolvent : comment prouver qui parle, et ce qu'il a le droit de faire, sans jamais voir son mot de passe.
