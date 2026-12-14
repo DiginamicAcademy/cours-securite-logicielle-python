@@ -29,7 +29,6 @@ Le module ne repart pas d'un projet neuf : chaque apprenant durcit l'API de rés
 
 - Python 3.12 ou plus récent.
 - Les bibliothèques du module, bcrypt, PyJWT, cryptography et pydantic-settings, s'installent avec pip.
-- Aucun compte externe n'est requis : les chapitres OAuth2 et OpenID Connect déroulent des échanges et lisent des jeux de jetons, sans créer de client chez un fournisseur d'identité.
 
 ## Objectifs pédagogiques et contribution au bloc
 
@@ -41,7 +40,6 @@ Le module ne repart pas d'un projet neuf : chaque apprenant durcit l'API de rés
 - **O2.** stocker un mot de passe sans jamais pouvoir le relire, en réglant le coût du hachage par la mesure ;
 - **O3.** tenir une session ou un jeton, avec les attributs, les durées de vie et les points de révocation qui vont avec ;
 - **O4.** autoriser côté serveur, par une matrice de droits qui refuse par défaut, et distinguer 401, 403 et 404 ;
-- **O5.** déléguer une authentification par OAuth2 et OpenID Connect, en lisant les jetons plutôt qu'en croyant les promesses du client ;
 - **O6.** protéger les données au repos et sortir les secrets du dépôt, du code vers le fichier local puis vers un coffre ;
 - **O7.** minimiser ce qui est collecté et conservé, et supprimer une donnée partout où elle survit à sa suppression.
 
@@ -88,8 +86,6 @@ La formation se déroule sur deux journées, de 9h00 à 12h30 et de 13h30 à 17h
 | --- | --- | --- | --- |
 | 09h00-10h15 | Chapitre 05, suite et exercices 11 à 13 | Dépendance qui refuse par défaut, contrôle au niveau objet, matrice de droits et tests. | O4 |
 | 10h15-10h30 | Pause | | |
-| 10h30-11h30 | Chapitre 06 et exercice 14 | OAuth2 : déléguer sans partager le mot de passe. Quatre rôles, flux par code avec PKCE, client credentials et portées. | O5 |
-| 11h30-12h30 | Chapitre 07 et exercices 15 et 16 | OpenID Connect : lire les notions et un jeu de jetons. Document de découverte, trois jetons, validation du jeton d'identité et `sub` comme clé stable. | O5 |
 | 12h30-13h30 | Déjeuner | | |
 | 13h30-14h30 | Chapitre 08 et exercices 17 et 18 | Chiffrement et protection des données. Propriétés, modes authentifiés, nonce, création, stockage et rotation des clés. | O6 |
 | 14h30-15h15 | Chapitre 09 et exercices 19 et 20 | Secrets, clés et configuration sensible. Configuration par environnement, coffre, rotation et fuite dans Git. | O6 |
@@ -146,8 +142,6 @@ Les chapitres et le TP-05 sont les ressources du module. Chaque entrée donne le
 | Chapitre 03, Sessions et cookies | Décrit le cycle de vie d'une session, l'identifiant opaque tenu côté serveur, les attributs Secure, HttpOnly et SameSite, la fixation de session et le CSRF. | Contribue à O3, tenir une session ou un jeton avec ses attributs et ses points de révocation. Il montre l'alternative à état du jeton et les protections propres au cookie. |
 | Chapitre 04, Jetons JWT : émettre, transmettre, valider | Décompose le JWT en trois segments, choisit les claims qui décident, valide en imposant l'algorithme, la clé, l'audience et l'émetteur, puis traite la durée de vie, le renouvellement et la révocation. | Contribue à O3. Il fournit le mécanisme porteur retenu pour l'API de réservation et les trois refus que le TP-05 doit provoquer. |
 | Chapitre 05, Autorisation et contrôle d'accès côté serveur | Distingue rôle, permission et propriétaire, écrit une dépendance qui refuse par défaut, ferme l'accès au niveau objet en filtrant la requête et couvre une matrice de droits par des tests. | Contribue à O4, autoriser côté serveur par une matrice qui refuse par défaut. Il transforme l'identité vérifiée en décision d'accès et fournit la matrice que le TP-05 applique case par case. |
-| Chapitre 06, OAuth2 : déléguer sans partager le mot de passe | Nomme les quatre rôles, déroule le flux par code avec PKCE et le flux client credentials, explique les portées et ce qu'OAuth2 ne dit pas de l'identité. | Contribue à O5, déléguer une authentification par OAuth2 et OpenID Connect. Il donne la délégation d'autorisation et prépare la lecture d'OIDC. |
-| Chapitre 07, OpenID Connect : lire les notions et un jeu de jetons | Ajoute la couche d'identité à OAuth2, lit le document de découverte, distingue jeton d'accès, jeton d'identité et jeton de rafraîchissement, valide un jeton d'identité et relie le `sub` à un compte local. | Contribue à O5. Il apprend à lire un jeu de jetons et à ne pas recopier les claims dans le modèle. |
 | Chapitre 08, Chiffrement et protection des données | Distingue confidentialité, intégrité et authenticité, choisit entre chiffrement symétrique et asymétrique, chiffre un champ avec AES-GCM et un nonce par écriture, puis crée, stocke et fait tourner les clés. | Contribue à O6, protéger les données au repos et sortir les secrets du dépôt. Il fournit le chiffrement de la colonne du téléphone et la rotation des clés. |
 | Chapitre 09, Secrets, clés et configuration sensible | Range une valeur en configuration, donnée sensible ou secret, explique ce qu'un fichier d'environnement ne protège pas, charge et valide la configuration au démarrage, décrit le coffre et la réaction à une fuite dans Git. | Contribue à O6. Il sort les clés du dépôt et fait échouer le démarrage quand un réglage obligatoire manque. |
 | Chapitre 10, Minimisation, conservation et droits des personnes | Applique la minimisation à un modèle existant, distingue donnée personnelle, pseudonymisation et anonymisation, fixe une durée de conservation avec une purge, nettoie les journaux et sert les droits d'accès, de rectification et d'effacement. | Contribue à O7, minimiser ce qui est collecté et conservé, et supprimer une donnée partout où elle survit. Il donne la fiche de protection des données et les routes `GET /moi/donnees` et `DELETE /moi` du TP-05. |

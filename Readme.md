@@ -18,7 +18,6 @@ développeur d'applications (CDA, RNCP37873).
 - **stocker** un mot de passe sans jamais pouvoir le relire, en réglant le coût du hachage par la mesure ;
 - **tenir** une session ou un jeton, avec les attributs, les durées de vie et les points de révocation qui vont avec ;
 - **autoriser** côté serveur, par une matrice de droits qui refuse par défaut, et distinguer 401, 403 et 404 ;
-- **déléguer** une authentification par OAuth2 et OpenID Connect, en lisant les jetons plutôt qu'en croyant les promesses du client ;
 - **protéger** les données au repos et sortir les secrets du dépôt, du code vers le fichier local puis vers un coffre ;
 - **minimiser** ce qui est collecté et conservé, et supprimer une donnée partout où elle survit à sa suppression.
 
@@ -26,12 +25,11 @@ développeur d'applications (CDA, RNCP37873).
 
 | # | Chapitre | # | Chapitre |
 | --- | --- | --- | --- |
-| 01 | [Authentifier : principes et menaces](01-authentification-principes.md) | 07 | [OpenID Connect : lire les notions et un jeu de jetons](07-oidc.md) |
-| 02 | [Stocker et vérifier les mots de passe](02-mots-de-passe.md) | 08 | [Chiffrement et protection des données](08-chiffrement-donnees.md) |
-| 03 | [Sessions et cookies](03-sessions-cookies.md) | 09 | [Secrets, clés et configuration sensible](09-secrets.md) |
-| 04 | [Jetons JWT : émettre, transmettre, valider](04-jwt.md) | 10 | [Minimisation, conservation et droits des personnes](10-protection-donnees.md) |
-| 05 | [Autorisation et contrôle d'accès côté serveur](05-autorisation.md) | A | [Glossaire et ressources](A-Glossaire-et-ressources.md) |
-| 06 | [OAuth2 : déléguer sans partager le mot de passe](06-oauth2.md) | | |
+| 01 | [Authentifier : principes et menaces](01-authentification-principes.md) | 08 | [Chiffrement et protection des données](08-chiffrement-donnees.md) |
+| 02 | [Stocker et vérifier les mots de passe](02-mots-de-passe.md) | 09 | [Secrets, clés et configuration sensible](09-secrets.md) |
+| 03 | [Sessions et cookies](03-sessions-cookies.md) | 10 | [Minimisation, conservation et droits des personnes](10-protection-donnees.md) |
+| 04 | [Jetons JWT : émettre, transmettre, valider](04-jwt.md) | A | [Glossaire et ressources](A-Glossaire-et-ressources.md) |
+| 05 | [Autorisation et contrôle d'accès côté serveur](05-autorisation.md) | | |
 
 ### Et après les chapitres
 
@@ -59,11 +57,14 @@ construite dans les journées précédentes. Le socle tient en deux ressources,
 
 - **Python 3.12 ou plus récent.** Les exemples du cours sont écrits pour cette version.
 - **`bcrypt` et `PyJWT`**, installables par `pip`. Les deux chapitres concernés disent comment procéder.
-- **Aucun compte externe n'est requis.** Les chapitres 06 et 07 lisent des échanges et des jetons réels, sans créer de client chez un fournisseur d'identité.
+- **Aucun compte externe n'est requis.**
 
 ## Ce que le module ne couvre pas
 
-Ni l'implémentation d'un serveur d'autorisation OAuth2 ou d'un fournisseur
-d'identité, ni l'audit d'intrusion, ni la mise en oeuvre d'un coffre
-d'entreprise, ni le traitement juridique d'une conformité. Ces sujets sont
-nommés là où ils se situent, sans être mis en oeuvre.
+Ni la délégation d'authentification par OAuth2 et OpenID Connect, ni
+l'implémentation d'un serveur d'autorisation ou d'un fournisseur d'identité, ni
+l'audit d'intrusion, ni la mise en oeuvre d'un coffre d'entreprise, ni le
+traitement juridique d'une conformité. Les deux protocoles sont nommés en
+ouverture de fin, avec ce qu'ils résolvent et le moment où on les rencontre, sans
+être mis en oeuvre. Les autres sujets sont nommés là où ils se situent, sans être
+mis en oeuvre.
