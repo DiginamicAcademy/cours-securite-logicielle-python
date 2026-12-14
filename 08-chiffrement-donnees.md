@@ -1,4 +1,4 @@
-[← Chapitre précédent](07-oidc.md) · [Sommaire](Readme.md) · [Chapitre suivant →](09-secrets.md)
+[← Chapitre précédent](05-autorisation.md) · [Sommaire](Readme.md) · [Chapitre suivant →](09-secrets.md)
 
 # 08 - Chiffrement et protection des données
 
@@ -458,4 +458,4 @@ non authentifié : b'*33 6 12 34 56 78'
 
 ---
 
-[← Chapitre précédent](07-oidc.md) · [Sommaire](Readme.md) · [Chapitre suivant →](09-secrets.md)
+[← Chapitre précédent](05-autorisation.md) · [Sommaire](Readme.md) · [Chapitre suivant →](09-secrets.md)

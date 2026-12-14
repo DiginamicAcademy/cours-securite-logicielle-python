@@ -1,4 +1,4 @@
-[← Chapitre précédent](04-jwt.md) · [Sommaire](Readme.md) · [Chapitre suivant →](06-oauth2.md)
+[← Chapitre précédent](04-jwt.md) · [Sommaire](Readme.md) · [Chapitre suivant →](08-chiffrement-donnees.md)
 
 # 05 - Autorisation et contrôle d'accès côté serveur
 
@@ -602,4 +602,4 @@ compte vert seul ne vaut rien.
 
 ---
 
-[← Chapitre précédent](04-jwt.md) · [Sommaire](Readme.md) · [Chapitre suivant →](06-oauth2.md)
+[← Chapitre précédent](04-jwt.md) · [Sommaire](Readme.md) · [Chapitre suivant →](08-chiffrement-donnees.md)
